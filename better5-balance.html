@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Afraid of Falling? This 10-Minute Class Changes Everything</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, 'Times New Roman', serif; background: #fafaf8; color: #1a1a1a; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #1a3a2a 0%, #2d5a3d 100%);
+    color: white;
+    padding: 60px 20px 70px;
+    text-align: center;
+  }
+  .hero .eyebrow {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #a8d5b5;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 5vw, 52px);
+    line-height: 1.2;
+    max-width: 780px;
+    margin: 0 auto 24px;
+    font-weight: normal;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: #c8f0d5;
+  }
+  .hero .subhead {
+    font-family: Arial, sans-serif;
+    font-size: clamp(16px, 2.5vw, 20px);
+    max-width: 600px;
+    margin: 0 auto 40px;
+    color: #d0ead8;
+    line-height: 1.6;
+    font-weight: normal;
+  }
+  .cta-btn {
+    display: inline-block;
+    background: #f5a623;
+    color: #1a1a1a;
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 18px 44px;
+    border-radius: 4px;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: background 0.2s;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+  }
+  .cta-btn:hover { background: #e09510; }
+  .hero .below-btn {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #a8d5b5;
+    margin-top: 14px;
+  }
+
+  /* SOCIAL PROOF BAR */
+  .proof-bar {
+    background: #2d5a3d;
+    color: white;
+    text-align: center;
+    padding: 14px 20px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+  }
+  .proof-bar span { color: #f5c842; margin: 0 4px; }
+
+  /* SECTION */
+  .section { padding: 64px 20px; max-width: 800px; margin: 0 auto; }
+  .section-center { text-align: center; }
+
+  h2 {
+    font-size: clamp(24px, 3.5vw, 38px);
+    line-height: 1.25;
+    margin-bottom: 20px;
+    font-weight: normal;
+  }
+  .lead {
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+    color: #333;
+    margin-bottom: 20px;
+  }
+  .highlight { color: #2d5a3d; font-weight: bold; }
+
+  /* FEAR BLOCK */
+  .fear-block {
+    background: #fff8f0;
+    border-left: 5px solid #f5a623;
+    border-radius: 4px;
+    padding: 28px 32px;
+    margin: 32px 0;
+  }
+  .fear-block p {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
+    color: #333;
+    margin-bottom: 12px;
+  }
+  .fear-block p:last-child { margin-bottom: 0; }
+
+  /* TESTIMONIALS */
+  .testimonials { background: #f3f7f4; padding: 64px 20px; }
+  .testimonials-inner { max-width: 800px; margin: 0 auto; }
+  .testimonials h2 { text-align: center; margin-bottom: 40px; }
+  .testi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media(max-width: 600px) { .testi-grid { grid-template-columns: 1fr; } }
+  .testi-card {
+    background: white;
+    border-radius: 6px;
+    padding: 28px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  }
+  .testi-stars { color: #f5a623; font-size: 18px; margin-bottom: 12px; }
+  .testi-text {
+    font-family: Georgia, serif;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #333;
+    margin-bottom: 14px;
+    font-style: italic;
+  }
+  .testi-name {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #666;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* WHAT YOU GET */
+  .what-list { list-style: none; margin: 28px 0; }
+  .what-list li {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    padding: 10px 0 10px 36px;
+    border-bottom: 1px solid #eee;
+    position: relative;
+    color: #222;
+  }
+  .what-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #2d5a3d;
+    font-weight: bold;
+    font-size: 18px;
+  }
+
+  /* GUARANTEE */
+  .guarantee {
+    background: white;
+    border: 2px solid #2d5a3d;
+    border-radius: 8px;
+    padding: 36px 40px;
+    text-align: center;
+    margin: 40px 0;
+  }
+  .guarantee h3 {
+    font-size: 24px;
+    margin-bottom: 14px;
+    color: #2d5a3d;
+  }
+  .guarantee p {
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #444;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  /* FINAL CTA */
+  .final-cta {
+    background: linear-gradient(135deg, #1a3a2a 0%, #2d5a3d 100%);
+    color: white;
+    text-align: center;
+    padding: 72px 20px;
+  }
+  .final-cta h2 { margin-bottom: 16px; }
+  .final-cta p {
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+    color: #d0ead8;
+    max-width: 520px;
+    margin: 0 auto 36px;
+    line-height: 1.6;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #111;
+    color: #888;
+    text-align: center;
+    padding: 24px 20px;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+  }
+  footer a { color: #aaa; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<!-- PROOF BAR -->
+<div class="proof-bar">
+  <span>⭐⭐⭐⭐⭐</span> Trusted by <strong>175,000+</strong> older adults worldwide
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="eyebrow">Better5 Balance Program</p>
+  <h1>You Shouldn't Have to <em>Grip the Wall</em><br>Every Time You Stand Up</h1>
+  <p class="subhead">A gentle 10-minute daily class that rebuilds your balance and confidence — right from your living room chair.</p>
+  <a href="https://www.shop.better5.com/products/fear-of-falling-seniors-balance-class" class="cta-btn">Start My Balance Class →</a>
+  <p class="below-btn">Just $29 · Instant digital access · 90-day money-back guarantee</p>
+</div>
+
+<!-- STORY SECTION -->
+<div class="section">
+  <div class="fear-block">
+    <p>Every year, 1 in 4 adults over 65 takes a serious fall.</p>
+    <p>But the real problem isn't the fall itself. It's the <strong>fear that comes after</strong> — the way it makes you stop doing things you love. Stop walking to the mailbox alone. Stop going to the grocery store without someone beside you.</p>
+    <p>That slow withdrawal from life isn't inevitable. It's a balance problem — and balance is trainable at any age.</p>
+  </div>
+
+  <h2>What If 10 Minutes a Day Could Give You<br>Your Confidence Back?</h2>
+  <p class="lead">Our Balance & Fall Prevention class is built specifically for adults 60+. No floor exercises. No complicated moves. No gym required.</p>
+  <p class="lead">Instructor <strong>Ben Stevens</strong> — who has trained thousands of seniors — walks you through gentle standing and seated movements that rebuild the muscle memory your body needs to stay steady.</p>
+  <p class="lead">Most members notice a difference within the <span class="highlight">first two weeks.</span></p>
+</div>
+
+<!-- TESTIMONIALS -->
+<div class="testimonials">
+  <div class="testimonials-inner">
+    <h2>"I Walk Into a Room Now Without Thinking About It"</h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"After my hip replacement I was terrified of falling again. Two weeks into Ben's class and I'm walking the dog by myself. I can't believe how much has changed."</p>
+        <p class="testi-name">— Margaret, 71</p>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"I've been recommending Better5 to all my friends. His classes are amazing and you actually notice a difference in easier movement. Worth every penny."</p>
+        <p class="testi-name">— Bernadette G., verified purchaser</p>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"I thought I was just 'getting old.' Turns out I just needed the right exercises. My daughter says I look 5 years younger just from how I carry myself now."</p>
+        <p class="testi-name">— Carol, 68</p>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"My doctor told me to work on my balance. I tried YouTube videos — too fast, too complicated. Better5 is designed for people like me. Finally something that works."</p>
+        <p class="testi-name">— Richard, 74</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHAT YOU GET -->
+<div class="section">
+  <h2>Here's Exactly What You Get</h2>
+  <ul class="what-list">
+    <li>The complete Balance & Fall Prevention digital class — stream anytime, anywhere</li>
+    <li>Standing AND seated exercise options — suitable for all mobility levels</li>
+    <li>Step-by-step instruction from a certified senior fitness specialist</li>
+    <li>Access to the Better5 Members Club — stay accountable, ask questions, connect with others</li>
+    <li>Works on any device — TV, tablet, phone, laptop</li>
+    <li>Yours to keep forever — no monthly subscription required</li>
+  </ul>
+
+  <div class="guarantee">
+    <h3>🛡️ 90-Day "Love It or It's Free" Guarantee</h3>
+    <p>If you do the class and don't feel stronger, steadier, or more confident — just email us within 90 days. We'll refund every penny. No hoops. No questions. You have nothing to lose.</p>
+  </div>
+</div>
+
+<!-- FINAL CTA -->
+<div class="final-cta">
+  <h2>Ready to Feel Steady Again?</h2>
+  <p>Join 175,000+ older adults who chose to take their balance — and their independence — back.</p>
+  <a href="https://www.shop.better5.com/products/fear-of-falling-seniors-balance-class" class="cta-btn">Yes, Start My Class for $29 →</a>
+  <p style="margin-top:16px; font-size:13px; color:#a8d5b5;">Instant access · Works on any device · 90-day guarantee</p>
+</div>
+
+<footer>
+  <p>© 2026 Better5.com · <a href="https://better5.com">better5.com</a> · <a href="mailto:support@better5.com">support@better5.com</a></p>
+  <p style="margin-top:8px;">Results may vary. Always consult your physician before starting any new exercise program.</p>
+</footer>
+
+</body>
+</html>
