@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/balance-fall-prevention-bundle",
+      "destination": "/balance-fall-prevention-bundle.html"
+    },
+    {
       "source": "/walking",
       "destination": "/walking.html"
     },
