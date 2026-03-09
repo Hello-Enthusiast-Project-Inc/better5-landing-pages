@@ -1,0 +1,39 @@
+{
+  "rewrites": [
+    {
+      "source": "/walking",
+      "destination": "/walking.html"
+    },
+    {
+      "source": "/fall-prevention",
+      "destination": "/fall-prevention.html"
+    },
+    {
+      "source": "/neck-hump",
+      "destination": "/neck-hump.html"
+    },
+    {
+      "source": "/balance",
+      "destination": "/better5-balance.html"
+    },
+    {
+      "source": "/core-chair",
+      "destination": "/better5-core-chair.html"
+    },
+    {
+      "source": "/hip-pain",
+      "destination": "/better5-hip-pain.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/.well-known/apple-developer-merchantid-domain-association",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/octet-stream"
+        }
+      ]
+    }
+  ]
+}
