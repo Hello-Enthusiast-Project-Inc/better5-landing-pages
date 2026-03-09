@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Carry Everything Collection — 4 Bag Patterns, One Beautiful Bundle</title>
+<script>
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys getNextSurveyStep onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  posthog.init("phc_pLp5FN5VkzmbKsNTE7iIuqhGIeGeBVgQ1O7QRDvMgv4", {api_host: "https://us.i.posthog.com"});
+  posthog.register({page: "carry-everything-bundle", brand: "sewmodernbags"});
+  document.addEventListener("DOMContentLoaded", function() {
+    document.querySelectorAll("a[data-cta]").forEach(function(el) {
+      el.addEventListener("click", function() {
+        posthog.capture("cta_clicked", {page: "carry-everything-bundle", cta_text: el.innerText.trim(), position: el.dataset.cta});
+      });
+    });
+  });
+</script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #fdf8f3;
+    --warm: #f5ede0;
+    --brown: #5c3d2e;
+    --dark: #1e1208;
+    --accent: #c4622d;
+    --accent-light: #e8845a;
+    --green: #3d6b4f;
+    --text: #2d1f14;
+    --muted: #7a6355;
+    --border: #e8ddd4;
+  }
+
+  body {
+    font-family: 'Georgia', serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* ── ANNOUNCEMENT BAR ── */
+  .ann-bar {
+    background: var(--dark);
+    color: #f5ede0;
+    text-align: center;
+    padding: 10px 16px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+  }
+  .ann-bar strong { color: #e8c99a; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--warm);
+    border-bottom: 2px solid var(--border);
+    padding: 64px 20px 72px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(196,98,45,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero .label {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 2px;
+    margin-bottom: 28px;
+  }
+  .hero h1 {
+    font-size: clamp(30px, 5vw, 60px);
+    line-height: 1.12;
+    max-width: 820px;
+    margin: 0 auto 20px;
+    color: var(--dark);
+    font-weight: normal;
+  }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero .subhead {
+    font-family: Arial, sans-serif;
+    font-size: clamp(15px, 2vw, 18px);
+    max-width: 580px;
+    margin: 0 auto 16px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .hero .for-who {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+
+  /* Price display */
+  .price-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .was-price {
+    font-family: Arial, sans-serif;
+    font-size: 20px;
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+  .now-price {
+    font-family: Arial, sans-serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--dark);
+    line-height: 1;
+  }
+  .save-badge {
+    background: var(--green);
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 20px;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    padding: 20px 56px;
+    border-radius: 3px;
+    text-decoration: none;
+    letter-spacing: 0.3px;
+    transition: background 0.2s, transform 0.15s;
+    box-shadow: 0 6px 20px rgba(196,98,45,0.35);
+  }
+  .hero-cta:hover { background: var(--accent-light); transform: translateY(-2px); }
+  .hero-sub {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 14px;
+  }
+
+  /* ── PATTERN GRID ── */
+  .patterns-section {
+    background: white;
+    padding: 72px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-inner { max-width: 960px; margin: 0 auto; }
+  .section-eyebrow {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-size: clamp(22px, 3vw, 36px);
+    text-align: center;
+    margin-bottom: 12px;
+    font-weight: normal;
+    color: var(--dark);
+    line-height: 1.25;
+  }
+  .section-sub {
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    color: var(--muted);
+    text-align: center;
+    max-width: 540px;
+    margin: 0 auto 52px;
+    line-height: 1.7;
+  }
+
+  .pattern-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  @media(max-width: 640px) { .pattern-grid { grid-template-columns: 1fr; } }
+
+  .pattern-card {
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--cream);
+  }
+  .pattern-img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    background: var(--warm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 56px;
+  }
+  .pattern-body { padding: 24px; }
+  .pattern-num {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .pattern-name {
+    font-size: 20px;
+    margin-bottom: 8px;
+    color: var(--dark);
+    font-weight: normal;
+    line-height: 1.25;
+  }
+  .pattern-level {
+    display: inline-block;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+  .level-beginner { background: #e8f5ec; color: #2d7a45; }
+  .level-intermediate { background: #fff3e0; color: #b06000; }
+  .pattern-desc {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-bottom: 14px;
+  }
+  .pattern-features { list-style: none; }
+  .pattern-features li {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #555;
+    padding: 4px 0 4px 20px;
+    position: relative;
+  }
+  .pattern-features li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--green);
+    font-weight: bold;
+  }
+  .pattern-retail {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .pattern-retail span { text-decoration: line-through; }
+
+  /* VALUE STACK */
+  .value-section {
+    background: var(--dark);
+    color: var(--cream);
+    padding: 72px 20px;
+  }
+  .value-section .section-title { color: var(--cream); text-align: center; }
+  .value-section .section-sub { color: #c0a898; margin-bottom: 40px; }
+  .value-table {
+    max-width: 600px;
+    margin: 0 auto 32px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .value-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+  }
+  .value-row:last-child { border-bottom: none; }
+  .value-row.total {
+    background: rgba(255,255,255,0.06);
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .value-row.bundle-price {
+    background: var(--accent);
+    font-weight: 800;
+    font-size: 18px;
+  }
+  .value-row.savings {
+    background: var(--green);
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .value-name { color: #e0d0c0; }
+  .value-row.total .value-name,
+  .value-row.bundle-price .value-name,
+  .value-row.savings .value-name { color: white; }
+  .value-price { color: #c0a898; }
+  .value-row.total .value-price { color: #e0d0c0; text-decoration: line-through; }
+  .value-row.bundle-price .value-price,
+  .value-row.savings .value-price { color: white; }
+
+  .value-cta-wrap { text-align: center; }
+  .value-cta {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    padding: 20px 56px;
+    border-radius: 3px;
+    text-decoration: none;
+    transition: background 0.2s;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+  }
+  .value-cta:hover { background: var(--accent-light); }
+  .value-cta-sub { font-family: Arial, sans-serif; font-size: 12px; color: #8a7060; margin-top: 12px; }
+
+  /* WHY THIS BUNDLE */
+  .why-section { padding: 72px 20px; background: var(--cream); }
+  .why-grid {
+    max-width: 860px;
+    margin: 40px auto 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 32px;
+  }
+  @media(max-width: 680px) { .why-grid { grid-template-columns: 1fr; } }
+  .why-item { text-align: center; }
+  .why-icon { font-size: 40px; margin-bottom: 14px; }
+  .why-item h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: var(--dark);
+    font-weight: normal;
+  }
+  .why-item p {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  /* WHO IT'S FOR */
+  .for-section {
+    background: var(--warm);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 72px 20px;
+  }
+  .for-cols {
+    max-width: 760px;
+    margin: 40px auto 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+  @media(max-width: 580px) { .for-cols { grid-template-columns: 1fr; } }
+  .for-col h3 {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border);
+  }
+  .for-col.yes h3 { color: var(--green); border-color: var(--green); }
+  .for-col.no h3 { color: #a04040; border-color: #d08080; }
+  .for-list { list-style: none; }
+  .for-list li {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    padding: 7px 0 7px 24px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    line-height: 1.5;
+  }
+  .for-list li::before {
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+  }
+  .for-col.yes .for-list li::before { content: "✓"; color: var(--green); }
+  .for-col.no .for-list li::before { content: "✗"; color: #a04040; }
+
+  /* TESTIMONIALS */
+  .testi-section { padding: 72px 20px; background: white; }
+  .testi-grid {
+    max-width: 860px;
+    margin: 40px auto 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  @media(max-width: 700px) { .testi-grid { grid-template-columns: 1fr; } }
+  .testi-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px 24px;
+  }
+  .testi-stars { color: #c4622d; font-size: 16px; margin-bottom: 12px; }
+  .testi-text {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text);
+    font-style: italic;
+    margin-bottom: 14px;
+  }
+  .testi-name {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* FAQ */
+  .faq-section { padding: 72px 20px; background: var(--cream); }
+  .faq-list { max-width: 680px; margin: 40px auto 0; }
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+  }
+  .faq-q {
+    font-size: 17px;
+    color: var(--dark);
+    margin-bottom: 10px;
+    font-weight: normal;
+  }
+  .faq-a {
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--muted);
+  }
+
+  /* FINAL CTA */
+  .final-section {
+    background: var(--warm);
+    border-top: 2px solid var(--border);
+    padding: 80px 20px;
+    text-align: center;
+  }
+  .final-section h2 {
+    font-size: clamp(24px, 3.5vw, 42px);
+    line-height: 1.2;
+    margin-bottom: 16px;
+    color: var(--dark);
+    font-weight: normal;
+    max-width: 680px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .final-section p {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 500px;
+    margin: 0 auto 36px;
+    line-height: 1.7;
+  }
+  .final-price-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .final-was {
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+  .final-now {
+    font-family: Arial, sans-serif;
+    font-size: 44px;
+    font-weight: 900;
+    color: var(--dark);
+    line-height: 1;
+  }
+  .final-cta {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    padding: 22px 64px;
+    border-radius: 3px;
+    text-decoration: none;
+    box-shadow: 0 8px 24px rgba(196,98,45,0.4);
+    transition: background 0.2s, transform 0.15s;
+  }
+  .final-cta:hover { background: var(--accent-light); transform: translateY(-2px); }
+  .final-guarantee {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 16px;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    color: #6a5a50;
+    text-align: center;
+    padding: 28px 20px;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    line-height: 2;
+  }
+  footer a { color: #8a7060; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<!-- ANN BAR -->
+<div class="ann-bar">
+  🧵 <strong>Limited Bundle Offer</strong> — 4 PDF patterns for the price of 2. Instant download. Sew them all season long.
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="label">Sew Modern Bags — Pattern Bundle</span>
+  <h1>Four Bags You'll<br><em>Actually Make.</em><br>One Unbeatable Bundle.</h1>
+  <p class="subhead">From weekend getaways to everyday errands — this curated collection gives you everything you need to sew your next four favourite bags.</p>
+  <p class="for-who">For confident beginners to intermediate sewists who love beautiful bags</p>
+  <div class="price-display">
+    <span class="was-price">$46.40 separately</span>
+    <span class="now-price">$29</span>
+    <span class="save-badge">Save $17.40</span>
+  </div>
+  <a href="https://shop.sewmodernbags.com" class="hero-cta" data-cta="hero">Get the Bundle — $29 →</a>
+  <p class="hero-sub">Instant PDF download · Sew at your own pace · 4 complete patterns included</p>
+</div>
+
+<!-- PATTERNS -->
+<div class="patterns-section">
+  <div class="section-inner">
+    <p class="section-eyebrow">What's inside</p>
+    <h2 class="section-title">The Carry Everything Collection</h2>
+    <p class="section-sub">Four patterns that work as a set — or stand alone beautifully. A bag for every occasion, every outing, every mood.</p>
+
+    <div class="pattern-grid">
+
+      <!-- Pattern 1 -->
+      <div class="pattern-card">
+        <div class="pattern-img">🧳</div>
+        <div class="pattern-body">
+          <p class="pattern-num">Pattern 01</p>
+          <h3 class="pattern-name">Escape Pod Travel Collection<br><small style="font-size:14px;color:#7a6355;">Weekend Bag + Matching Travel Clutch</small></h3>
+          <span class="pattern-level level-intermediate">Intermediate</span>
+          <p class="pattern-desc">A spacious carry-on-friendly weekend bag with an ingenious wide-opening flap, plus a matching travel clutch that tucks right inside. The bag that does it all — gym, travel, weekend away.</p>
+          <ul class="pattern-features">
+            <li>Fits current airline carry-on specs</li>
+            <li>Water bottle sleeve + phone + glasses pockets</li>
+            <li>Matching travel clutch with card slots + wrist strap</li>
+            <li>Two video tutorials included</li>
+            <li>Full-color step-by-step photos</li>
+          </ul>
+          <p class="pattern-retail">Sold separately: <span>$19.50</span></p>
+        </div>
+      </div>
+
+      <!-- Pattern 2 -->
+      <div class="pattern-card">
+        <div class="pattern-img">👜</div>
+        <div class="pattern-body">
+          <p class="pattern-num">Pattern 02</p>
+          <h3 class="pattern-name">Aurora Clutch<br><small style="font-size:14px;color:#7a6355;">2 Sizes — Small & Large</small></h3>
+          <span class="pattern-level level-intermediate">Intermediate</span>
+          <p class="pattern-desc">The perfect everyday wallet-clutch-wristlet. Card slots, a roomy front slip pocket, back zipper pocket, and optional wrist strap. In two sizes so you can sew one for every occasion.</p>
+          <ul class="pattern-features">
+            <li>Two sizes included in one pattern</li>
+            <li>Card slots for 3–4 bank cards + ID</li>
+            <li>Front slip pocket + back zipper pocket</li>
+            <li>Optional removable wrist strap</li>
+            <li>Free video tutorial included</li>
+          </ul>
+          <p class="pattern-retail">Sold separately: <span>$9.00</span></p>
+        </div>
+      </div>
+
+      <!-- Pattern 3 -->
+      <div class="pattern-card">
+        <div class="pattern-img">✨</div>
+        <div class="pattern-body">
+          <p class="pattern-num">Pattern 03</p>
+          <h3 class="pattern-name">Artemis Clutch<br><small style="font-size:14px;color:#7a6355;">Regular + Slim — 2 Versions</small></h3>
+          <span class="pattern-level level-beginner">Confident Beginner+</span>
+          <p class="pattern-desc">A practical, stylish zipper pouch that doubles as a wallet, makeup bag, or evening clutch — depending on your fabric choice. Comes in a structured regular version and a sleek slim version.</p>
+          <ul class="pattern-features">
+            <li>Two versions: regular (boxy) + slim</li>
+            <li>Optional interior card slots + pockets</li>
+            <li>Optional exterior side zipper pocket</li>
+            <li>Full video tutorial playlist included</li>
+            <li>A0 projector file + printshop file included</li>
+          </ul>
+          <p class="pattern-retail">Sold separately: <span>$10.00</span></p>
+        </div>
+      </div>
+
+      <!-- Pattern 4 -->
+      <div class="pattern-card">
+        <div class="pattern-img">💫</div>
+        <div class="pattern-body">
+          <p class="pattern-num">Pattern 04</p>
+          <h3 class="pattern-name">Lexie Wristlet<br><small style="font-size:14px;color:#7a6355;">2 Sizes — Perfect Starter Project</small></h3>
+          <span class="pattern-level level-beginner">Beginner Friendly</span>
+          <p class="pattern-desc">The best quick-win project in the bundle. A two-fabric wristlet with front zipper, fully lined with zero raw edges. Sew one in an afternoon. Give one as a gift. Make ten. You will.</p>
+          <ul class="pattern-features">
+            <li>Two sizes included — small + large</li>
+            <li>Two-fabric contrast design built in</li>
+            <li>Fully lined — no raw edges</li>
+            <li>Front zip + wristlet loop</li>
+            <li>Full-size computer-drawn patterns included</li>
+          </ul>
+          <p class="pattern-retail">Sold separately: <span>$7.90</span></p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- VALUE STACK -->
+<div class="value-section">
+  <div class="section-inner">
+    <h2 class="section-title">What You're Really Getting</h2>
+    <p class="section-sub">Four complete patterns. Four bags you'll be proud to carry. Let's do the math.</p>
+    <div class="value-table">
+      <div class="value-row">
+        <span class="value-name">Escape Pod Travel Collection</span>
+        <span class="value-price">$19.50</span>
+      </div>
+      <div class="value-row">
+        <span class="value-name">Aurora Clutch (2 sizes)</span>
+        <span class="value-price">$9.00</span>
+      </div>
+      <div class="value-row">
+        <span class="value-name">Artemis Clutch (2 versions)</span>
+        <span class="value-price">$10.00</span>
+      </div>
+      <div class="value-row">
+        <span class="value-name">Lexie Wristlet (2 sizes)</span>
+        <span class="value-price">$7.90</span>
+      </div>
+      <div class="value-row total">
+        <span class="value-name">Total if bought separately</span>
+        <span class="value-price">$46.40</span>
+      </div>
+      <div class="value-row bundle-price">
+        <span class="value-name">🎉 Bundle Price Today</span>
+        <span class="value-price">$29.00</span>
+      </div>
+      <div class="value-row savings">
+        <span class="value-name">✂️ You save</span>
+        <span class="value-price">$17.40</span>
+      </div>
+    </div>
+    <div class="value-cta-wrap">
+      <a href="https://shop.sewmodernbags.com" class="value-cta" data-cta="value-stack">Yes — I Want All 4 Patterns →</a>
+      <p class="value-cta-sub">Instant digital download · PDF format · Sew on any domestic machine</p>
+    </div>
+  </div>
+</div>
+
+<!-- WHY THIS BUNDLE -->
+<div class="why-section">
+  <div class="section-inner">
+    <p class="section-eyebrow">Why this collection</p>
+    <h2 class="section-title">Curated to Work Together</h2>
+    <p class="section-sub">These four patterns weren't thrown together — they cover every occasion and every skill level, from a quick-win afternoon project to a full travel set.</p>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-icon">🗓</div>
+        <h3>Sew All Season Long</h3>
+        <p>Four patterns means four projects to look forward to. Sew one a month or tackle them all at once — your queue is sorted.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">🎁</div>
+        <h3>Gifts They'll Actually Use</h3>
+        <p>A handmade bag is the gift people remember. The Lexie Wristlet alone has been gifted dozens of times by sewists in our community.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">📐</div>
+        <h3>Beginner to Intermediate</h3>
+        <p>Start with the Lexie, build confidence, then take on the Escape Pod. This bundle grows with your skills.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHO IT'S FOR -->
+<div class="for-section">
+  <div class="section-inner">
+    <p class="section-eyebrow">Is this bundle for you?</p>
+    <h2 class="section-title">This Is For You If...</h2>
+    <div class="for-cols">
+      <div class="for-col yes">
+        <h3>✓ Perfect fit</h3>
+        <ul class="for-list">
+          <li>You love sewing bags and always want a new project</li>
+          <li>You're confident with a sewing machine + basic bag hardware</li>
+          <li>You want patterns you'll actually finish (not collect forever)</li>
+          <li>You love giving handmade gifts people treasure</li>
+          <li>You want patterns with proper instructions + video support</li>
+        </ul>
+      </div>
+      <div class="for-col no">
+        <h3>✗ Not the right fit</h3>
+        <ul class="for-list">
+          <li>You've never used a sewing machine before</li>
+          <li>You're looking for garment patterns (this is bags only)</li>
+          <li>You want a physical paper pattern in the mail</li>
+          <li>You don't have access to a printer or PDF reader</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<div class="testi-section">
+  <div class="section-inner">
+    <p class="section-eyebrow">From the community</p>
+    <h2 class="section-title">Sewists Love These Patterns</h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"The Escape Pod is the best bag pattern I've ever made. The instructions are so clear and the finished bag looks completely professional. I've made three of them."</p>
+        <p class="testi-name">— Sarah M., verified buyer</p>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"I made the Lexie Wristlet for every woman in my family for Christmas. Each one took about 2 hours. They were all obsessed. Already planning to do it again this year."</p>
+        <p class="testi-name">— Deborah T., verified buyer</p>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"The Aurora Clutch pattern is so well written. I'm an intermediate sewist and it felt completely achievable. Now I want to make one in every fabric I own."</p>
+        <p class="testi-name">— Rachel K., verified buyer</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="faq-section">
+  <div class="section-inner">
+    <p class="section-eyebrow">Got questions?</p>
+    <h2 class="section-title" style="text-align:center;">Common Questions</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <h3 class="faq-q">How do I get the patterns after I purchase?</h3>
+        <p class="faq-a">You'll receive an email with your download link immediately after checkout. You can also access all your patterns anytime through your Sew Modern Bags account at members.sewmodernbags.com.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q">Do I need a special printer or software?</h3>
+        <p class="faq-a">Nope. All patterns are PDF files that print on standard US Letter or A4 paper from any home printer. Most also include A0 large-format files if you prefer to print at a copy shop.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q">What skill level do I need?</h3>
+        <p class="faq-a">The Lexie Wristlet is beginner-friendly — if you can sew a straight line and insert a zipper, you're ready. The Artemis is confident beginner+. The Aurora and Escape Pod are intermediate. There's something for everyone in this bundle.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q">Can I sell bags I make from these patterns?</h3>
+        <p class="faq-a">Yes! You may sell finished bags made from these patterns. You may not resell or share the digital pattern files themselves.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q">What if I already own one of these patterns?</h3>
+        <p class="faq-a">The bundle is priced so well that even if you own one, you're still ahead. But if you'd prefer to swap a pattern, email us at info@sewmodernbags.com and we'll sort you out.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FINAL CTA -->
+<div class="final-section">
+  <h2>Your Next Four Projects Are Waiting.</h2>
+  <p>Download instantly. Sew whenever you're ready. Four bags that'll make everyone ask "where did you get that?"</p>
+  <div class="final-price-row">
+    <span class="final-was">$46.40 separately</span>
+    <span class="final-now">$29</span>
+    <span class="save-badge" style="background:var(--green);color:white;font-family:Arial,sans-serif;font-size:13px;font-weight:700;padding:6px 14px;border-radius:20px;">Save $17.40</span>
+  </div>
+  <a href="https://shop.sewmodernbags.com" class="final-cta" data-cta="final">Get the Carry Everything Bundle →</a>
+  <p class="final-guarantee">📥 Instant PDF download · Sew on any domestic machine · Questions? info@sewmodernbags.com</p>
+</div>
+
+<footer>
+  <p>© 2026 Sew Modern Bags · <a href="https://sewmodernbags.com">sewmodernbags.com</a> · <a href="mailto:info@sewmodernbags.com">info@sewmodernbags.com</a></p>
+  <p>All patterns are digital PDF downloads. No physical product will be shipped.</p>
+  <p><a href="https://sewmodernbags.com/pages/privacy-policy">Privacy Policy</a> · <a href="https://sewmodernbags.com/pages/terms">Terms of Service</a></p>
+</footer>
+
+</body>
+</html>
