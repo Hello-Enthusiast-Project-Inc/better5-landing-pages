@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout — Better5</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+<script src="https://js.stripe.com/v3/"></script>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--navy:#1b2d4f;--teal:#1b6f5c;--teal-light:#e8f5f1;--orange:#e85d04;--gray:#6b7280}
+  body{font-family:'Inter',sans-serif;background:#f8fafc;color:#1a1a1a;min-height:100vh}
+
+  .topbar{background:var(--navy);color:white;text-align:center;padding:12px 16px;font-size:13px}
+  .topbar a{color:#7dd3c0;text-decoration:none;font-weight:600}
+
+  .page{max-width:480px;margin:0 auto;padding:28px 16px 60px}
+
+  /* Product summary */
+  .product-card{background:white;border-radius:14px;padding:22px;margin-bottom:20px;box-shadow:0 2px 12px rgba(0,0,0,.07);display:flex;gap:16px;align-items:center}
+  .product-img{width:80px;height:80px;border-radius:10px;object-fit:cover;flex-shrink:0;background:#e8f5f1}
+  .product-img-placeholder{width:80px;height:80px;border-radius:10px;flex-shrink:0;background:var(--teal-light);display:flex;align-items:center;justify-content:center;font-size:28px}
+  .product-info{flex:1}
+  .product-name{font-weight:700;font-size:16px;color:var(--navy);line-height:1.3;margin-bottom:4px}
+  .product-desc{font-size:13px;color:var(--gray);line-height:1.5}
+  .product-price-block{text-align:right;flex-shrink:0}
+  .product-price{font-size:28px;font-weight:800;color:var(--navy);font-family:'Merriweather',serif}
+  .product-was{font-size:13px;color:var(--gray);text-decoration:line-through}
+
+  /* Apple/Google Pay */
+  #payment-request-btn{margin-bottom:12px}
+  .or-divider{display:none;align-items:center;gap:12px;margin:4px 0 16px;color:var(--gray);font-size:13px}
+  .or-divider::before,.or-divider::after{content:'';flex:1;height:1px;background:#e5e7eb}
+
+  /* Form */
+  .form-section{background:white;border-radius:14px;padding:22px;margin-bottom:16px;box-shadow:0 2px 12px rgba(0,0,0,.07)}
+  .form-section h3{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--gray);margin-bottom:16px}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .form-row.full{grid-template-columns:1fr}
+  .field label{display:block;font-size:12px;font-weight:600;color:var(--gray);margin-bottom:5px;text-transform:uppercase;letter-spacing:.3px}
+  .field input{width:100%;padding:11px 14px;border:1.5px solid #e5e7eb;border-radius:8px;font-size:15px;font-family:inherit;transition:border-color .2s;background:white}
+  .field input:focus{outline:none;border-color:var(--teal)}
+
+  /* Stripe card element */
+  #card-element{padding:11px 14px;border:1.5px solid #e5e7eb;border-radius:8px;background:white;transition:border-color .2s}
+  #card-element.StripeElement--focus{border-color:var(--teal)}
+  #card-errors{color:#dc2626;font-size:13px;margin-top:6px;min-height:18px}
+
+  /* Order bump */
+  .bump-box{background:#fffbeb;border:2px solid #fbbf24;border-radius:14px;padding:18px 20px;margin-bottom:16px}
+  .bump-header{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .bump-checkbox{width:22px;height:22px;accent-color:var(--orange);cursor:pointer;flex-shrink:0}
+  .bump-label{font-weight:700;font-size:15px;color:var(--navy);cursor:pointer;line-height:1.3}
+  .bump-badge{background:var(--orange);color:white;font-size:11px;font-weight:800;padding:3px 10px;border-radius:20px;text-transform:uppercase;white-space:nowrap}
+  .bump-desc{font-size:13px;color:#4b5563;line-height:1.6;margin-left:34px}
+
+  /* Submit */
+  .submit-btn{width:100%;background:var(--orange);color:white;font-size:17px;font-weight:800;padding:18px;border:none;border-radius:10px;cursor:pointer;font-family:inherit;transition:background .2s;box-shadow:0 4px 14px rgba(232,93,4,.3)}
+  .submit-btn:hover{background:#c44d02}
+  .submit-btn:disabled{background:#9ca3af;cursor:not-allowed;box-shadow:none}
+  .secure-note{text-align:center;font-size:12px;color:var(--gray);margin-top:10px}
+  #submit-error{color:#dc2626;font-size:14px;text-align:center;margin-top:8px;min-height:20px}
+
+  /* Success */
+  #success-screen{display:none;text-align:center;padding:32px 20px}
+  .success-card{background:white;border-radius:16px;padding:32px 24px;box-shadow:0 4px 24px rgba(0,0,0,.08)}
+  .success-icon{width:72px;height:72px;background:linear-gradient(135deg,#1b6f5c,#2a9d7c);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:32px}
+  #success-screen h2{font-family:'Merriweather',serif;font-size:26px;color:var(--navy);margin-bottom:10px}
+  .success-sub{font-size:15px;color:var(--gray);line-height:1.7;margin-bottom:24px}
+  .success-steps{background:#f8fafc;border-radius:10px;padding:18px 20px;margin-bottom:24px;text-align:left}
+  .success-steps h4{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--gray);margin-bottom:12px}
+  .step{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px}
+  .step:last-child{margin-bottom:0}
+  .step-num{width:24px;height:24px;background:var(--teal);color:white;border-radius:50%;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+  .step p{font-size:14px;color:#374151;margin:0;line-height:1.5}
+  .btn-login{display:block;width:100%;background:var(--orange);color:white;font-size:17px;font-weight:800;padding:17px;border:none;border-radius:10px;cursor:pointer;font-family:inherit;text-decoration:none;text-align:center;box-shadow:0 4px 14px rgba(232,93,4,.3);margin-bottom:12px}
+  .btn-login:hover{background:#c44d02}
+  .btn-secondary{display:block;text-align:center;font-size:14px;color:var(--teal);font-weight:600;text-decoration:none}
+
+  /* Upsell */
+  #upsell-screen{display:none;background:white;border-radius:14px;padding:28px;box-shadow:0 2px 12px rgba(0,0,0,.07);text-align:center}
+  #upsell-screen h3{font-family:'Merriweather',serif;font-size:20px;color:var(--navy);margin-bottom:10px;line-height:1.35}
+  #upsell-screen p{font-size:14px;color:var(--gray);margin-bottom:20px;line-height:1.6}
+  .upsell-btn{width:100%;background:var(--teal);color:white;font-size:16px;font-weight:700;padding:16px;border:none;border-radius:10px;cursor:pointer;font-family:inherit;margin-bottom:10px}
+  .upsell-no{display:block;text-align:center;font-size:13px;color:var(--gray);cursor:pointer;text-decoration:underline}
+
+  .trust-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:20px}
+  .trust-item{font-size:12px;color:var(--gray);display:flex;align-items:center;gap:5px}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  🔒 Secure Checkout &nbsp;·&nbsp; <a href="https://better5.com">Better5.com</a>
+</div>
+
+<div class="page">
+
+  <!-- CHECKOUT FORM -->
+  <div id="checkout-screen">
+
+    <!-- Product summary (populated by JS from URL params) -->
+    <div class="product-card">
+      <div id="product-img-wrap">
+        <div class="product-img-placeholder">🏃</div>
+      </div>
+      <div class="product-info">
+        <div class="product-name" id="product-name">Loading...</div>
+        <div class="product-desc" id="product-desc">Digital class · Instant access</div>
+      </div>
+      <div class="product-price-block">
+        <div class="product-was" id="product-was"></div>
+        <div class="product-price" id="product-price-display">$--</div>
+      </div>
+    </div>
+
+    <!-- Apple Pay / Google Pay -->
+    <div id="payment-request-btn"></div>
+    <div class="or-divider" id="or-divider">or pay with card</div>
+
+    <!-- Contact -->
+    <div class="form-section">
+      <h3>Your Info</h3>
+      <div class="form-row">
+        <div class="field"><label>First Name</label><input type="text" id="first-name" placeholder="Jane" autocomplete="given-name"></div>
+        <div class="field"><label>Last Name</label><input type="text" id="last-name" placeholder="Smith" autocomplete="family-name"></div>
+      </div>
+      <div class="form-row full">
+        <div class="field"><label>Email</label><input type="email" id="email" placeholder="jane@example.com" autocomplete="email"></div>
+      </div>
+    </div>
+
+    <!-- Card -->
+    <div class="form-section">
+      <h3>Payment</h3>
+      <div id="card-element"></div>
+      <div id="card-errors"></div>
+    </div>
+
+    <!-- Order bump (shown if bump params present) -->
+    <div class="bump-box" id="bump-box" style="display:none">
+      <div class="bump-header">
+        <input type="checkbox" class="bump-checkbox" id="bump-check">
+        <label class="bump-label" for="bump-check" id="bump-title-label">Add for just <span id="bump-price-label">$9</span></label>
+        <span class="bump-badge">Add-on</span>
+      </div>
+      <div class="bump-desc" id="bump-desc">Click the checkbox to add this to your order.</div>
+    </div>
+
+    <button class="submit-btn" id="submit-btn">Complete Purchase</button>
+    <div id="submit-error"></div>
+    <p class="secure-note">🔒 256-bit SSL · Your card is never stored</p>
+
+    <div class="trust-strip">
+      <span class="trust-item">✅ Instant digital access</span>
+      <span class="trust-item">✅ Works on any device</span>
+      <span class="trust-item">✅ 60-day guarantee</span>
+    </div>
+  </div>
+
+  <!-- UPSELL (shown after main purchase, if upsell params present) -->
+  <div id="upsell-screen">
+    <div style="font-size:40px;margin-bottom:12px">🎉</div>
+    <h3 id="upsell-heading">Wait — one special offer before you go</h3>
+    <p id="upsell-body">Add this to your order now for a special price. One click, no new payment info needed.</p>
+    <button class="upsell-btn" id="upsell-yes-btn">Yes, Add It — <span id="upsell-price-label">$17</span></button>
+    <span class="upsell-no" id="upsell-no-btn">No thanks, I don't need this</span>
+  </div>
+
+  <!-- SUCCESS -->
+  <div id="success-screen">
+    <div class="success-card">
+      <div class="success-icon">✓</div>
+      <h2>You're in! Welcome to Better5.</h2>
+      <p class="success-sub">Your class is ready. Here's how to get started right now:</p>
+      <div class="success-steps">
+        <h4>Your next steps</h4>
+        <div class="step"><div class="step-num">1</div><p><strong>Check your email</strong> — your login link is on its way to <span id="success-email"></span></p></div>
+        <div class="step"><div class="step-num">2</div><p><strong>Log in to Better5</strong> — your class is waiting in your dashboard</p></div>
+        <div class="step"><div class="step-num">3</div><p><strong>Start Day 1 today</strong> — just 10-15 minutes and you're on your way</p></div>
+      </div>
+      <a href="https://my.better5.com/login" class="btn-login">Go to My Better5 Dashboard →</a>
+      <a href="https://better5.com" class="btn-secondary">Visit Better5.com</a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ─── Read URL params ───────────────────────────────────────────────────────────
+const params = new URLSearchParams(window.location.search);
+const PRODUCT = {
+  title:   params.get('title')   || 'Better5 Digital Class',
+  price:   parseInt(params.get('price') || '1900', 10), // cents
+  variant: params.get('variant') || '',
+  was:     params.get('was')     || '',
+  desc:    params.get('desc')    || 'Digital class · Instant access',
+  img:     params.get('img')     || '',
+};
+const BUMP = {
+  show:    !!params.get('bump_variant'),
+  title:   params.get('bump_title')   || 'Add-on Class',
+  price:   parseInt(params.get('bump_price') || '900', 10),
+  variant: params.get('bump_variant') || '',
+  desc:    params.get('bump_desc')    || '',
+};
+const UPSELL = {
+  show:    !!params.get('upsell_variant'),
+  title:   params.get('upsell_title')   || 'Special Offer',
+  price:   parseInt(params.get('upsell_price') || '1700', 10),
+  variant: params.get('upsell_variant') || '',
+  desc:    params.get('upsell_desc')    || '',
+};
+
+// ─── Populate product card ─────────────────────────────────────────────────────
+document.title = PRODUCT.title + ' — Better5';
+document.getElementById('product-name').textContent = PRODUCT.title;
+document.getElementById('product-desc').textContent = PRODUCT.desc;
+document.getElementById('product-price-display').textContent = '$' + (PRODUCT.price / 100).toFixed(0);
+if (PRODUCT.was) document.getElementById('product-was').textContent = '$' + PRODUCT.was;
+if (PRODUCT.img) {
+  const wrap = document.getElementById('product-img-wrap');
+  wrap.innerHTML = '<img class="product-img" src="' + PRODUCT.img + '" alt="' + PRODUCT.title + '">';
+}
+
+// ─── Bump ──────────────────────────────────────────────────────────────────────
+if (BUMP.show) {
+  document.getElementById('bump-box').style.display = 'block';
+  document.getElementById('bump-title-label').innerHTML = BUMP.title + ' — just <span id="bump-price-label">$' + (BUMP.price / 100).toFixed(0) + '</span>';
+  if (BUMP.desc) document.getElementById('bump-desc').textContent = BUMP.desc;
+}
+
+// ─── Upsell ────────────────────────────────────────────────────────────────────
+if (UPSELL.show) {
+  document.getElementById('upsell-heading').textContent = UPSELL.title;
+  if (UPSELL.desc) document.getElementById('upsell-body').textContent = UPSELL.desc;
+  document.getElementById('upsell-price-label').textContent = '$' + (UPSELL.price / 100).toFixed(0);
+}
+
+// ─── Stripe setup ─────────────────────────────────────────────────────────────
+const stripe = Stripe('pk_live_51Gem43AxlDjwZmzp2EwNQllIi4sgQ9fSljoP1t9tk9f1jMoo5lpUdIBIj1Uvyz3OtLffDz7KVZMtOgCaJP9xS3GU00Amv7lBYd');
+const elements = stripe.elements();
+
+const card = elements.create('card', {
+  hidePostalCode: true,
+  style: {
+    base: { fontFamily: 'Inter, sans-serif', fontSize: '15px', color: '#1a1a1a', '::placeholder': { color: '#9ca3af' } },
+    invalid: { color: '#dc2626' }
+  }
+});
+card.mount('#card-element');
+card.on('change', e => { document.getElementById('card-errors').textContent = e.error ? e.error.message : ''; });
+
+// Apple Pay / Google Pay
+const paymentRequest = stripe.paymentRequest({
+  country: 'CA', currency: 'cad',
+  total: { label: PRODUCT.title, amount: PRODUCT.price },
+  requestPayerName: true, requestPayerEmail: true,
+});
+const prButton = elements.create('paymentRequestButton', {
+  paymentRequest,
+  style: { paymentRequestButton: { type: 'buy', theme: 'dark', height: '50px' } }
+});
+paymentRequest.canMakePayment().then(result => {
+  if (result) {
+    prButton.mount('#payment-request-btn');
+    document.getElementById('or-divider').style.display = 'flex';
+  }
+});
+paymentRequest.on('paymentmethod', async (ev) => {
+  const [firstName, ...rest] = (ev.payerName || '').split(' ');
+  const lastName = rest.join(' ') || '';
+  // Save customer so upsell can reuse payment method
+  savedCustomer = { firstName, lastName, email: ev.payerEmail, paymentMethodId: ev.paymentMethod.id };
+  const bumpChecked = document.getElementById('bump-check')?.checked;
+  const result = await submitCheckout({
+    ...savedCustomer,
+    bump: bumpChecked,
+  });
+  if (result.success) {
+    savedCustomer.customerId = result.customerId;
+    savedCustomer.draftOrderId = result.draftOrderId;
+    ev.complete('success'); showPostPurchase();
+  }
+  else { ev.complete('fail'); }
+});
+
+// ─── Stored state for upsell ──────────────────────────────────────────────────
+let savedCustomer = {};
+
+async function submitCheckout({ firstName, lastName, email, paymentMethodId, bump }) {
+  const body = {
+    firstName, lastName, email, paymentMethodId,
+    title: PRODUCT.title, price: PRODUCT.price, variantId: PRODUCT.variant,
+  };
+  if (bump && BUMP.show) {
+    body.bump = true;
+    body.bumpTitle = BUMP.title;
+    body.bumpPrice = BUMP.price;
+    body.bumpVariantId = BUMP.variant;
+  }
+  const res = await fetch('https://better5-bundle.vercel.app/api/checkout-dynamic', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  return res.json();
+}
+
+function showPostPurchase() {
+  document.getElementById('checkout-screen').style.display = 'none';
+  const emailEl = document.getElementById('success-email'); if(emailEl && savedCustomer.email) emailEl.textContent = savedCustomer.email;
+  if (UPSELL.show) {
+    document.getElementById('upsell-screen').style.display = 'block';
+  } else {
+    document.getElementById('success-screen').style.display = 'block';
+  }
+}
+
+// ─── Form submit ──────────────────────────────────────────────────────────────
+document.getElementById('submit-btn').addEventListener('click', async () => {
+  const btn = document.getElementById('submit-btn');
+  const errorEl = document.getElementById('submit-error');
+  const firstName = document.getElementById('first-name').value.trim();
+  const lastName = document.getElementById('last-name').value.trim();
+  const email = document.getElementById('email').value.trim();
+
+  if (!firstName || !lastName || !email) {
+    errorEl.textContent = 'Please fill in all fields.';
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'Processing...';
+  errorEl.textContent = '';
+
+  try {
+    const { paymentMethod, error } = await stripe.createPaymentMethod({
+      type: 'card', card,
+      billing_details: { name: `${firstName} ${lastName}`, email },
+    });
+
+    if (error) {
+      errorEl.textContent = error.message;
+      btn.disabled = false;
+      btn.textContent = 'Complete Purchase';
+      return;
+    }
+
+    savedCustomer = { firstName, lastName, email, paymentMethodId: paymentMethod.id };
+    const bumpChecked = document.getElementById('bump-check')?.checked;
+    const result = await submitCheckout({ ...savedCustomer, bump: bumpChecked });
+    console.log('API result:', JSON.stringify(result));
+
+    if (result.success) {
+      savedCustomer.customerId = result.customerId;
+      savedCustomer.draftOrderId = result.draftOrderId;
+      showPostPurchase();
+    } else {
+      errorEl.textContent = result.error || 'Something went wrong. Please try again.';
+      btn.disabled = false;
+      btn.textContent = 'Complete Purchase';
+    }
+  } catch (e) {
+    console.error('Checkout exception:', e);
+    errorEl.textContent = 'Error: ' + (e.message || 'Something went wrong. Please try again.');
+    btn.disabled = false;
+    btn.textContent = 'Complete Purchase';
+  }
+});
+
+// ─── Upsell handlers ──────────────────────────────────────────────────────────
+document.getElementById('upsell-yes-btn')?.addEventListener('click', async () => {
+  const btn = document.getElementById('upsell-yes-btn');
+  btn.textContent = 'Adding...';
+  btn.disabled = true;
+  try {
+    await fetch('https://better5-bundle.vercel.app/api/checkout-dynamic', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'upsell',
+        customerId: savedCustomer.customerId,
+        draftOrderId: savedCustomer.draftOrderId,
+        paymentMethodId: savedCustomer.paymentMethodId,
+        firstName: savedCustomer.firstName,
+        lastName: savedCustomer.lastName,
+        email: savedCustomer.email,
+        upsellTitle: UPSELL.title,
+        upsellPrice: UPSELL.price,
+        upsellVariantId: UPSELL.variant,
+      }),
+    });
+  } catch(e) { console.error('Upsell error:', e); }
+  document.getElementById('upsell-screen').style.display = 'none';
+  const emailEl = document.getElementById('success-email');
+  if(emailEl && savedCustomer.email) emailEl.textContent = savedCustomer.email;
+  document.getElementById('success-screen').style.display = 'block';
+});
+
+document.getElementById('upsell-no-btn')?.addEventListener('click', async () => {
+  // Complete draft order (no upsell) so it becomes a real Shopify order
+  try {
+    await fetch('https://better5-bundle.vercel.app/api/checkout-dynamic', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'complete',
+        draftOrderId: savedCustomer.draftOrderId,
+      }),
+    });
+  } catch(e) {}
+  document.getElementById('upsell-screen').style.display = 'none';
+  const emailEl = document.getElementById('success-email');
+  if(emailEl && savedCustomer.email) emailEl.textContent = savedCustomer.email;
+  document.getElementById('success-screen').style.display = 'block';
+});
+</script>
+</body>
+</html>

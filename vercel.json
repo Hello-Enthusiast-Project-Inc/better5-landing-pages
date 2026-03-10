@@ -27,6 +27,14 @@
     {
       "source": "/hip-pain",
       "destination": "/better5-hip-pain.html"
+    },
+    {
+      "source": "/checkout",
+      "destination": "/checkout.html"
+    },
+    {
+      "source": "/bone-density",
+      "destination": "/bone-density.html"
     }
   ],
   "headers": [

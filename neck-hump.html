@@ -144,7 +144,7 @@ paymentRequest.on('paymentmethod', async (ev) => {
     <span class="hero-bullet">✓ Very Easy / Gentle</span>
     <span class="hero-bullet">✓ Lifetime Access</span>
   </div>
-  <button class="hero-cta" onclick="document.getElementById('checkout-anchor').scrollIntoView({behavior:'smooth'})">Fix My Posture — $19 →</button>
+  <button class="hero-cta" onclick="window.location.href='/checkout?title=Fix%20Your%20Neck%20Hump%20%26%20Shoulder%20Slouch&price=1900&variant=45871014412477&was=47&bump_title=7%20Days%20To%20Improve%20Your%20Posture&bump_price=900&bump_variant=41047210688701&upsell_title=Better%20Balance%20Bundle&upsell_price=1700&upsell_variant=41292881854653'">Fix My Posture — $19 →</button>
   <p class="hero-price">One-time · <strong>60-day money-back guarantee</strong> · No subscription ever</p>
 </div>
 
@@ -235,67 +235,22 @@ paymentRequest.on('paymentmethod', async (ev) => {
 
 <div class="checkout-section" id="checkout-anchor">
   <div class="checkout-inner">
-    <h2>Start Standing Taller — Today</h2>
-    <p class="subtitle">Join thousands of students who finally fixed their posture at home for $19</p>
-    <div class="countdown-bar">⏰ Special pricing expires in: <span id="countdown">14:59</span></div>
+    <h2>Get Instant Access Today</h2>
+    <p class="subtitle">Join thousands of seniors who've already started</p>
     <div class="price-display">
       <div class="original">Regular price: $47</div>
       <div class="current">$19</div>
       <div class="savings">You save $28 today</div>
     </div>
-
-    <div id="checkout-form" class="checkout-form">
-            <div id="payment-request-btn"></div>
-      <div class="or-divider" id="or-divider" style="display:none">or pay by card</div>
-<div class="social-proof-row">
-        <span class="stars">★★★★★</span>
-        <span><strong>620 students</strong> started this week</span>
-      </div>
-      <div class="form-row">
-        <div><label class="field-label">First Name</label><input type="text" id="firstName" placeholder="Jane"></div>
-        <div><label class="field-label">Last Name</label><input type="text" id="lastName" placeholder="Smith"></div>
-      </div>
-      <div class="form-field">
-        <label class="field-label">Email Address</label>
-        <input type="email" id="email" placeholder="jane@example.com">
-      </div>
-      <div class="form-field">
-        <label class="field-label">Card Details</label>
-        <div id="card-element"></div>
-        <div id="card-error"></div>
-      </div>
-      <label class="order-bump">
-        <input type="checkbox" id="bump-check" onchange="toggleBump()">
-        <div>
-          <div class="bump-title">⚡ YES — Add 7 Day Gentle Upper Back Strengthening for just $9</div>
-          <div class="bump-desc">Specifically targets the upper back muscles that support good posture long-term. Perfect companion. Normally $19 — add it now for $9.</div>
-        </div>
-      </label>
-      <button id="submit-btn" class="submit-btn" onclick="handleCheckout()">Fix My Posture — Get Instant Access for $19</button>
-      <p class="secure-note">🔒 256-bit SSL · 60-day money-back guarantee · No subscription ever</p>
-    </div>
-
-    <div id="checkout-upsell">
-      <div class="upsell-badge">⚡ WAIT — ONE-TIME OFFER</div>
-      <div style="font-size:40px;margin-bottom:12px">🎉</div>
-      <h3 style="font-family:'Merriweather',serif;font-size:20px;font-weight:900;color:var(--navy);margin-bottom:12px">Your order is confirmed! Add the Better Balance Bundle for just $17?</h3>
-      <p style="font-size:14px;color:#374151;margin-bottom:24px">4 more programs focused on balance and fall prevention. Normally $47 — yours for $17 right now. <strong>No need to re-enter your card.</strong></p>
-      <button class="upsell-btn" id="upsell-btn" onclick="acceptUpsell()">Yes — Add Better Balance Bundle for $17 →</button>
-      <button class="upsell-decline" onclick="declineUpsell()">No thanks, my posture is fine as-is</button>
-    </div>
-
-    <div id="checkout-success">
-      <div style="font-size:52px;margin-bottom:16px">🎉</div>
-      <h3 style="font-family:'Merriweather',serif;font-size:22px;font-weight:900;margin-bottom:10px;color:var(--navy)">You're all set!</h3>
-      <p style="font-size:15px;color:#374151">Check your email — your access link is on its way. Day 1 is waiting. Let's fix that hump. 💪</p>
-    </div>
+    <a href="/checkout?title=Fix%20Your%20Neck%20Hump%20%26%20Shoulder%20Slouch&price=1900&variant=45871014412477&was=47&bump_title=7%20Days%20To%20Improve%20Your%20Posture&bump_price=900&bump_variant=41047210688701&upsell_title=Better%20Balance%20Bundle&upsell_price=1700&upsell_variant=41292881854653" class="submit-btn" style="display:block;text-align:center;text-decoration:none;padding:18px 32px;font-size:18px;font-weight:800;border-radius:10px;background:#e6a020;color:white;margin-top:16px">Get Instant Access — $19 →</a>
+    <p class="secure-note">🔒 256-bit SSL · 60-day money-back guarantee · No subscription ever</p>
   </div>
 </div>
 
 <div style="background:var(--navy);color:white;text-align:center;padding:48px 20px">
   <h2 style="font-family:'Merriweather',serif;color:white;font-size:clamp(22px,4vw,32px);max-width:600px;margin:0 auto 16px">You've been looking at that hump long enough. Let's fix it.</h2>
   <p style="color:#94a3b8;font-size:16px;max-width:480px;margin:0 auto 28px">10 minutes a day. 5 days. Gentle stretching + strengthening. A posture you're proud of.</p>
-  <button class="hero-cta" onclick="document.getElementById('checkout-anchor').scrollIntoView({behavior:'smooth'})">Yes — I Want To Fix My Posture →</button>
+  <button class="hero-cta" onclick="window.location.href='/checkout?title=Fix%20Your%20Neck%20Hump%20%26%20Shoulder%20Slouch&price=1900&variant=45871014412477&was=47&bump_title=7%20Days%20To%20Improve%20Your%20Posture&bump_price=900&bump_variant=41047210688701&upsell_title=Better%20Balance%20Bundle&upsell_price=1700&upsell_variant=41292881854653'">Yes — I Want To Fix My Posture →</button>
   <p style="color:#64748b;font-size:13px;margin-top:12px">$19 one-time · Instant access · 60-day guarantee</p>
 </div>
 

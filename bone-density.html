@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7 Day Gentle Bone Density Booster — Better5</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Merriweather:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--navy:#1b2d4f;--teal:#1b6f5c;--teal-light:#e8f5f1;--orange:#e85d04;--gray:#6b7280;--light:#f9fafb;--red:#dc2626}
+  body{font-family:'Inter',-apple-system,sans-serif;color:#1a1a1a;background:white;line-height:1.7}
+
+  /* TOPBAR */
+  .topbar{background:var(--orange);color:white;text-align:center;padding:10px 16px;font-size:14px;font-weight:700}
+
+  /* HERO */
+  .hero{background:var(--navy);color:white;padding:52px 20px 60px;text-align:center}
+  .badge{display:inline-block;background:var(--orange);color:white;font-size:12px;font-weight:800;padding:5px 16px;border-radius:20px;margin-bottom:20px;text-transform:uppercase;letter-spacing:.5px}
+  .hero h1{font-family:'Merriweather',serif;font-size:clamp(26px,5vw,46px);font-weight:900;line-height:1.2;max-width:800px;margin:0 auto 16px}
+  .hero h1 em{font-style:italic;color:#7dd3c0}
+  .hero .subhead{font-size:clamp(15px,2vw,19px);color:#cbd5e1;max-width:620px;margin:0 auto 30px;line-height:1.7}
+  .hero-proof{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:36px}
+  .hero-chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:30px;padding:7px 16px;font-size:13px;font-weight:600}
+  .hero-cta{display:inline-block;background:var(--orange);color:white;font-size:18px;font-weight:800;padding:18px 44px;border-radius:10px;border:none;cursor:pointer;font-family:inherit;transition:background .2s;text-decoration:none;box-shadow:0 4px 18px rgba(232,93,4,.35)}
+  .hero-cta:hover{background:#c44d02}
+  .hero-price-note{margin-top:12px;font-size:14px;color:#94a3b8}
+  .hero-price-note strong{color:white}
+
+  /* FEAR SECTION */
+  .fear{background:#fff8f5;border-top:4px solid var(--orange);padding:44px 20px}
+  .fear-inner{max-width:680px;margin:0 auto}
+  .fear h2{font-family:'Merriweather',serif;font-size:clamp(20px,3vw,26px);color:var(--navy);margin-bottom:16px;line-height:1.35}
+  .fear p{font-size:16px;color:#374151;line-height:1.85;margin-bottom:14px}
+  .stat-box{background:white;border-left:4px solid var(--red);border-radius:0 10px 10px 0;padding:16px 20px;margin:24px 0}
+  .stat-box p{margin:0;font-size:15px;color:#7f1d1d;font-weight:500;font-style:italic}
+
+  /* SOLUTION */
+  .solution{background:white;padding:52px 20px}
+  .solution-inner{max-width:720px;margin:0 auto}
+  .section-label{display:inline-block;background:var(--teal-light);color:var(--teal);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;padding:4px 14px;border-radius:20px;margin-bottom:14px}
+  .solution h2{font-family:'Merriweather',serif;font-size:clamp(20px,3vw,28px);color:var(--navy);margin-bottom:16px;line-height:1.35}
+  .solution p{font-size:16px;color:#374151;line-height:1.85;margin-bottom:14px}
+
+  /* WHAT YOU GET */
+  .wyg{background:var(--light);padding:52px 20px}
+  .wyg-inner{max-width:760px;margin:0 auto;text-align:center}
+  .wyg h2{font-family:'Merriweather',serif;font-size:clamp(20px,3vw,28px);color:var(--navy);margin-bottom:8px}
+  .wyg .sub{color:var(--gray);font-size:15px;margin-bottom:36px;font-style:italic}
+  .wyg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+  .wyg-card{background:white;border-radius:12px;padding:22px 18px;box-shadow:0 2px 10px rgba(0,0,0,.06);text-align:left}
+  .wyg-card .icon{font-size:24px;margin-bottom:10px}
+  .wyg-card h4{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:6px}
+  .wyg-card p{font-size:13px;color:var(--gray);line-height:1.6}
+
+  /* PROOF */
+  .proof{background:white;padding:52px 20px}
+  .proof-inner{max-width:780px;margin:0 auto}
+  .proof h2{font-family:'Merriweather',serif;font-size:clamp(20px,3vw,26px);color:var(--navy);text-align:center;margin-bottom:32px}
+  .reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .review{background:#f9fafb;border-radius:12px;padding:22px}
+  .stars{color:#f59e0b;font-size:16px;margin-bottom:8px;letter-spacing:2px}
+  .review p{font-size:14px;color:#374151;line-height:1.7;font-style:italic;margin-bottom:12px}
+  .reviewer{font-size:13px;font-weight:700;color:var(--navy)}
+  .reviewer span{font-weight:400;color:var(--gray)}
+
+  /* WHO ITS FOR */
+  .who{background:var(--teal-light);padding:44px 20px}
+  .who-inner{max-width:680px;margin:0 auto}
+  .who h2{font-family:'Merriweather',serif;font-size:clamp(18px,2.5vw,24px);color:var(--teal);margin-bottom:20px}
+  .who ul{list-style:none}
+  .who li{font-size:15px;color:#1a3a2f;padding:8px 0;border-bottom:1px solid rgba(27,111,92,.1);display:flex;gap:10px}
+  .who li:last-child{border:none}
+  .who li::before{content:'✓';color:var(--teal);font-weight:800;flex-shrink:0}
+
+  /* INSTRUCTOR */
+  .instructor{background:var(--navy);color:white;padding:44px 20px;text-align:center}
+  .instructor-inner{max-width:620px;margin:0 auto}
+  .instructor img{width:80px;height:80px;border-radius:50%;object-fit:cover;margin-bottom:16px;border:3px solid rgba(255,255,255,.2)}
+  .instructor h3{font-family:'Merriweather',serif;font-size:20px;margin-bottom:6px}
+  .instructor .title{color:#94a3b8;font-size:14px;margin-bottom:16px}
+  .instructor p{font-size:15px;color:#cbd5e1;line-height:1.8}
+
+  /* FAQ */
+  .faq{background:var(--light);padding:44px 20px}
+  .faq-inner{max-width:640px;margin:0 auto}
+  .faq h2{font-family:'Merriweather',serif;font-size:22px;color:var(--navy);margin-bottom:24px}
+  .faq-item{border-bottom:1px solid #e5e7eb;padding:16px 0}
+  .faq-item strong{font-size:15px;color:var(--navy);display:block;margin-bottom:6px}
+  .faq-item p{font-size:14px;color:var(--gray);margin:0;line-height:1.75}
+
+  /* CHECKOUT CTA */
+  .cta-section{background:var(--navy);padding:64px 20px;text-align:center}
+  .cta-inner{max-width:500px;margin:0 auto}
+  .cta-inner h2{font-family:'Merriweather',serif;font-size:clamp(22px,4vw,32px);color:white;margin-bottom:10px;line-height:1.25}
+  .cta-inner .sub{color:#94a3b8;font-size:15px;font-style:italic;margin-bottom:30px}
+  .price-display{margin-bottom:24px}
+  .price-was{font-size:16px;color:#94a3b8;text-decoration:line-through;margin-bottom:4px}
+  .price-now{font-family:'Merriweather',serif;font-size:56px;font-weight:900;color:white;line-height:1}
+  .price-save{display:inline-block;background:var(--orange);color:white;font-size:12px;font-weight:800;padding:5px 16px;border-radius:20px;margin-top:8px;text-transform:uppercase}
+  .guarantee{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:14px 20px;margin-bottom:24px;font-size:14px;color:#cbd5e1}
+
+  @media(max-width:600px){
+    .wyg-grid{grid-template-columns:1fr 1fr}
+    .reviews{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">Limited Time: Get The 7 Day Bone Density Booster for just $19</div>
+
+<div class="hero">
+  <div class="badge">Digital Class for 60+</div>
+  <h1>The Gentle 7-Day Plan to <em>Strengthen Your Bones</em> Without Leaving Home</h1>
+  <p class="subhead">Doctor-endorsed, chair-supported exercises designed specifically for older adults with osteoporosis or low bone density — safe, simple, and proven to help.</p>
+  <div class="hero-proof">
+    <span class="hero-chip">✓ 7 Days of Guided Workouts</span>
+    <span class="hero-chip">✓ No Equipment Needed</span>
+    <span class="hero-chip">✓ Chair-Supported &amp; Safe</span>
+    <span class="hero-chip">✓ Instant Access</span>
+    <span class="hero-chip">✓ Works for All Fitness Levels</span>
+  </div>
+  <a href="#checkout-anchor" class="hero-cta" onclick="document.getElementById('checkout-anchor').scrollIntoView({behavior:'smooth'});return false;">Start Building Stronger Bones — $19 →</a>
+  <p class="hero-price-note">One-time payment · <strong>Instant digital access</strong> · 60-day guarantee</p>
+</div>
+
+<div class="fear">
+  <div class="fear-inner">
+    <h2>Bone loss happens silently — and most people don't act until it's too late</h2>
+    <p>After 50, women can lose up to 2% of their bone density every single year. Men aren't immune either. The problem? You can't feel it happening. By the time a fracture occurs, serious damage has often already been done.</p>
+    <div class="stat-box">
+      <p>"1 in 3 women and 1 in 5 men over 50 will experience an osteoporotic fracture in their lifetime." — International Osteoporosis Foundation</p>
+    </div>
+    <p>The good news: the right exercises can genuinely slow that loss — and even help rebuild density. You don't need a gym, heavy weights, or high-impact moves. Just the right kind of movement, done consistently.</p>
+    <p>That's exactly what this 7-day program gives you.</p>
+  </div>
+</div>
+
+<div class="solution">
+  <div class="solution-inner">
+    <div class="section-label">The Program</div>
+    <h2>7 days of targeted, bone-strengthening exercises — designed for older adults</h2>
+    <p>The <strong>7 Day Gentle Bone Density Booster</strong> is a guided digital class from Better5 — the #1 fitness platform for adults 60+. Every workout is designed to put the right kind of gentle stress on your bones to trigger healthy bone-building response, without risking injury.</p>
+    <p>No jumping. No heavy lifting. No getting down on the floor. All exercises are done standing or with a chair for support — so it's safe even if you have balance concerns or joint sensitivity.</p>
+    <p>Just 7 focused days. Clear video instruction. Real results that compound over time.</p>
+  </div>
+</div>
+
+<div class="wyg">
+  <div class="wyg-inner">
+    <h2>Everything included in your $19</h2>
+    <p class="sub">Instant access the moment you purchase</p>
+    <div class="wyg-grid">
+      <div class="wyg-card"><div class="icon">📹</div><h4>7 Follow-Along Video Classes</h4><p>One for each day — just press play and follow along at your own pace.</p></div>
+      <div class="wyg-card"><div class="icon">🦴</div><h4>Bone-Targeted Movement</h4><p>Exercises scientifically chosen to stimulate bone density in hips, spine, and wrists.</p></div>
+      <div class="wyg-card"><div class="icon">🪑</div><h4>Chair-Supported &amp; Safe</h4><p>Every move is done standing or seated — no floor work, no fall risk.</p></div>
+      <div class="wyg-card"><div class="icon">⏱️</div><h4>Short &amp; Manageable</h4><p>Each session is 10-20 minutes. Fits any schedule, no gym required.</p></div>
+      <div class="wyg-card"><div class="icon">📱</div><h4>Works on Any Device</h4><p>Phone, tablet, laptop, or TV. Stream anytime, anywhere — yours to keep.</p></div>
+      <div class="wyg-card"><div class="icon">👩‍⚕️</div><h4>Doctor-Endorsed Approach</h4><p>Program reviewed and recommended by medical professionals for older adults.</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="proof">
+  <div class="proof-inner">
+    <h2>What Better5 members are saying</h2>
+    <div class="reviews">
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>"I've been doing Better5 classes for 6 months and my last bone density scan actually showed improvement. My doctor was surprised. I wasn't — these classes work."</p>
+        <div class="reviewer">Margaret T. <span>— Age 71, British Columbia</span></div>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>"Finally a program I can actually do. No jumping, no getting on the floor. My balance has improved and I feel so much more confident walking."</p>
+        <div class="reviewer">Patricia H. <span>— Age 68, Ontario</span></div>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>"My physiotherapist actually recommended Better5 after my diagnosis. The instructions are clear, the pace is perfect, and I never feel like I'm going to hurt myself."</p>
+        <div class="reviewer">Sandra K. <span>— Age 74, Alberta</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="who">
+  <div class="who-inner">
+    <h2>This program is for you if...</h2>
+    <ul>
+      <li>You've been diagnosed with osteoporosis or osteopenia</li>
+      <li>Your doctor told you to do weight-bearing exercise but you're not sure what's safe</li>
+      <li>You're concerned about falls and want to build stability alongside bone strength</li>
+      <li>You want a structured, guided program — not random YouTube videos</li>
+      <li>You've tried gym classes but found them too intense, too fast, or designed for younger people</li>
+      <li>You want something you can do at home, at your own pace, any time you like</li>
+    </ul>
+  </div>
+</div>
+
+<div class="instructor">
+  <div class="instructor-inner">
+    <img src="https://better5.com/wp-content/uploads/2022/06/better5-instructor.jpg" alt="Better5 Instructor" onerror="this.style.display='none'">
+    <h3>Better5 — Built for 60+</h3>
+    <div class="title">The #1 Digital Fitness Platform for Older Adults</div>
+    <p>Better5 was created specifically for adults over 60 who want to stay strong, mobile, and independent. Every class is designed with your safety in mind — and backed by research on what actually works for aging bodies. Over 30,000 members trust Better5 to help them feel their best.</p>
+  </div>
+</div>
+
+<div class="faq">
+  <div class="faq-inner">
+    <h2>Common Questions</h2>
+    <div class="faq-item"><strong>Is this safe if I already have osteoporosis?</strong><p>Yes — this program is specifically designed for people with osteoporosis or low bone density. All exercises are low-impact and chair-supported. Always check with your doctor if you have specific concerns.</p></div>
+    <div class="faq-item"><strong>Do I need any equipment?</strong><p>No. Just a sturdy chair and a small amount of space. That's it.</p></div>
+    <div class="faq-item"><strong>How long are the daily workouts?</strong><p>Each session is between 10 and 20 minutes — short enough to fit into any day.</p></div>
+    <div class="faq-item"><strong>How do I access the classes?</strong><p>Immediately after purchase you'll receive an email with your access link. Stream on any device — phone, tablet, laptop, or smart TV.</p></div>
+    <div class="faq-item"><strong>What if it's not right for me?</strong><p>You're covered by a 60-day satisfaction guarantee. If you're not happy, we'll refund you — no questions asked.</p></div>
+  </div>
+</div>
+
+<div class="cta-section" id="checkout-anchor">
+  <div class="cta-inner">
+    <h2>Start Strengthening Your Bones Today</h2>
+    <p class="sub">7 days. At home. Completely safe for older adults.</p>
+    <div class="price-display">
+      <div class="price-was">Regular price: $29</div>
+      <div class="price-now">$19</div>
+      <div class="price-save">Save $10 — Limited Time</div>
+    </div>
+    <div class="guarantee">60-day satisfaction guarantee — if you're not happy, we'll refund you. No questions asked.</div>
+    <a href="https://try.better5.com/checkout?title=7+Day+Gentle+Bone+Density+Booster&price=100&variant=41051883143357&was=29&desc=Bone-strengthening+exercises+for+older+adults&bump_title=7+Day+Indoor+Walking+Workout&bump_price=900&bump_variant=42250944643261&bump_desc=Add+the+walking+workout+to+build+even+more+bone+density+and+balance&upsell_title=Better+Balance+Bundle&upsell_price=1700&upsell_variant=41292881854653&upsell_desc=Add+the+Better+Balance+Bundle+to+complete+your+bone+health+plan"
+       class="hero-cta">Yes, I Want Stronger Bones — $19 →</a>
+    <p style="margin-top:14px;font-size:13px;color:#94a3b8">One-time payment · Instant access · Works on any device</p>
+  </div>
+</div>
+
+</body>
+</html>

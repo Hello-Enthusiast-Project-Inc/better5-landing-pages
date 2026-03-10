@@ -144,7 +144,7 @@ paymentRequest.on('paymentmethod', async (ev) => {
     <span class="hero-bullet">✓ Very Easy / Gentle</span>
     <span class="hero-bullet">✓ Lifetime Access</span>
   </div>
-  <button class="hero-cta" onclick="document.getElementById('checkout-anchor').scrollIntoView({behavior:'smooth'})">Protect Myself — $19 →</button>
+  <button class="hero-cta" onclick="window.location.href='/checkout?title=Fall%20Prevention%20Exercises&price=1900&variant=43031193714877&was=47&bump_title=7%20Day%20Indoor%20Walking%20Workout&bump_price=900&bump_variant=42250944643261&upsell_title=Better%20Balance%20Bundle&upsell_price=1700&upsell_variant=41292881854653'">Protect Myself — $19 →</button>
   <p class="hero-price">One-time · <strong>60-day money-back guarantee</strong> · No subscription ever</p>
 </div>
 
@@ -235,67 +235,22 @@ paymentRequest.on('paymentmethod', async (ev) => {
 
 <div class="checkout-section" id="checkout-anchor">
   <div class="checkout-inner">
-    <h2>Start Protecting Yourself Today</h2>
-    <p class="subtitle">$19 is nothing compared to the cost of a fall. Join 12,000+ seniors who took action.</p>
-    <div class="countdown-bar">⏰ Special pricing expires in: <span id="countdown">14:59</span></div>
+    <h2>Get Instant Access Today</h2>
+    <p class="subtitle">Join thousands of seniors who've already started</p>
     <div class="price-display">
       <div class="original">Regular price: $47</div>
       <div class="current">$19</div>
       <div class="savings">You save $28 today</div>
     </div>
-
-    <div id="checkout-form" class="checkout-form">
-            <div id="payment-request-btn"></div>
-      <div class="or-divider" id="or-divider" style="display:none">or pay by card</div>
-<div class="social-proof-row">
-        <span class="stars">★★★★★</span>
-        <span><strong>1,200+ seniors</strong> protected this month</span>
-      </div>
-      <div class="form-row">
-        <div><label class="field-label">First Name</label><input type="text" id="firstName" placeholder="Jane"></div>
-        <div><label class="field-label">Last Name</label><input type="text" id="lastName" placeholder="Smith"></div>
-      </div>
-      <div class="form-field">
-        <label class="field-label">Email Address</label>
-        <input type="email" id="email" placeholder="jane@example.com">
-      </div>
-      <div class="form-field">
-        <label class="field-label">Card Details</label>
-        <div id="card-element"></div>
-        <div id="card-error"></div>
-      </div>
-      <label class="order-bump">
-        <input type="checkbox" id="bump-check" onchange="toggleBump()">
-        <div>
-          <div class="bump-title">⚡ YES — Add the 7 Day Indoor Walking Workout for just $9</div>
-          <div class="bump-desc">Rebuild your walking confidence indoors. Normally $19 — add it now for $9. Perfect companion to fall prevention training.</div>
-        </div>
-      </label>
-      <button id="submit-btn" class="submit-btn" onclick="handleCheckout()">Protect Myself — Get Instant Access for $19</button>
-      <p class="secure-note">🔒 256-bit SSL · 60-day money-back guarantee · No subscription ever</p>
-    </div>
-
-    <div id="checkout-upsell">
-      <div class="upsell-badge">⚡ WAIT — ONE-TIME OFFER</div>
-      <div style="font-size:40px;margin-bottom:12px">🎉</div>
-      <h3 style="font-family:'Merriweather',serif;font-size:20px;font-weight:900;color:var(--navy);margin-bottom:12px">Your order is confirmed! Add the Better Balance Bundle for just $17?</h3>
-      <p style="font-size:14px;color:#374151;margin-bottom:24px">4 more programs focused on balance and fall prevention. Normally $47 — yours for $17 right now. <strong>No need to re-enter your card.</strong></p>
-      <button class="upsell-btn" id="upsell-btn" onclick="acceptUpsell()">Yes — Add Better Balance Bundle for $17 →</button>
-      <button class="upsell-decline" onclick="declineUpsell()">No thanks, one class is enough for me</button>
-    </div>
-
-    <div id="checkout-success">
-      <div style="font-size:52px;margin-bottom:16px">🎉</div>
-      <h3 style="font-family:'Merriweather',serif;font-size:22px;font-weight:900;margin-bottom:10px;color:var(--navy)">You're all set!</h3>
-      <p style="font-size:15px;color:#374151">Check your email — your access link is on its way. Start Day 1 today — your stronger, steadier self is 5 days away. 💪</p>
-    </div>
+    <a href="/checkout?title=Fall%20Prevention%20Exercises&price=1900&variant=43031193714877&was=47&bump_title=7%20Day%20Indoor%20Walking%20Workout&bump_price=900&bump_variant=42250944643261&upsell_title=Better%20Balance%20Bundle&upsell_price=1700&upsell_variant=41292881854653" class="submit-btn" style="display:block;text-align:center;text-decoration:none;padding:18px 32px;font-size:18px;font-weight:800;border-radius:10px;background:#e6a020;color:white;margin-top:16px">Get Instant Access — $19 →</a>
+    <p class="secure-note">🔒 256-bit SSL · 60-day money-back guarantee · No subscription ever</p>
   </div>
 </div>
 
 <div style="background:var(--navy);color:white;text-align:center;padding:48px 20px">
   <h2 style="font-family:'Merriweather',serif;color:white;font-size:clamp(22px,4vw,32px);max-width:600px;margin:0 auto 16px">A fall can change everything in an instant. This class can change that risk in 5 days.</h2>
   <p style="color:#94a3b8;font-size:16px;max-width:480px;margin:0 auto 28px">15 minutes a day. 5 days. The specific muscles that keep you upright — finally trained.</p>
-  <button class="hero-cta" onclick="document.getElementById('checkout-anchor').scrollIntoView({behavior:'smooth'})">Yes — I Want To Protect Myself →</button>
+  <button class="hero-cta" onclick="window.location.href='/checkout?title=Fall%20Prevention%20Exercises&price=1900&variant=43031193714877&was=47&bump_title=7%20Day%20Indoor%20Walking%20Workout&bump_price=900&bump_variant=42250944643261&upsell_title=Better%20Balance%20Bundle&upsell_price=1700&upsell_variant=41292881854653'">Yes — I Want To Protect Myself →</button>
   <p style="color:#64748b;font-size:13px;margin-top:12px">$19 one-time · Instant access · 60-day guarantee</p>
 </div>
 
