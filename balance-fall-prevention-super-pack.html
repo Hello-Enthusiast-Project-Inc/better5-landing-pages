@@ -218,11 +218,13 @@
   .bundle-card .card-img-wrap {
     flex-shrink: 0;
     width: 200px;
+    align-self: stretch;
   }
   .bundle-card .card-img {
     width: 100%;
-    height: auto;
+    height: 100%;
     display: block;
+    object-fit: cover;
   }
   .bundle-card .card-body { padding: 24px 24px 20px; flex: 1; }
   .bundle-card .card-label {
@@ -286,7 +288,8 @@
   }
   @media (max-width: 640px) {
     .bundle-card { flex-direction: column; }
-    .bundle-card .card-img-wrap { width: 100%; }
+    .bundle-card .card-img-wrap { width: 100%; align-self: auto; }
+    .bundle-card .card-img { height: 220px; }
   }
 
   /* TESTIMONIALS */
@@ -646,7 +649,7 @@
     <!-- PROGRAM 1 -->
     <div class="bundle-card">
       <div class="card-img-wrap">
-        <img class="card-img" src="https://cdn.shopify.com/s/files/1/0279/1440/3914/files/FallPreventionExercises_1920x1920_e6b2d61b-c631-442a-991d-855d26745233.png?v=1695061858" alt="Fall Prevention Exercises For Older Adults" />
+        <img class="card-img" src="https://cdn.shopify.com/s/files/1/0279/1440/3914/files/Fallpreventionexercisesforseniors-1.jpg?v=1695304367" alt="Senior woman doing fall prevention exercises" />
       </div>
       <div class="card-body">
         <p class="card-label">Zero Floorwork</p>
@@ -673,7 +676,7 @@
     <!-- PROGRAM 2 -->
     <div class="bundle-card">
       <div class="card-img-wrap">
-        <img class="card-img" src="https://cdn.shopify.com/s/files/1/0279/1440/3914/files/FallPreventionExercises-Volume2_1920x1920_158332bf-7123-4e1d-ba07-8b716f2165a5.png?v=1709591692" alt="Fall Prevention Exercises Volume 2" />
+        <img class="card-img" src="https://cdn.shopify.com/s/files/1/0279/1440/3914/files/fallpreventionexercisesvolume2forolderadults1.jpg?v=1709909999" alt="Senior woman doing fall prevention exercises volume 2" />
       </div>
       <div class="card-body">
         <p class="card-label">Zero Floorwork</p>
@@ -700,7 +703,7 @@
     <!-- PROGRAM 3 -->
     <div class="bundle-card">
       <div class="card-img-wrap">
-        <img class="card-img" src="https://cdn.shopify.com/s/files/1/0279/1440/3914/files/Balance_CoordinationBooster_1920x1920_e0e100e4-07a9-43bb-9acc-3a1dd8ef706b.png?v=1699316386" alt="Balance &amp; Coordination Booster" />
+        <img class="card-img" src="https://cdn.shopify.com/s/files/1/0279/1440/3914/files/balanceandcoordinationexercisesforolderadults-1.jpg?v=1699626486" alt="Senior woman doing balance and coordination exercises" />
       </div>
       <div class="card-body">
         <p class="card-label">Zero Floorwork</p>
@@ -727,7 +730,7 @@
     <!-- PROGRAM 4 -->
     <div class="bundle-card">
       <div class="card-img-wrap">
-        <img class="card-img" src="https://cdn.shopify.com/s/files/1/0279/1440/3914/products/ScreenShot2021-11-02at11.18.52AM.png?v=1635877151" alt="Better Balance with Chair Assisted Leg Strengthening" />
+        <img class="card-img" src="https://cdn.shopify.com/s/files/1/0279/1440/3914/products/Day1_675edcf3-7f0c-4454-945d-8e1ff4bc708a.jpg?v=1668649832" alt="Senior woman doing chair assisted leg strengthening" />
       </div>
       <div class="card-body">
         <p class="card-label">Zero Floorwork</p>
@@ -918,13 +921,13 @@
       </div>
     </div>
 
-    <p><span class="discount-badge-large">80% Off Today</span></p>
+    <p style="text-align:center;"><span class="discount-badge-large">80% Off Today</span></p>
 
     <div class="price-row">
       <p class="regular-price">Total value: $188</p>
       <p class="sale-price"><sup>$</sup>27</p>
     </div>
-    <a href="CHECKOUT_LINK" class="final-btn">Start Improving My Balance Today</a>
+    <a href="CHECKOUT_LINK" class="final-btn">Yes, I want better balance for 80% off!</a>
     <p class="guarantee-note"><strong>90-Day Money-Back Guarantee.</strong> If you are not satisfied for any reason, contact us for a full refund. No hassle, no questions.<br /><br />Instant digital access. Own all 4 classes for life. No subscription required.</p>
   </div>
 </div>
