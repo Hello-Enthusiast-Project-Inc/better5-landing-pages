@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/seated-dance",
+      "destination": "/seated-dance.html"
+    },
+    {
+      "source": "/strong-bones",
+      "destination": "/strong-bones.html"
+    },
+    {
       "source": "/balance-fall-prevention-bundle",
       "destination": "/balance-fall-prevention-bundle.html"
     },
@@ -35,6 +43,14 @@
     {
       "source": "/bone-density",
       "destination": "/bone-density.html"
+    },
+    {
+      "source": "/gentle-tai-chi-bundle",
+      "destination": "/gentle-tai-chi-bundle.html"
+    },
+    {
+      "source": "/balance-fall-prevention-super-pack",
+      "destination": "/balance-fall-prevention-super-pack.html"
     }
   ],
   "headers": [
