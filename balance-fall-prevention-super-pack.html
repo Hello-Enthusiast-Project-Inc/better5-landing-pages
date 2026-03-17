@@ -289,7 +289,7 @@
   @media (max-width: 640px) {
     .bundle-card { flex-direction: column; }
     .bundle-card .card-img-wrap { width: 100%; align-self: auto; }
-    .bundle-card .card-img { height: 220px; }
+    .bundle-card .card-img { height: auto; width: 100%; object-fit: unset; }
   }
 
   /* TESTIMONIALS */
@@ -649,7 +649,10 @@
     <!-- PROGRAM 1 -->
     <div class="bundle-card">
       <div class="card-img-wrap">
-        <img class="card-img" src="/senior-card1.png" alt="Senior woman doing fall prevention exercises" />
+        <picture>
+          <source media="(max-width: 640px)" srcset="/senior-card1-sq.png" />
+          <img class="card-img" src="/senior-card1.png" alt="Senior woman doing fall prevention exercises" />
+        </picture>
       </div>
       <div class="card-body">
         <p class="card-label">Zero Floorwork</p>
@@ -676,7 +679,10 @@
     <!-- PROGRAM 2 -->
     <div class="bundle-card">
       <div class="card-img-wrap">
-        <img class="card-img" src="/senior-card2.png" alt="Senior woman doing fall prevention exercises volume 2" />
+        <picture>
+          <source media="(max-width: 640px)" srcset="/senior-card2-sq.png" />
+          <img class="card-img" src="/senior-card2.png" alt="Senior woman doing fall prevention exercises volume 2" />
+        </picture>
       </div>
       <div class="card-body">
         <p class="card-label">Zero Floorwork</p>
@@ -703,7 +709,10 @@
     <!-- PROGRAM 3 -->
     <div class="bundle-card">
       <div class="card-img-wrap">
-        <img class="card-img" src="/senior-card3.png" alt="Senior woman doing balance and coordination exercises" />
+        <picture>
+          <source media="(max-width: 640px)" srcset="/senior-card3-sq.png" />
+          <img class="card-img" src="/senior-card3.png" alt="Senior woman doing balance and coordination exercises" />
+        </picture>
       </div>
       <div class="card-body">
         <p class="card-label">Zero Floorwork</p>
@@ -730,7 +739,10 @@
     <!-- PROGRAM 4 -->
     <div class="bundle-card">
       <div class="card-img-wrap">
-        <img class="card-img" src="/senior-card4.png" alt="Senior woman doing chair assisted leg strengthening" />
+        <picture>
+          <source media="(max-width: 640px)" srcset="/senior-card4-sq.png" />
+          <img class="card-img" src="/senior-card4.png" alt="Senior woman doing chair assisted leg strengthening" />
+        </picture>
       </div>
       <div class="card-body">
         <p class="card-label">Zero Floorwork</p>
@@ -927,7 +939,7 @@
       <p class="regular-price">Total value: $188</p>
       <p class="sale-price"><sup>$</sup>27</p>
     </div>
-    <a href="CHECKOUT_LINK" class="final-btn">Yes, I want better balance for 80% off!</a>
+    <a href="https://setthehookonline.myshopify.com/cart/46512418521277:1?channel=buy_button" class="final-btn">Yes, I want better balance for 80% off!</a>
     <p class="guarantee-note"><strong>90-Day Money-Back Guarantee.</strong> If you are not satisfied for any reason, contact us for a full refund. No hassle, no questions.<br /><br />Instant digital access. Own all 4 classes for life. No subscription required.</p>
   </div>
 </div>
