@@ -28,16 +28,13 @@
     display: flex;
     align-items: center;
   }
-  .nav-bar img {
-    height: 36px;
-    display: block;
-  }
+  .nav-bar img { height: 36px; display: block; }
 
   /* HERO */
   .hero {
     background: linear-gradient(135deg, #004d73 0%, #006699 60%, #0080bf 100%);
     color: white;
-    padding: 52px 20px 64px;
+    padding: 52px 20px 0;
     text-align: center;
   }
   .hero h1 {
@@ -52,31 +49,23 @@
     font-family: Arial, sans-serif;
     font-size: clamp(16px, 2.5vw, 20px);
     max-width: 640px;
-    margin: 0 auto 32px;
+    margin: 0 auto 40px;
     color: #c8e8ff;
     line-height: 1.6;
     font-weight: normal;
   }
-  .hero-cta {
-    display: inline-block;
-    background: #09afff;
-    color: white;
-    font-family: Arial, sans-serif;
-    font-size: 18px;
-    font-weight: bold;
-    padding: 18px 36px;
-    border-radius: 4px;
-    text-decoration: none;
-    box-shadow: 0 4px 20px rgba(9,175,255,0.4);
-    transition: background 0.2s;
-    line-height: 1.4;
+  .hero-photo {
+    max-width: 780px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 8px 8px 0 0;
   }
-  .hero-cta:hover { background: #0099e6; }
-  .hero-sub-note {
-    margin-top: 14px;
-    font-family: Arial, sans-serif;
-    font-size: 14px;
-    color: #a8d8f0;
+  .hero-photo img {
+    width: 100%;
+    display: block;
+    height: 420px;
+    object-fit: cover;
+    object-position: center 25%;
   }
 
   /* PROOF BAR */
@@ -100,15 +89,9 @@
     align-items: center;
     gap: 8px;
   }
-  .proof-bar .stat .stat-icon {
-    width: 72px;
-    height: 72px;
-  }
+  .proof-bar .stat .stat-icon { width: 72px; height: 72px; }
   .proof-bar .stat .stat-icon img {
-    width: 100%;
-    height: 100%;
-    display: block;
-    mix-blend-mode: multiply;
+    width: 100%; height: 100%; display: block; mix-blend-mode: multiply;
   }
   .proof-bar .stat .stat-text {
     font-family: Arial, sans-serif;
@@ -124,11 +107,13 @@
     max-width: 780px;
     margin: 0 auto;
     padding: 60px 24px;
+    text-align: center;
   }
   .section-narrow {
     max-width: 640px;
     margin: 0 auto;
     padding: 60px 24px;
+    text-align: center;
   }
   h2 {
     font-size: clamp(24px, 4vw, 38px);
@@ -136,6 +121,7 @@
     font-weight: normal;
     margin-bottom: 24px;
     color: #1a1a1a;
+    text-align: center;
   }
   h2 em { font-style: italic; color: #006699; }
   h3 {
@@ -144,6 +130,7 @@
     line-height: 1.3;
     margin-bottom: 16px;
     color: #1a1a1a;
+    text-align: center;
   }
   p {
     font-size: 18px;
@@ -153,30 +140,14 @@
   }
 
   /* DIVIDER */
-  .divider {
-    border: none;
-    border-top: 2px solid #e0eef5;
-    margin: 0;
-  }
-
-  /* INLINE IMAGE */
-  .inline-img {
-    width: 100%;
-    border-radius: 6px;
-    margin: 32px 0;
-    display: block;
-  }
+  .divider { border: none; border-top: 2px solid #e0eef5; margin: 0; }
 
   /* PROBLEM SECTION */
   .problem-bg { background: #f5f0eb; }
-  .problem-bg .section { padding: 60px 24px; }
+  .problem-bg .section-narrow { padding: 60px 24px; }
 
   /* PAIN LIST */
-  .pain-list {
-    list-style: none;
-    padding: 0;
-    margin: 24px 0;
-  }
+  .pain-list { list-style: none; padding: 0; margin: 24px auto; max-width: 560px; text-align: left; }
   .pain-list li {
     font-family: Arial, sans-serif;
     font-size: 17px;
@@ -189,20 +160,12 @@
   .pain-list li:last-child { border-bottom: none; }
   .pain-list li::before {
     content: "\2715";
-    position: absolute;
-    left: 0;
-    top: 12px;
-    color: #cc3333;
-    font-weight: bold;
-    font-size: 16px;
+    position: absolute; left: 0; top: 12px;
+    color: #cc3333; font-weight: bold; font-size: 16px;
   }
 
   /* CHECK LIST */
-  .check-list {
-    list-style: none;
-    padding: 0;
-    margin: 24px 0;
-  }
+  .check-list { list-style: none; padding: 0; margin: 24px auto; max-width: 560px; text-align: left; }
   .check-list li {
     font-family: Arial, sans-serif;
     font-size: 17px;
@@ -215,20 +178,17 @@
   .check-list li:last-child { border-bottom: none; }
   .check-list li::before {
     content: "\2713";
-    position: absolute;
-    left: 0;
-    top: 10px;
-    color: #006699;
-    font-weight: bold;
-    font-size: 18px;
+    position: absolute; left: 0; top: 10px;
+    color: #006699; font-weight: bold; font-size: 18px;
   }
 
   /* BUNDLE CARDS */
   .bundle-cards {
     display: flex;
     flex-direction: column;
-    gap: 32px;
+    gap: 48px;
     margin: 32px 0;
+    text-align: left;
   }
   .bundle-card {
     border: 1px solid #c0dced;
@@ -244,9 +204,7 @@
     object-fit: cover;
     object-position: center 20%;
   }
-  .bundle-card .card-body {
-    padding: 28px 28px 24px;
-  }
+  .bundle-card .card-body { padding: 28px 28px 24px; }
   .bundle-card .card-label {
     font-family: Arial, sans-serif;
     font-size: 11px;
@@ -263,12 +221,39 @@
   .bundle-card h3 {
     font-size: 22px;
     margin-bottom: 8px;
+    text-align: left;
   }
-  .bundle-card .card-body > p {
+  .bundle-card .instructor-line {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #999;
+    margin-bottom: 12px;
+  }
+  .bundle-card .card-desc {
     font-size: 16px;
-    margin-bottom: 0;
     color: #444;
     line-height: 1.7;
+    margin-bottom: 16px;
+  }
+  .bundle-card .card-benefits {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 16px;
+  }
+  .bundle-card .card-benefits li {
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    padding: 6px 0 6px 28px;
+    position: relative;
+    color: #2c2c2c;
+    border-bottom: 1px solid #f0f5f8;
+  }
+  .bundle-card .card-benefits li:last-child { border-bottom: none; }
+  .bundle-card .card-benefits li::before {
+    content: "\2713";
+    position: absolute; left: 0; top: 6px;
+    color: #006699; font-weight: bold; font-size: 15px;
   }
   .bundle-card .meta-row {
     display: flex;
@@ -285,12 +270,6 @@
     padding: 5px 14px;
     font-weight: 600;
   }
-  .bundle-card .instructor-line {
-    font-family: Arial, sans-serif;
-    font-size: 13px;
-    color: #999;
-    margin-bottom: 12px;
-  }
 
   /* TESTIMONIALS */
   .testimonials-bg {
@@ -303,6 +282,7 @@
     flex-direction: column;
     gap: 24px;
     margin-top: 32px;
+    text-align: left;
   }
   .testimonial-card {
     background: white;
@@ -330,10 +310,7 @@
     color: #666;
     font-weight: bold;
   }
-  .testimonial-card .reviewer span {
-    font-weight: normal;
-    color: #999;
-  }
+  .testimonial-card .reviewer span { font-weight: normal; color: #999; }
 
   /* BBB STRIP */
   .bbb-strip {
@@ -357,7 +334,7 @@
     padding: 60px 20px;
   }
   .offer-box {
-    max-width: 640px;
+    max-width: 680px;
     margin: 0 auto;
     background: white;
     border-radius: 10px;
@@ -374,11 +351,7 @@
     font-weight: bold;
     margin-bottom: 12px;
   }
-  .offer-box h2 {
-    font-size: clamp(22px, 4vw, 32px);
-    margin-bottom: 16px;
-    text-align: center;
-  }
+  .offer-box h2 { font-size: clamp(22px, 4vw, 32px); margin-bottom: 16px; text-align: center; }
   .offer-box .offer-benefits {
     font-family: Georgia, serif;
     font-size: 16px;
@@ -387,31 +360,49 @@
     line-height: 1.6;
     font-style: italic;
   }
-  .offer-box .value-list {
-    list-style: none;
-    padding: 0;
-    text-align: left;
-    margin: 0 0 28px;
-    border-top: 1px solid #e8e8e8;
+
+  /* CLASS CARD GRID IN OFFER BOX */
+  .offer-class-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 0 0 24px;
   }
-  .offer-box .value-list li {
+  .offer-class-item {
+    border: 1px solid #c0dced;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #f8fcff;
+  }
+  .offer-class-item img {
+    width: 100%;
+    display: block;
+    height: 120px;
+    object-fit: cover;
+    object-position: center 20%;
+  }
+  .offer-class-item .offer-class-name {
     font-family: Arial, sans-serif;
-    font-size: 15px;
-    padding: 12px 0;
-    border-bottom: 1px solid #e8e8e8;
+    font-size: 12px;
+    font-weight: bold;
+    color: #006699;
+    padding: 8px 10px;
+    line-height: 1.3;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    color: #2c2c2c;
   }
-  .offer-box .value-list li .item-name { font-weight: 600; flex: 1; padding-right: 12px; }
-  .offer-box .value-list li .item-price {
-    font-weight: bold;
+  .offer-class-item .offer-class-price {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
     color: #cc0000;
     text-decoration: line-through;
     white-space: nowrap;
+    margin-left: 6px;
+    flex-shrink: 0;
   }
-  .price-row { margin: 28px 0 8px; }
+
+  .price-row { margin: 24px 0 8px; }
   .price-row .regular-price {
     font-family: Arial, sans-serif;
     font-size: 15px;
@@ -443,20 +434,6 @@
     margin-top: 12px;
     letter-spacing: 0.5px;
     border: 2px dotted #cc0000;
-  }
-  .price-row .discount-badge-hero {
-    display: inline-block;
-    background: #fffde7;
-    color: #cc0000;
-    font-family: Arial, sans-serif;
-    font-size: 28px;
-    font-weight: bold;
-    padding: 14px 40px;
-    border-radius: 50px;
-    margin-bottom: 20px;
-    letter-spacing: 0.5px;
-    border: 3px dotted #cc0000;
-    line-height: 1.2;
   }
   .final-btn {
     display: block;
@@ -490,32 +467,14 @@
     padding: 48px 24px;
     text-align: center;
   }
-  .guarantee-strip .g-icon {
-    width: 72px;
-    height: 72px;
-    margin: 0 auto 20px;
-  }
-  .guarantee-strip .g-icon svg {
-    width: 100%;
-    height: 100%;
-  }
-  .guarantee-strip h3 {
-    font-size: 26px;
-    margin-bottom: 14px;
-  }
-  .guarantee-strip p {
-    max-width: 560px;
-    margin: 0 auto;
-    font-size: 17px;
-    color: #444;
-  }
+  .guarantee-strip .g-icon { width: 72px; height: 72px; margin: 0 auto 20px; }
+  .guarantee-strip .g-icon svg { width: 100%; height: 100%; }
+  .guarantee-strip h3 { font-size: 26px; margin-bottom: 14px; text-align: center; }
+  .guarantee-strip p { max-width: 560px; margin: 0 auto; font-size: 17px; color: #444; }
 
   /* FAQ */
-  .faq-list { margin-top: 32px; }
-  .faq-item {
-    border-bottom: 1px solid #e0eef5;
-    padding: 24px 0;
-  }
+  .faq-list { margin-top: 32px; text-align: left; }
+  .faq-item { border-bottom: 1px solid #e0eef5; padding: 24px 0; }
   .faq-item:first-child { border-top: 1px solid #e0eef5; }
   .faq-item .faq-q {
     font-family: Arial, sans-serif;
@@ -524,7 +483,7 @@
     color: #006699;
     margin-bottom: 10px;
   }
-  .faq-item p { font-size: 17px; margin: 0; color: #333; }
+  .faq-item p { font-size: 17px; margin: 0; color: #333; text-align: left; }
 
   /* FOOTER */
   .footer {
@@ -538,12 +497,7 @@
   }
   .footer a { color: #7fd4ff; text-decoration: none; }
   .footer a:hover { text-decoration: underline; }
-  .footer .logo-text {
-    font-size: 22px;
-    font-weight: bold;
-    color: white;
-    margin-bottom: 10px;
-  }
+  .footer .logo-text { font-size: 22px; font-weight: bold; color: white; margin-bottom: 10px; }
 
   /* SECTION LABEL */
   .section-label {
@@ -554,6 +508,7 @@
     color: #09afff;
     font-weight: bold;
     margin-bottom: 14px;
+    text-align: center;
   }
 
   /* HIGHLIGHT BOX */
@@ -562,7 +517,9 @@
     border-left: 4px solid #09afff;
     border-radius: 0 6px 6px 0;
     padding: 24px 28px;
-    margin: 32px 0;
+    margin: 32px auto;
+    max-width: 580px;
+    text-align: left;
   }
   .highlight-box p {
     font-size: 19px;
@@ -577,6 +534,9 @@
     .offer-box { padding: 32px 20px; }
     .proof-bar .inner { gap: 22px; }
     .bundle-card .card-img { height: 200px; }
+    .hero-photo img { height: 280px; }
+    .offer-class-grid { grid-template-columns: 1fr 1fr; }
+    .offer-class-item img { height: 90px; }
   }
 </style>
 </head>
@@ -589,16 +549,55 @@
 
 <!-- HERO -->
 <section class="hero">
-  <h1>The All-In-One Bundle That Helps You Stay <em>Steady, Confident &amp; Upright</em></h1>
-  <p class="subhead">4 targeted programs. 24 days of gentle, guided classes. One complete system to protect your balance, build lower body strength &amp; eliminate the fear of falling&mdash;for good.</p>
-  <div class="price-row" style="margin-bottom:28px">
-    <p><span class="discount-badge-hero">80% Off Today Only</span></p>
+  <h1>Stay Steady, Move Confidently &amp; <em>Live Without the Fear of Falling</em></h1>
+  <p class="subhead">The complete system for improving your balance, building lower body strength, and protecting yourself from falls&mdash;with gentle, chair-assisted classes anyone can do.</p>
+  <div class="hero-photo">
+    <img src="https://better5.com/wp-content/uploads/2024/06/Balance-exercises-for-seniors-1024x683.jpg" alt="Senior woman exercising from a chair" onerror="this.src='https://better5.com/wp-content/uploads/2023/09/fall-prevention-exercises-for-seniors-1024x683.jpg'" />
   </div>
-  <a href="CHECKOUT_LINK" class="hero-cta">Yes, I Want The Super Pack &rarr;</a>
-  <p class="hero-sub-note">🔒 Secure checkout &middot; 100% money-back guarantee &middot; Instant access</p>
 </section>
 
-<!-- PROOF BAR -->
+<!-- PROBLEM -->
+<div class="problem-bg">
+  <div class="section-narrow">
+    <h2>What happens when balance starts to go&mdash;and nobody tells you what to do about it</h2>
+    <p>It starts small. A stumble getting out of bed. Grabbing the wall in the hallway. Hesitating at the top of the stairs because for just a moment, you weren&rsquo;t sure you were steady.</p>
+    <p>And slowly, without meaning to, you start doing less. Shorter walks. Avoiding uneven ground. Turning down invitations because you&rsquo;re not confident on your feet anymore.</p>
+    <ul class="pain-list">
+      <li>You&rsquo;ve stumbled or nearly fallen and it shook your confidence</li>
+      <li>Your legs feel weaker than they used to&mdash;stairs take more effort</li>
+      <li>You worry about falling when no one is around to help</li>
+      <li>You&rsquo;ve been told to &ldquo;be careful&rdquo; but nobody explains what to actually do</li>
+      <li>You want to stay active but most exercise programs feel too hard or risky</li>
+      <li>Simple things like standing up from a chair or walking on uneven ground feel uncertain</li>
+    </ul>
+    <p>This isn&rsquo;t just a fitness problem. It&rsquo;s a confidence problem. And the good news is&mdash;it&rsquo;s completely fixable.</p>
+
+    <div class="highlight-box">
+      <p>&ldquo;Studies show that exercising can reduce the rate of falls by almost 25%. The key is targeting the right muscles&mdash;the small stabilizers that most people never train.&rdquo;</p>
+    </div>
+  </div>
+</div>
+
+<hr class="divider" />
+
+<!-- INTRODUCE THE BUNDLE -->
+<div class="section-narrow">
+  <p class="section-label">Introducing</p>
+  <h2>The Balance &amp; Fall Prevention Super Pack</h2>
+  <p>This is the most complete fall prevention program Better5 has ever assembled. Four targeted classes, each designed by certified fitness professionals specifically for older adults&mdash;working together to strengthen your legs, retrain your stabilizer muscles, and sharpen the brain-body connection that keeps you upright.</p>
+  <p>Every class is gentle. Every class is done from a chair or standing with one nearby. No getting down on the floor, no complicated equipment, no experience needed. Just 12&ndash;25 minutes a day that could change how you move for the rest of your life.</p>
+  <ul class="check-list">
+    <li>Strengthens stabilizer muscles that keep you upright</li>
+    <li>Builds lower body strength for steadier walking &amp; standing</li>
+    <li>Trains the brain-body connection that catches you mid-stumble</li>
+    <li>Improves coordination &amp; functional movement</li>
+    <li>Reduces stiffness &amp; increases confidence</li>
+    <li>Zero floorwork&mdash;no getting down and back up, ever</li>
+    <li>Designed specifically for older adults at any fitness level</li>
+  </ul>
+</div>
+
+<!-- ICONS BAR (moved here) -->
 <div class="proof-bar">
   <div class="inner">
 
@@ -633,67 +632,30 @@
   </div>
 </div>
 
-<!-- PROBLEM -->
-<div class="problem-bg">
-  <div class="section section-narrow">
-    <p class="section-label">Sound Familiar?</p>
-    <h2>What happens when balance starts to go&mdash;and nobody talks about it</h2>
-    <p>It starts small. A stumble getting out of bed. Grabbing the wall while walking down the hall. Hesitating at the top of the stairs because for just a moment, you weren't sure you were steady.</p>
-    <p>And slowly, without meaning to, you start doing less. Shorter walks. Avoiding uneven ground. Turning down invitations because you're not confident on your feet anymore.</p>
-    <ul class="pain-list">
-      <li>You've stumbled or nearly fallen and it shook your confidence</li>
-      <li>Your legs feel weaker than they used to&mdash;stairs take more effort</li>
-      <li>You worry about falling when no one is around to help</li>
-      <li>You've been told to "be careful" but nobody explains what to actually do</li>
-      <li>You want to stay active but most exercise programs feel too hard or risky</li>
-      <li>Simple things like standing up from a chair or walking on uneven ground feel uncertain</li>
-    </ul>
-    <p>This isn't just a fitness problem. It's a confidence problem. And the good news is&mdash;it's completely fixable. Research shows that targeted balance and strengthening exercises can reduce the risk of a fall by up to 25%. You just need the right program.</p>
-  </div>
-</div>
-
 <hr class="divider" />
 
-<!-- SOLUTION -->
-<div class="section section-narrow">
-  <p class="section-label">Why This Works</p>
-  <h2>The truth about why most people fall&mdash;and how to stop it</h2>
-  <p>Falls don't happen because you got old. They happen because two things go untrained: the small stabilizer muscles that keep you upright, and the brain-body connection that catches you when you stumble.</p>
-  <p>Most fitness programs ignore both. They focus on big muscle groups. They skip the tiny muscles along your ankles, hips, and core that are actually doing the work of keeping you balanced every single second of every day.</p>
-
-  <div class="highlight-box">
-    <p>"Studies show that exercising can reduce the rate of falls by almost 25%. The key is targeting the right muscles&mdash;the small stabilizers that most people never train."</p>
-  </div>
-
-  <p>The Balance &amp; Fall Prevention Super Pack is built around exactly those muscles. Every program in this bundle was designed specifically for older adults, with gentle movements that anyone can do&mdash;no floor, no equipment, no experience needed.</p>
-
-  <ul class="check-list">
-    <li>Strengthens stabilizer muscles that keep you upright</li>
-    <li>Builds lower body strength for steadier walking &amp; standing</li>
-    <li>Trains the brain-body connection that catches you mid-stumble</li>
-    <li>Improves coordination &amp; functional movement</li>
-    <li>Reduces stiffness &amp; increases confidence</li>
-    <li>Zero floorwork&mdash;no getting down and back up, ever</li>
-  </ul>
-</div>
-
-<hr class="divider" />
-
-<!-- WHAT'S INCLUDED -->
+<!-- PROGRAM CARDS -->
 <div class="section">
-  <p class="section-label">What's Included</p>
-  <h2>Here's everything you get in the Super Pack</h2>
+  <h2>Here&rsquo;s everything included in the Balance &amp; Fall Prevention Super Pack</h2>
 
   <div class="bundle-cards">
 
     <!-- PROGRAM 1 -->
     <div class="bundle-card">
-      <img class="card-img" src="https://www.shop.better5.com/cdn/shop/files/FallPrevention1_Hero.jpg" alt="Fall Prevention Exercises For Older Adults" onerror="this.style.display='none'" />
+      <img class="card-img" src="https://cdn.shopify.com/s/files/1/0279/1440/3914/files/FallPreventionExercises_1920x1920_e6b2d61b-c631-442a-991d-855d26745233.png?v=1695061858" alt="Fall Prevention Exercises For Older Adults" />
       <div class="card-body">
-        <p class="card-label">Program 1 of 4 &mdash; Zero Floorwork</p>
+        <p class="card-label">Zero Floorwork</p>
         <h3>Fall Prevention Exercises For Older Adults</h3>
         <p class="instructor-line">Instructor: Kerry James</p>
-        <p>Strengthen the three most important areas for keeping you upright: lower body strength, lower body mobility, and balance. You'll target the small stabilizer muscles that are often the hidden cause of stumbles and pain&mdash;in only 15 minutes a day. Catch yourself before a fall becomes a fall.</p>
+        <p class="card-desc">In just 15 minutes a day, you&rsquo;ll strengthen the three most important areas for keeping you upright: lower body strength, lower body mobility, and balance. Kerry&rsquo;s specially designed sequence targets the small stabilizer muscles that are often the hidden cause of stumbles&mdash;and gets you moving with confidence again.</p>
+        <ul class="card-benefits">
+          <li>Increased balance &amp; mobility</li>
+          <li>Greater lower body strength</li>
+          <li>Reduced risk of falling</li>
+          <li>Stronger stabilizer muscles</li>
+          <li>Improved reflexes&mdash;catch yourself if you stumble</li>
+          <li>Move with confidence&mdash;enjoy going for walks again, fear-free</li>
+        </ul>
         <div class="meta-row">
           <span class="meta-pill">5 Days</span>
           <span class="meta-pill">15 min/session</span>
@@ -705,12 +667,20 @@
 
     <!-- PROGRAM 2 -->
     <div class="bundle-card">
-      <img class="card-img" src="https://www.shop.better5.com/cdn/shop/files/FallPrevention2_Hero.jpg" alt="Fall Prevention Exercises Volume 2" onerror="this.style.display='none'" />
+      <img class="card-img" src="https://cdn.shopify.com/s/files/1/0279/1440/3914/files/FallPreventionExercises-Volume2_1920x1920_158332bf-7123-4e1d-ba07-8b716f2165a5.png?v=1709591692" alt="Fall Prevention Exercises Volume 2" />
       <div class="card-body">
-        <p class="card-label">Program 2 of 4 &mdash; Zero Floorwork</p>
+        <p class="card-label">Zero Floorwork</p>
         <h3>Fall Prevention Exercises &mdash; Volume 2</h3>
         <p class="instructor-line">Instructor: Maria Raitt</p>
-        <p>Back by popular demand&mdash;the highly requested follow-up to the original Fall Prevention program. Shorter sessions (12 minutes!), a fresh instructor, and an all-new set of exercises that blend stabilizer muscle training with lower body strength. Just as gentle, just as effective. No need to do Volume 1 first.</p>
+        <p class="card-desc">Back by popular demand&mdash;the highly requested follow-up to the original Fall Prevention class. Even shorter sessions (just 12 minutes!), a fresh instructor, and all-new exercises that blend stabilizer muscle training with lower body strength. No need to take Volume 1 first&mdash;it&rsquo;s just as easy and effective on its own.</p>
+        <ul class="card-benefits">
+          <li>Increased balance &amp; mobility</li>
+          <li>Greater lower body strength</li>
+          <li>Reduces risk of falling</li>
+          <li>Increases strength &amp; effectiveness of stabilizer muscles</li>
+          <li>Reduces stumbles &amp; stiffness</li>
+          <li>Builds leg strength for easier walking &amp; standing</li>
+        </ul>
         <div class="meta-row">
           <span class="meta-pill">5 Days</span>
           <span class="meta-pill">12 min/session</span>
@@ -722,12 +692,20 @@
 
     <!-- PROGRAM 3 -->
     <div class="bundle-card">
-      <img class="card-img" src="https://www.shop.better5.com/cdn/shop/files/BalanceCoordination_Hero.jpg" alt="Balance &amp; Coordination Booster" onerror="this.style.display='none'" />
+      <img class="card-img" src="https://cdn.shopify.com/s/files/1/0279/1440/3914/files/Balance_CoordinationBooster_1920x1920_e0e100e4-07a9-43bb-9acc-3a1dd8ef706b.png?v=1699316386" alt="Balance &amp; Coordination Booster" />
       <div class="card-body">
-        <p class="card-label">Program 3 of 4 &mdash; Zero Floorwork</p>
+        <p class="card-label">Zero Floorwork</p>
         <h3>Balance &amp; Coordination Booster</h3>
         <p class="instructor-line">Instructor: Maria Raitt, Kinesiologist</p>
-        <p>Balance and coordination go hand in hand&mdash;and your brain is what brings them together. This unique class starts each day with a fun brain teaser (physically simple, mentally engaging) before moving into targeted balance-boosting exercises. Train your brain and body to work together for stability you can feel in everything you do.</p>
+        <p class="card-desc">Balance and coordination go hand in hand&mdash;and your brain is what brings them together. Each day starts with a fun, simple brain teaser before moving into gentle balance-boosting exercises. Train your brain and body to work as a team for stability you can feel in everything you do&mdash;walking, lifting, standing up.</p>
+        <ul class="card-benefits">
+          <li>Improved balance &amp; coordination</li>
+          <li>Stronger core &amp; legs</li>
+          <li>Improved brain-body connection</li>
+          <li>Stronger stabilizing muscles</li>
+          <li>Better stride &amp; body movement</li>
+          <li>Move with stability &amp; confidence</li>
+        </ul>
         <div class="meta-row">
           <span class="meta-pill">7 Days</span>
           <span class="meta-pill">20 min/session</span>
@@ -739,12 +717,20 @@
 
     <!-- PROGRAM 4 -->
     <div class="bundle-card">
-      <img class="card-img" src="https://www.shop.better5.com/cdn/shop/files/ChairLegStrengthening_Hero.jpg" alt="Better Balance with Chair Assisted Leg Strengthening" onerror="this.style.display='none'" />
+      <img class="card-img" src="https://cdn.shopify.com/s/files/1/0279/1440/3914/products/ScreenShot2021-11-02at11.18.52AM.png?v=1635877151" alt="Better Balance with Chair Assisted Leg Strengthening" />
       <div class="card-body">
-        <p class="card-label">Program 4 of 4 &mdash; Zero Floorwork</p>
+        <p class="card-label">Zero Floorwork</p>
         <h3>Better Balance with Chair Assisted Leg Strengthening</h3>
         <p class="instructor-line">Instructor: Brent Carmichael</p>
-        <p>As our bodies age, leg strength and balance are the two things that matter most for staying safe. This class uses a chair to modify every exercise so you can actually do them&mdash;with the support and safety you need to gradually rebuild your lower body strength and regain the confidence to walk, climb stairs, and stand without hesitation.</p>
+        <p class="card-desc">As our bodies age, leg strength and balance are the two things that matter most for staying safe. This class uses a chair to modify every exercise so you can actually do them&mdash;with the safety and support you need to gradually rebuild your lower body and regain the confidence to walk, climb stairs, and stand without hesitation.</p>
+        <ul class="card-benefits">
+          <li>Improved balance &amp; stability</li>
+          <li>Reduced risk of falling</li>
+          <li>Smoother, steadier stride</li>
+          <li>Sit &amp; stand easier</li>
+          <li>Take stairs confidently</li>
+          <li>Increased leg &amp; core strength</li>
+        </ul>
         <div class="meta-row">
           <span class="meta-pill">7 Days</span>
           <span class="meta-pill">25 min/session</span>
@@ -768,49 +754,49 @@
 
       <div class="testimonial-card">
         <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <blockquote>"I've been doing these exercises for three weeks and I can already feel a difference. I'm more confident walking and I don't grab the wall going down the hall anymore."</blockquote>
+        <blockquote>&ldquo;I&rsquo;ve been doing these exercises for three weeks and I can already feel a difference. I&rsquo;m more confident walking and I don&rsquo;t grab the wall going down the hall anymore.&rdquo;</blockquote>
         <p class="reviewer">Margaret T. &mdash; <span>Verified Purchaser</span></p>
       </div>
 
       <div class="testimonial-card">
         <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <blockquote>"I had a fall last year and was terrified of it happening again. These classes gave me the tools and the confidence to move around my house without fear. Absolutely worth every penny."</blockquote>
+        <blockquote>&ldquo;I had a fall last year and was terrified of it happening again. These classes gave me the tools and the confidence to move around my house without fear. Absolutely worth every penny.&rdquo;</blockquote>
         <p class="reviewer">Patricia W. &mdash; <span>Verified Purchaser</span></p>
       </div>
 
       <div class="testimonial-card">
         <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <blockquote>"Love that there's no getting on the floor! I have bad knees and this was the first program I've ever been able to stick with. Kerry is a wonderful teacher&mdash;clear, encouraging, and goes at the right pace."</blockquote>
+        <blockquote>&ldquo;Love that there&rsquo;s no getting on the floor! I have bad knees and this was the first program I&rsquo;ve ever been able to stick with. Kerry is a wonderful teacher&mdash;clear, encouraging, and goes at the right pace.&rdquo;</blockquote>
         <p class="reviewer">Dorothy H. &mdash; <span>Verified Purchaser, Fall Prevention Vol. 1</span></p>
       </div>
 
       <div class="testimonial-card">
         <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <blockquote>"My doctor told me to work on my balance and I didn't know where to start. This bundle is exactly what I needed. 15 minutes a day feels very doable and I've noticed my legs are noticeably stronger."</blockquote>
+        <blockquote>&ldquo;My doctor told me to work on my balance and I didn&rsquo;t know where to start. This bundle is exactly what I needed. 15 minutes a day feels very doable and I&rsquo;ve noticed my legs are noticeably stronger.&rdquo;</blockquote>
         <p class="reviewer">Robert K. &mdash; <span>Verified Purchaser</span></p>
       </div>
 
       <div class="testimonial-card">
         <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <blockquote>"The brain teasers at the start of the coordination class are so fun! I look forward to it every morning. And I can feel my balance improving&mdash;my husband even commented on how steady I look now."</blockquote>
+        <blockquote>&ldquo;The brain teasers at the start of the coordination class are so fun! I look forward to it every morning. And I can feel my balance improving&mdash;my husband even commented on how steady I look now.&rdquo;</blockquote>
         <p class="reviewer">Susan M. &mdash; <span>Verified Purchaser, Balance &amp; Coordination Booster</span></p>
       </div>
 
       <div class="testimonial-card">
         <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <blockquote>"Gentle, effective, and easy to follow. I've tried other balance programs that were too hard and I'd give up. These classes are actually designed for people my age. I'm 74 and I can do every single exercise."</blockquote>
+        <blockquote>&ldquo;Gentle, effective, and easy to follow. I&rsquo;ve tried other balance programs that were too hard and I&rsquo;d give up. These classes are actually designed for people my age. I&rsquo;m 74 and I can do every single exercise.&rdquo;</blockquote>
         <p class="reviewer">Helen B. &mdash; <span>Verified Purchaser</span></p>
       </div>
 
       <div class="testimonial-card">
         <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <blockquote>"I bought this for my mom after she had a fall. She's been doing the classes every morning and calls me to tell me how much better she feels. Best purchase I've made in years."</blockquote>
+        <blockquote>&ldquo;I bought this for my mom after she had a fall. She&rsquo;s been doing the classes every morning and calls me to tell me how much better she feels. Best purchase I&rsquo;ve made in years.&rdquo;</blockquote>
         <p class="reviewer">Carol D. &mdash; <span>Verified Purchaser</span></p>
       </div>
 
       <div class="testimonial-card">
         <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <blockquote>"I appreciate how short the sessions are. Even on busy days I can fit in 12–15 minutes. After two weeks I noticed I was climbing stairs without holding the railing every single step. Small thing, big deal to me."</blockquote>
+        <blockquote>&ldquo;I appreciate how short the sessions are. Even on busy days I can fit in 12&ndash;15 minutes. After two weeks I noticed I was climbing stairs without holding the railing every single step. Small thing, big deal to me.&rdquo;</blockquote>
         <p class="reviewer">James F. &mdash; <span>Verified Purchaser, Fall Prevention Vol. 2</span></p>
       </div>
 
@@ -830,48 +816,47 @@
 
 <!-- FAQ -->
 <div class="section section-narrow">
-  <p class="section-label">Questions</p>
-  <h2>Frequently asked questions</h2>
+  <h2>Frequently Asked Questions</h2>
   <div class="faq-list">
 
     <div class="faq-item">
       <p class="faq-q">Do I need to get down on the floor?</p>
-      <p>Not once. Every program in this bundle is done standing (while holding a chair for support) or seated in a chair. There is zero floorwork in any of the four classes.</p>
+      <p>Not once. Every class in the Balance &amp; Fall Prevention Super Pack is done standing (while holding a chair for support) or seated in a chair. There is zero floorwork in any of the four classes.</p>
     </div>
 
     <div class="faq-item">
       <p class="faq-q">What equipment do I need?</p>
-      <p>All you need is a chair. The Balance &amp; Coordination Booster also uses a wall for optional support. One program has an optional use of light dumbbells, but they are completely optional&mdash;you can do everything without them.</p>
+      <p>All you need is a chair. The Balance &amp; Coordination Booster also uses a wall for optional support. One class has an optional use of light dumbbells, but they are completely optional&mdash;you can do everything without them.</p>
     </div>
 
     <div class="faq-item">
       <p class="faq-q">How physically demanding are these classes?</p>
-      <p>Very gentle. The Fall Prevention programs are rated "Very Easy/Gentle." The other two are "Easy/Gentle." These classes were designed specifically for older adults with limited mobility, strength, or endurance. If you can sit in a chair, you can do these classes.</p>
+      <p>Very gentle. The Fall Prevention classes are rated &ldquo;Very Easy/Gentle.&rdquo; The other two are &ldquo;Easy/Gentle.&rdquo; These classes were designed specifically for older adults with limited mobility, strength, or endurance. If you can sit in a chair, you can do these classes.</p>
     </div>
 
     <div class="faq-item">
-      <p class="faq-q">Do I need to take the programs in a specific order?</p>
-      <p>No. Each program stands on its own and can be done in any order. Volume 2 of Fall Prevention is equally gentle as Volume 1&mdash;no prior experience needed.</p>
+      <p class="faq-q">Do I need to take the classes in a specific order?</p>
+      <p>No. Each class stands on its own and can be done in any order. Volume 2 of Fall Prevention is equally gentle as Volume 1&mdash;no prior experience needed.</p>
     </div>
 
     <div class="faq-item">
       <p class="faq-q">How long are the sessions?</p>
-      <p>Sessions range from 12 to 25 minutes depending on the program. The Fall Prevention programs are the shortest (12&ndash;15 min). The leg strengthening program is the longest at 25 minutes. All are completely manageable for anyone.</p>
+      <p>Sessions range from 12 to 25 minutes depending on the class. The Fall Prevention classes are the shortest (12&ndash;15 min). The leg strengthening class is the longest at 25 minutes. All are completely manageable for anyone.</p>
     </div>
 
     <div class="faq-item">
       <p class="faq-q">How long do I have access?</p>
-      <p>For life. This is a one-time purchase. You own all four programs forever&mdash;no subscription, no expiry date, no recurring charges. Ever.</p>
+      <p>For life. This is a one-time purchase. You own all four classes forever&mdash;no subscription, no expiry date, no recurring charges. Ever.</p>
     </div>
 
     <div class="faq-item">
       <p class="faq-q">When do I get access after purchasing?</p>
-      <p>Instantly. As soon as your purchase is complete, you'll have immediate digital access to all four programs. You can start the very same day.</p>
+      <p>Instantly. As soon as your purchase is complete, you&rsquo;ll have immediate digital access to all four classes. You can start the very same day.</p>
     </div>
 
     <div class="faq-item">
-      <p class="faq-q">What if it doesn't work for me?</p>
-      <p>We offer a 100% money-back guarantee. If you're not satisfied for any reason, contact us and we'll refund every cent. No awkward questions, no hassle.</p>
+      <p class="faq-q">What if it doesn&rsquo;t work for me?</p>
+      <p>We offer a 100% money-back guarantee. If you&rsquo;re not satisfied for any reason, contact us and we&rsquo;ll refund every cent. No awkward questions, no hassle.</p>
     </div>
 
   </div>
@@ -887,7 +872,7 @@
     </svg>
   </div>
   <h3>100% Money-Back Guarantee</h3>
-  <p>Try the full Super Pack. If you don't feel more steady, more confident, or more in control of your balance&mdash;for any reason at all&mdash;contact us and we'll refund every cent. No questions asked. We stand behind every program we sell because we know it works.</p>
+  <p>Try the full Balance &amp; Fall Prevention Super Pack. If you don&rsquo;t feel more steady, more confident, or more in control of your balance&mdash;for any reason at all&mdash;contact us and we&rsquo;ll refund every cent. No questions asked. We stand behind every class we sell because we know it works.</p>
 </div>
 
 <hr class="divider" />
@@ -897,32 +882,34 @@
   <div class="offer-box">
     <p class="offer-label">Limited Time Offer</p>
     <h2>Balance &amp; Fall Prevention Super Pack</h2>
-    <p class="offer-benefits">4 programs. 24 days of guided classes. One complete system to protect your balance, strengthen your legs &amp; live without the fear of falling.</p>
-    <ul class="value-list">
-      <li>
-        <span class="item-name">Fall Prevention Exercises For Older Adults</span>
-        <span class="item-price">$47</span>
-      </li>
-      <li>
-        <span class="item-name">Fall Prevention Exercises &mdash; Volume 2</span>
-        <span class="item-price">$47</span>
-      </li>
-      <li>
-        <span class="item-name">Balance &amp; Coordination Booster</span>
-        <span class="item-price">$47</span>
-      </li>
-      <li>
-        <span class="item-name">Better Balance with Chair Assisted Leg Strengthening</span>
-        <span class="item-price">$47</span>
-      </li>
-    </ul>
+    <p class="offer-benefits">Four complete classes. One proven system to protect your balance, strengthen your legs, and help you live without the fear of falling.</p>
+
+    <div class="offer-class-grid">
+      <div class="offer-class-item">
+        <img src="https://cdn.shopify.com/s/files/1/0279/1440/3914/files/FallPreventionExercises_1920x1920_e6b2d61b-c631-442a-991d-855d26745233.png?v=1695061858" alt="Fall Prevention Exercises" />
+        <div class="offer-class-name">Fall Prevention Exercises <span class="offer-class-price">$47</span></div>
+      </div>
+      <div class="offer-class-item">
+        <img src="https://cdn.shopify.com/s/files/1/0279/1440/3914/files/FallPreventionExercises-Volume2_1920x1920_158332bf-7123-4e1d-ba07-8b716f2165a5.png?v=1709591692" alt="Fall Prevention Exercises Vol. 2" />
+        <div class="offer-class-name">Fall Prevention Vol. 2 <span class="offer-class-price">$47</span></div>
+      </div>
+      <div class="offer-class-item">
+        <img src="https://cdn.shopify.com/s/files/1/0279/1440/3914/files/Balance_CoordinationBooster_1920x1920_e0e100e4-07a9-43bb-9acc-3a1dd8ef706b.png?v=1699316386" alt="Balance &amp; Coordination Booster" />
+        <div class="offer-class-name">Balance &amp; Coordination Booster <span class="offer-class-price">$47</span></div>
+      </div>
+      <div class="offer-class-item">
+        <img src="https://cdn.shopify.com/s/files/1/0279/1440/3914/products/ScreenShot2021-11-02at11.18.52AM.png?v=1635877151" alt="Better Balance &amp; Leg Strengthening" />
+        <div class="offer-class-name">Better Balance &amp; Leg Strengthening <span class="offer-class-price">$47</span></div>
+      </div>
+    </div>
+
     <div class="price-row">
-      <p><span class="discount-badge-hero">80% Off Today</span></p>
       <p class="regular-price">Total value: $188</p>
       <p class="sale-price"><sup>$</sup>27</p>
+      <p><span class="discount-badge">80% Off Today</span></p>
     </div>
-    <a href="CHECKOUT_LINK" class="final-btn">Yes, I Want The Super Pack &rarr;</a>
-    <p class="guarantee-note"><strong>100% Money-Back Guarantee.</strong> If you are not satisfied for any reason, contact us for a full refund. No hassle, no questions. You take zero risk.<br /><br />Instant digital access. Own all 4 programs for life. No subscription required.</p>
+    <a href="CHECKOUT_LINK" class="final-btn">Start Improving My Balance Today</a>
+    <p class="guarantee-note"><strong>100% Money-Back Guarantee.</strong> If you are not satisfied for any reason, contact us for a full refund. No hassle, no questions. You take zero risk.<br /><br />Instant digital access. Own all 4 classes for life. No subscription required.</p>
   </div>
 </div>
 
