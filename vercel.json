@@ -51,6 +51,10 @@
     {
       "source": "/balance-fall-prevention-super-pack",
       "destination": "/balance-fall-prevention-super-pack.html"
+    },
+    {
+      "source": "/seated-knee-hip-bundle",
+      "destination": "/seated-knee-hip-bundle.html"
     }
   ],
   "headers": [
