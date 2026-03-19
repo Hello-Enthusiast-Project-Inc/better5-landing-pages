@@ -239,12 +239,17 @@
     color: #1a2e4a;
     margin-bottom: 8px;
   }
-  .day-card p {
+  .day-card .day-type {
+    font-size: 15px;
+    font-weight: 800;
+    color: #1a2e4a;
+    margin-bottom: 8px;
+  }
+  .day-card .day-desc {
     font-size: 14px;
-    line-height: 1.6;
+    line-height: 1.65;
     color: #444;
   }
-  .day-card p strong { color: #1a1a1a; }
 
   /* TESTIMONIALS */
   .testi-section {
@@ -728,54 +733,60 @@
     <div class="day-grid">
       <div class="day-card">
         <div class="day-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1a2e4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <!-- Dumbbell / strength icon -->
-            <line x1="6.5" y1="6.5" x2="17.5" y2="17.5"/>
-            <line x1="8" y1="2" x2="2" y2="8"/><line x1="5" y1="5" x2="2" y2="8"/><line x1="8" y1="2" x2="5" y2="5"/>
-            <line x1="22" y1="16" x2="16" y2="22"/><line x1="22" y1="16" x2="19" y2="19"/><line x1="19" y1="19" x2="16" y2="22"/>
-            <rect x="2" y="5.5" width="5" height="3" rx="1" transform="rotate(-45 4.5 7)"/>
-            <rect x="17" y="15.5" width="5" height="3" rx="1" transform="rotate(-45 19.5 17)"/>
+          <!-- Dumbbell — clean filled Heroicon-style -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#1a2e4a" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6.5 6.5h11"/>
+            <rect x="4" y="4.5" width="2.5" height="5" rx="1.25"/>
+            <rect x="17.5" y="4.5" width="2.5" height="5" rx="1.25"/>
+            <rect x="2" y="6" width="2" height="2" rx="1"/>
+            <rect x="20" y="6" width="2" height="2" rx="1"/>
+            <path d="M6.5 17.5h11"/>
+            <rect x="4" y="14.5" width="2.5" height="5" rx="1.25"/>
+            <rect x="17.5" y="14.5" width="2.5" height="5" rx="1.25"/>
+            <rect x="2" y="16" width="2" height="2" rx="1"/>
+            <rect x="20" y="16" width="2" height="2" rx="1"/>
           </svg>
         </div>
         <div class="day-label">Days 1 &amp; 2</div>
-        <p><strong>Functional Strength</strong> — each class works hips first, then knees, building the foundational strength that supports everyday movement and reduces pain</p>
+        <p class="day-type">Functional Strength</p>
+        <p class="day-desc">Each class builds functional strength in your hips first, then your knees. This foundational work strengthens the muscles around both joints, making everyday movements like standing, walking, and climbing stairs noticeably easier.</p>
       </div>
       <div class="day-card">
         <div class="day-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1a2e4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <!-- Heart rate / endurance icon -->
-            <polyline points="3 12 6 12 8 5 10 19 12 12 14 12 16 8 17 12 21 12"/>
+          <!-- Activity / pulse — clean Heroicon-style -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#1a2e4a" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="2 12 5.5 12 7.5 5.5 10 18.5 12.5 12 15 12 16.5 8.5 18 12 22 12"/>
           </svg>
         </div>
         <div class="day-label">Days 3 &amp; 4</div>
-        <p><strong>Endurance</strong> — hips followed by knees in each class, training both joints to sustain activity for longer without fatigue or ache</p>
+        <p class="day-type">Endurance</p>
+        <p class="day-desc">Each class trains endurance in your hips first, then your knees. You'll build the staying power to move longer without fatigue or aching, so your joints can keep up with your day instead of slowing you down.</p>
       </div>
       <div class="day-card">
         <div class="day-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1a2e4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <!-- Flexibility / mobility: person stretching -->
-            <circle cx="12" cy="4" r="2"/>
-            <path d="M12 6 L10 13 L7 17"/>
-            <path d="M12 6 L14 13 L17 17"/>
-            <path d="M10 13 L14 13"/>
-            <line x1="12" y1="13" x2="12" y2="20"/>
+          <!-- Range of motion / mobility — clean arc + arrow -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#1a2e4a" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 19 A9 9 0 0 1 19 5"/>
+            <polyline points="15 5 19 5 19 9"/>
+            <path d="M19 19 A9 9 0 0 1 5 5"/>
+            <polyline points="9 19 5 19 5 15"/>
           </svg>
         </div>
         <div class="day-label">Days 5 &amp; 6</div>
-        <p><strong>Mobility</strong> — each class targets hip mobility then knee mobility, restoring the range of motion that makes bending, turning, and stepping feel natural again</p>
+        <p class="day-type">Mobility</p>
+        <p class="day-desc">Each class focuses on restoring mobility, starting with your hips and moving to your knees. You'll loosen tight, stiff joints and recover the range of motion needed for pain-free bending, twisting, and stepping.</p>
       </div>
       <div class="day-card">
         <div class="day-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1a2e4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <!-- Circular arrows / compound/integrate icon -->
-            <path d="M12 2a10 10 0 0 1 7.38 16.75"/>
-            <path d="M12 22a10 10 0 0 1-7.38-16.75"/>
-            <polyline points="16 2 12 2 12 6"/>
-            <polyline points="8 22 12 22 12 18"/>
+          <!-- Layers / integrate — clean stacked shapes -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#1a2e4a" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 22 8.5 12 15 2 8.5 12 2"/>
+            <polyline points="2 14.5 12 21 22 14.5"/>
           </svg>
         </div>
         <div class="day-label">Day 7</div>
-        <p><strong>Compound Movements</strong> — both joints trained together in integrated exercises that mirror real-life movement, bringing everything from the week together</p>
+        <p class="day-type">Compound Movements</p>
+        <p class="day-desc">The final class brings everything together. You'll perform integrated compound movements that challenge both your hips and knees simultaneously, mirroring the real-life patterns your body uses every single day.</p>
       </div>
     </div>
   </div>
@@ -944,7 +955,7 @@
 
         <div class="price">$17</div>
         <p class="price-note">One time payment · Yours forever · No subscription</p>
-        <a href="https://www.shop.better5.com/products/seated-knee-hip-exercises-digital-class" class="card-btn">Fix Your Knees &amp; Hips For 80% Off Today!</a>
+        <a href="https://setthehookonline.myshopify.com/cart/46518204989629:1?channel=buy_button" class="card-btn">Fix Your Knees &amp; Hips For 80% Off Today!</a>
         <p class="card-sub">90-day money-back guarantee · Offer ends soon</p>
       </div>
     </div>
