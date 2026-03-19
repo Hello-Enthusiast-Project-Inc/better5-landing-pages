@@ -345,27 +345,12 @@
     max-width: 580px;
     margin: 0 auto 40px;
   }
-  .bonus-card {
-    background: #243d5a;
+  .bonus-card-wrap {
+    max-width: 660px;
+    margin: 0 auto;
     border: 1px solid #3a5a7a;
     border-radius: 10px;
     overflow: hidden;
-    text-align: left;
-    display: grid;
-    grid-template-columns: 200px 1fr;
-    max-width: 660px;
-    margin: 0 auto;
-  }
-  @media(max-width: 560px) {
-    .bonus-card { grid-template-columns: 1fr; }
-  }
-  .bonus-card-img img {
-    width: 200px;
-    height: auto;
-    display: block;
-  }
-  .bonus-card-body {
-    padding: 28px 28px 28px 24px;
   }
   .free-banner {
     display: block;
@@ -377,7 +362,31 @@
     text-transform: uppercase;
     text-align: center;
     padding: 10px 0;
-    margin: -28px -28px 20px -24px;
+    width: 100%;
+  }
+  .bonus-card {
+    background: #243d5a;
+    text-align: left;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    align-items: center;
+  }
+  @media(max-width: 560px) {
+    .bonus-card { grid-template-columns: 1fr; }
+  }
+  .bonus-card-img {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+  }
+  .bonus-card-img img {
+    width: 200px;
+    height: auto;
+    display: block;
+  }
+  .bonus-card-body {
+    padding: 24px 28px 24px 20px;
   }
   .bonus-card-body h3 {
     font-size: 18px;
@@ -835,12 +844,13 @@
     <h2>Get <em>Back Pain Relief with Seated Chair Exercises</em>—100% FREE!</h2>
     <p class="deck">A second full program added to your order at no extra charge. That's 5 more days of guided classes for your back, yours to keep forever.</p>
 
-    <div class="bonus-card">
-      <div class="bonus-card-img">
-        <img src="https://cdn.shopify.com/s/files/1/0279/1440/3914/products/ScreenShot2021-11-12at1.33.32PM.png?v=1636753039" alt="Back Pain Relief with Seated Chair Exercises" />
-      </div>
-      <div class="bonus-card-body">
-        <span class="free-banner">FREE BONUS CLASS</span>
+    <div class="bonus-card-wrap">
+      <span class="free-banner">FREE BONUS CLASS</span>
+      <div class="bonus-card">
+        <div class="bonus-card-img">
+          <img src="https://cdn.shopify.com/s/files/1/0279/1440/3914/products/ScreenShot2021-11-12at1.33.32PM.png?v=1636753039" alt="Back Pain Relief with Seated Chair Exercises" />
+        </div>
+        <div class="bonus-card-body">
         <h3>Back Pain Relief with Seated Chair Exercises</h3>
         <ul>
           <li>5 days of guided chair-based classes</li>
@@ -850,6 +860,7 @@
           <li>Targets posture, spine stability and back mobility</li>
           <li>Instant access, yours for life</li>
         </ul>
+      </div>
       </div>
     </div>
 
