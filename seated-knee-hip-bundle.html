@@ -663,6 +663,54 @@
     color: #aaa;
   }
 
+  /* Desktop: show desktop pills, hide mobile pills */
+  .pill-row-mobile { display: none; }
+  .pill-row-desktop { display: flex; }
+
+  /* ── MOBILE-ONLY OVERRIDES ─────────────────────────────── */
+  @media(max-width: 640px) {
+
+    /* Hero: reduce padding so headline sits tighter */
+    .hero {
+      min-height: unset;
+      padding: 68px 20px 44px;
+    }
+
+    /* Program intro: image on top, text below, everything centered */
+    .program-intro .inner {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    /* Put image before text on mobile using order */
+    .program-intro-image { order: 1; }
+    .program-intro-text  { order: 2; }
+    .pill-row-mobile     { order: 3; }
+
+    .program-intro-text h2 {
+      font-size: clamp(26px, 7vw, 38px);
+      text-align: center;
+    }
+    .program-intro-text .eyebrow,
+    .program-intro-text .subhead {
+      text-align: center;
+    }
+
+    /* Hide desktop pills, show mobile pills (below image) */
+    .pill-row-desktop { display: none; }
+    .pill-row-mobile  { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+    /* BBB: tighten top padding */
+    .bbb-block { padding-top: 8px !important; }
+
+    /* Value stack heading: bigger & centered */
+    .product-details h2 {
+      font-size: clamp(22px, 6vw, 30px);
+      text-align: center;
+    }
+  }
+  /* ── END MOBILE-ONLY ──────────────────────────────────── */
+
   /* FOOTER */
   footer {
     background: #111;
@@ -720,7 +768,7 @@
       <p class="eyebrow">Introducing</p>
       <h2>Seated Knee &amp; Hip Exercises</h2>
       <p class="subhead">Finally fix the real problems behind your hip and/or knee pain—entirely while seated in a chair!</p>
-      <div class="pill-row">
+      <div class="pill-row pill-row-desktop">
         <div class="pill">7 Days of Classes</div>
         <div class="pill">12 to 20 Min/Session</div>
         <div class="pill">ZERO Floorwork</div>
@@ -730,6 +778,12 @@
     <div class="program-intro-image">
       <img src="https://cdn.shopify.com/s/files/1/0279/1440/3914/files/SeatedKneeandHipExercises_1920x1920_660920f0-599e-4cd3-a0eb-2416d2d1659d.png?v=1712356821" alt="Seated Knee &amp; Hip Exercises" />
     </div>
+    <div class="pill-row pill-row-mobile">
+      <div class="pill">7 Days of Classes</div>
+      <div class="pill">12 to 20 Min/Session</div>
+      <div class="pill">ZERO Floorwork</div>
+      <div class="pill">Seated in a Chair</div>
+    </div>
   </div>
 </div>
 
@@ -737,7 +791,7 @@
 <div class="curriculum">
   <div class="inner">
     <h2>Here's What Your 7 Days Look Like</h2>
-    <p class="sub">Each day has a specific focus, building on the last, so improvement compounds over the week.</p>
+    <p class="sub">Each day has a specific focus targeting both your hips and knees, giving each joint system dedicated attention across strength, endurance, and mobility.</p>
     <div class="day-grid">
       <div class="day-card">
         <div class="day-icon">
@@ -914,7 +968,7 @@
 </div>
 
 <!-- BBB -->
-<div style="background:#fff; padding:28px 20px; text-align:center;">
+<div class="bbb-block" style="background:#fff; padding:28px 20px; text-align:center;">
   <a href="https://www.bbb.org/ca/bc/kelowna/profile/health-and-wellness/better5-0037-2409143/#sealclick" target="_blank" rel="nofollow"><img src="https://seal-mbc.bbb.org/seals/blue-seal-293-61-bbb-2409143.png" style="border:0;" alt="Better5 BBB Business Review" /></a>
   <p style="font-size:14px; color:#666; margin-top:10px;">Accredited member of the Better Business Bureau</p>
 </div>
