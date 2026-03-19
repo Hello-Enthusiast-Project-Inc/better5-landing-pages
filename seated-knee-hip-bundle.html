@@ -18,14 +18,9 @@
   });
 </script>
 <style>
+  /* Single sans-serif font throughout */
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: Georgia, 'Times New Roman', serif; background: #fff; color: #1a1a1a; line-height: 1.6; }
-
-  /* B5 brand colours:
-     Dark navy blue: #1a2e4a
-     Sky/cyan blue:  #3ab5e5
-     White:          #ffffff
-  */
+  body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a1a; line-height: 1.6; }
 
   /* NAV */
   .nav {
@@ -34,10 +29,10 @@
     left: 0;
     width: 100%;
     z-index: 10;
-    padding: 20px 32px;
+    padding: 18px 32px;
   }
   .nav img {
-    height: 44px;
+    height: 22px; /* small — roughly 1/2 of previous 44px */
     display: block;
   }
 
@@ -49,7 +44,7 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 130px 20px 80px;
+    padding: 110px 20px 80px;
     background:
       linear-gradient(rgba(0,0,0,0.62), rgba(0,0,0,0.62)),
       url('/senior-photos/hero3.png') center center / cover no-repeat;
@@ -60,15 +55,14 @@
     font-size: clamp(26px, 4vw, 50px);
     line-height: 1.2;
     margin: 0 auto 28px;
-    font-weight: normal;
+    font-weight: bold;
     color: #ffffff;
   }
-  .hero h1 em {
-    font-style: italic;
+  .hero h1 .line1 {
+    display: block;
     color: #3ab5e5;
   }
   .hero .deck {
-    font-family: Arial, sans-serif;
     font-size: clamp(16px, 2vw, 19px);
     max-width: 640px;
     margin: 0 auto;
@@ -83,13 +77,12 @@
     padding: 72px 24px 48px;
   }
   .pain-section h2 {
-    font-size: clamp(22px, 3vw, 36px);
+    font-size: clamp(22px, 3vw, 34px);
     line-height: 1.25;
     margin-bottom: 28px;
-    font-weight: normal;
+    font-weight: bold;
   }
   .pain-section p {
-    font-family: Arial, sans-serif;
     font-size: 17px;
     line-height: 1.8;
     color: #333;
@@ -104,7 +97,6 @@
     list-style: none;
   }
   .pain-list li {
-    font-family: Arial, sans-serif;
     font-size: 16px;
     line-height: 1.7;
     color: #333;
@@ -126,7 +118,6 @@
     padding: 0 24px 64px;
   }
   .bridge p {
-    font-family: Arial, sans-serif;
     font-size: 17px;
     line-height: 1.8;
     color: #333;
@@ -138,8 +129,8 @@
     color: #fff;
     border-radius: 6px;
     padding: 28px 32px;
-    margin: 32px 0;
-    font-family: Arial, sans-serif;
+    /* remove top margin — fixes the space gap */
+    margin: 0 0 24px 0;
     font-size: 17px;
     line-height: 1.75;
   }
@@ -162,26 +153,25 @@
     .program-intro .inner { grid-template-columns: 1fr; gap: 36px; }
   }
   .program-intro-text .eyebrow {
-    font-family: Arial, sans-serif;
     font-size: 11px;
     letter-spacing: 3px;
     text-transform: uppercase;
     color: #3ab5e5;
-    margin-bottom: 14px;
+    margin-bottom: 10px;
   }
   .program-intro-text h2 {
-    font-size: clamp(22px, 3vw, 36px);
-    line-height: 1.2;
-    margin-bottom: 20px;
-    font-weight: normal;
+    font-size: clamp(28px, 4vw, 48px);
+    line-height: 1.15;
+    margin-bottom: 16px;
+    font-weight: bold;
     color: #ffffff;
   }
-  .program-intro-text p {
-    font-family: Arial, sans-serif;
+  .program-intro-text .subhead {
     font-size: 16px;
-    line-height: 1.8;
+    line-height: 1.7;
     color: #c8dff0;
-    margin-bottom: 16px;
+    margin-bottom: 20px;
+    font-style: italic;
   }
   .pill-row {
     display: flex;
@@ -190,7 +180,6 @@
     margin-top: 20px;
   }
   .pill {
-    font-family: Arial, sans-serif;
     font-size: 13px;
     font-weight: 700;
     padding: 8px 18px;
@@ -214,11 +203,10 @@
     font-size: clamp(22px, 3vw, 34px);
     line-height: 1.25;
     margin-bottom: 12px;
-    font-weight: normal;
+    font-weight: bold;
     text-align: center;
   }
   .curriculum .sub {
-    font-family: Arial, sans-serif;
     font-size: 16px;
     color: #666;
     text-align: center;
@@ -237,7 +225,6 @@
     padding: 20px 24px;
   }
   .day-card .day-label {
-    font-family: Arial, sans-serif;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 2px;
@@ -246,7 +233,6 @@
     margin-bottom: 8px;
   }
   .day-card p {
-    font-family: Arial, sans-serif;
     font-size: 14px;
     line-height: 1.6;
     color: #444;
@@ -264,7 +250,7 @@
     font-size: clamp(22px, 3vw, 34px);
     text-align: center;
     margin-bottom: 40px;
-    font-weight: normal;
+    font-weight: bold;
   }
   .testi-stack { display: flex; flex-direction: column; gap: 20px; }
   .testi-item {
@@ -282,7 +268,6 @@
     margin-bottom: 10px;
   }
   .testi-item .name {
-    font-family: Arial, sans-serif;
     font-size: 12px;
     color: #888;
     font-weight: 700;
@@ -301,7 +286,6 @@
     margin: 0 auto;
   }
   .instructor .eyebrow {
-    font-family: Arial, sans-serif;
     font-size: 11px;
     letter-spacing: 3px;
     text-transform: uppercase;
@@ -312,10 +296,9 @@
     font-size: clamp(20px, 2.5vw, 30px);
     line-height: 1.25;
     margin-bottom: 20px;
-    font-weight: normal;
+    font-weight: bold;
   }
   .instructor p {
-    font-family: Arial, sans-serif;
     font-size: 16px;
     line-height: 1.8;
     color: #444;
@@ -337,22 +320,19 @@
     font-size: clamp(24px, 3.5vw, 42px);
     line-height: 1.2;
     margin-bottom: 20px;
-    font-weight: normal;
+    font-weight: bold;
   }
   .free-bonus h2 em {
     font-style: italic;
-    color: #3ab5e5;
+    color: #27ae60;
   }
   .free-bonus .deck {
-    font-family: Arial, sans-serif;
     font-size: 17px;
     line-height: 1.8;
     color: #c8dff0;
     max-width: 580px;
     margin: 0 auto 40px;
   }
-
-  /* Bonus card: image left, info right */
   .bonus-card {
     background: #243d5a;
     border: 1px solid #3a5a7a;
@@ -367,9 +347,6 @@
   @media(max-width: 560px) {
     .bonus-card { grid-template-columns: 1fr; }
   }
-  .bonus-card-img {
-    position: relative;
-  }
   .bonus-card-img img {
     width: 100%;
     height: 100%;
@@ -379,12 +356,10 @@
   .bonus-card-body {
     padding: 28px 28px 28px 24px;
   }
-  /* FREE banner — full width across the top of the card body */
   .free-banner {
     display: block;
     background: #27ae60;
     color: white;
-    font-family: Arial, sans-serif;
     font-size: 13px;
     font-weight: 800;
     letter-spacing: 2.5px;
@@ -392,20 +367,16 @@
     text-align: center;
     padding: 10px 0;
     margin: -28px -28px 20px -24px;
-    border-radius: 0;
   }
   .bonus-card-body h3 {
     font-size: 18px;
-    font-weight: normal;
+    font-weight: bold;
     margin-bottom: 14px;
     color: white;
     line-height: 1.3;
   }
-  .bonus-card-body ul {
-    list-style: none;
-  }
+  .bonus-card-body ul { list-style: none; }
   .bonus-card-body ul li {
-    font-family: Arial, sans-serif;
     font-size: 14px;
     color: #c8dff0;
     padding: 5px 0 5px 22px;
@@ -419,17 +390,14 @@
     color: #27ae60;
     font-weight: bold;
   }
-
-  /* Regularly $47 — big red strikethrough */
   .bonus-was {
-    font-family: Arial, sans-serif;
     text-align: center;
     margin-top: 28px;
     line-height: 1.3;
   }
   .bonus-was .label {
     font-size: 16px;
-    color: #c8dff0;
+    color: #27ae60;
     display: block;
     margin-bottom: 4px;
   }
@@ -438,14 +406,12 @@
     font-weight: 900;
     color: #e74c3c;
     text-decoration: line-through;
-    font-family: Arial, sans-serif;
   }
   .bonus-was .free-note {
     display: block;
     font-size: 15px;
     color: #27ae60;
     font-weight: 700;
-    font-family: Arial, sans-serif;
     margin-top: 4px;
   }
 
@@ -460,7 +426,7 @@
     font-size: clamp(22px, 3vw, 34px);
     text-align: center;
     margin-bottom: 40px;
-    font-weight: normal;
+    font-weight: bold;
   }
   .faq-item {
     border-bottom: 1px solid #e8e8e8;
@@ -468,14 +434,12 @@
   }
   .faq-item:first-of-type { border-top: 1px solid #e8e8e8; }
   .faq-q {
-    font-family: Arial, sans-serif;
     font-size: 16px;
     font-weight: 700;
     color: #1a1a1a;
     margin-bottom: 10px;
   }
   .faq-a {
-    font-family: Arial, sans-serif;
     font-size: 15px;
     line-height: 1.75;
     color: #555;
@@ -500,11 +464,10 @@
   .guarantee h2 {
     font-size: clamp(22px, 3vw, 36px);
     margin-bottom: 20px;
-    font-weight: normal;
+    font-weight: bold;
     line-height: 1.25;
   }
   .guarantee p {
-    font-family: Arial, sans-serif;
     font-size: 16px;
     line-height: 1.75;
     color: #555;
@@ -512,7 +475,7 @@
     margin: 0 auto;
   }
 
-  /* VALUE STACK / FINAL CTA — original v1 style */
+  /* VALUE STACK */
   .product-block {
     background: #fafafa;
     border-top: 1px solid #e5e5e5;
@@ -533,19 +496,11 @@
   .product-details h2 {
     font-size: clamp(20px, 2.5vw, 28px);
     line-height: 1.25;
-    margin-bottom: 20px;
-    font-weight: normal;
+    margin-bottom: 24px;
+    font-weight: bold;
   }
-  .product-details p {
-    font-family: Arial, sans-serif;
-    font-size: 15px;
-    line-height: 1.75;
-    color: #444;
-    margin-bottom: 16px;
-  }
-  .what-list { list-style: none; margin-top: 24px; }
+  .what-list { list-style: none; }
   .what-list li {
-    font-family: Arial, sans-serif;
     font-size: 15px;
     line-height: 1.6;
     padding: 9px 0 9px 30px;
@@ -561,19 +516,33 @@
     font-weight: bold;
     font-size: 16px;
   }
+
+  /* Product card */
   .product-card {
     background: white;
     border-radius: 10px;
-    padding: 36px 30px;
+    overflow: hidden;
     box-shadow: 0 4px 24px rgba(0,0,0,0.1);
     text-align: center;
     position: sticky;
     top: 20px;
   }
+  /* Big red 80% OFF banner at top of card */
+  .card-discount-banner {
+    background: #c0392b;
+    color: white;
+    padding: 18px 20px;
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .card-inner {
+    padding: 24px 28px 28px;
+  }
   .product-card .badge {
     background: #1a2e4a;
     color: #fff;
-    font-family: Arial, sans-serif;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 1.5px;
@@ -581,20 +550,13 @@
     padding: 5px 14px;
     border-radius: 20px;
     display: inline-block;
-    margin-bottom: 18px;
-  }
-  .product-card h3 {
-    font-size: 19px;
-    line-height: 1.3;
-    margin-bottom: 18px;
-    font-weight: normal;
+    margin-bottom: 16px;
   }
   .product-card .stars { color: #f5a623; font-size: 20px; margin-bottom: 4px; }
   .product-card .review-ct {
-    font-family: Arial, sans-serif;
     font-size: 12px;
     color: #888;
-    margin-bottom: 22px;
+    margin-bottom: 20px;
   }
   .value-stack {
     border: 1px solid #e8e8e8;
@@ -609,75 +571,74 @@
     align-items: center;
     padding: 12px 16px;
     border-bottom: 1px solid #f0f0f0;
-    font-family: Arial, sans-serif;
     font-size: 13px;
+    gap: 8px;
   }
   .value-item:last-child { border-bottom: none; }
-  .value-item .prog-name { color: #333; flex: 1; }
+  .value-item .prog-name { color: #333; flex: 1; line-height: 1.4; }
   .value-item .prog-price {
-    color: #999;
+    color: #e74c3c;
     text-decoration: line-through;
-    font-size: 12px;
-    margin-left: 8px;
+    font-size: 13px;
+    font-weight: 700;
     white-space: nowrap;
   }
-  .value-item.free-item .prog-price {
-    text-decoration: none;
+  .value-item.free-item .free-label {
     color: #27ae60;
+    font-weight: 800;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .value-item.free-item .free-was {
+    color: #e74c3c;
+    text-decoration: line-through;
+    font-size: 12px;
     font-weight: 700;
+    margin-left: 4px;
+    white-space: nowrap;
+  }
+  .value-item-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
   }
   .value-total {
     background: #f7f7f7;
     padding: 12px 16px;
-    font-family: Arial, sans-serif;
     font-size: 13px;
     display: flex;
     justify-content: space-between;
     font-weight: 700;
     color: #333;
   }
-  .product-card .savings-badge {
-    background: #c0392b;
-    color: white;
-    font-family: Arial, sans-serif;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    padding: 5px 14px;
-    border-radius: 20px;
-    display: inline-block;
-    margin-bottom: 12px;
-  }
   .product-card .price {
-    font-size: 42px;
+    font-size: 52px;
     font-weight: 900;
-    font-family: Arial, sans-serif;
     color: #1a1a1a;
-    margin-bottom: 4px;
+    margin-bottom: 2px;
+    line-height: 1;
   }
   .product-card .price-note {
-    font-family: Arial, sans-serif;
     font-size: 12px;
     color: #999;
-    margin-bottom: 22px;
+    margin-bottom: 20px;
   }
   .card-btn {
     display: block;
     background: #3ab5e5;
     color: #fff;
-    font-family: Arial, sans-serif;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 800;
-    padding: 16px 20px;
+    padding: 16px 16px;
     border-radius: 5px;
     text-decoration: none;
     transition: background 0.2s;
     margin-bottom: 12px;
+    line-height: 1.3;
   }
   .card-btn:hover { background: #2a9fd0; }
   .card-sub {
-    font-family: Arial, sans-serif;
     font-size: 12px;
     color: #aaa;
   }
@@ -688,7 +649,6 @@
     color: #555;
     text-align: center;
     padding: 24px 20px;
-    font-family: Arial, sans-serif;
     font-size: 12px;
   }
   footer a { color: #777; text-decoration: none; }
@@ -696,13 +656,13 @@
 </head>
 <body>
 
-<!-- HERO (with nav logo) -->
+<!-- HERO -->
 <div class="hero">
   <nav class="nav">
     <img src="https://better5.com/wp-content/uploads/2022/10/better5-main.png" alt="Better5" />
   </nav>
   <div class="hero-content">
-    <h1>Knee Or Hip Pain? Here's What Most Seniors Don't Know About <em>The Connection Between These Joints</em> That's Causing Your Pain</h1>
+    <h1><span class="line1">Knee Or Hip Pain?</span> Here's What Most Seniors Don't Know About The Connection Between These Joints That's Causing Your Pain</h1>
     <p class="deck">Here's how to get these 2 joint systems working together the way they were designed to — so you can get back to moving with ease!</p>
   </div>
 </div>
@@ -729,8 +689,8 @@
   <div class="callout">
     <strong>Here's what most programs miss:</strong> Your hips and knees are two of the most closely connected joints in your body. When your hips improve, they take load off your knees. When your knees strengthen, your hips can move more freely. Working both together creates an upward cycle of improvement that neither alone can produce.
   </div>
-  <p>Instructor Aldo Rapini built this class specifically around that connection. Seven days of progressive exercises, done entirely from a chair, that build strength, endurance, and mobility in both joints at the same time.</p>
-  <p>The result? Sitting, standing, and walking all get easier because the two systems that make them possible are finally working as a team.</p>
+  <p>The good news? You CAN build strength, endurance and mobility in both joints at the same time, right from a chair, with zero floorwork required.</p>
+  <p>The result? Sitting, standing, and walking all get easier because the two systems that make them possible are finally working as a team. Here's how...</p>
 </div>
 
 <!-- PROGRAM INTRO (B5 blue background, class card image) -->
@@ -739,7 +699,7 @@
     <div class="program-intro-text">
       <p class="eyebrow">Introducing</p>
       <h2>Seated Knee &amp; Hip Exercises</h2>
-      <p>A 7-day program that rebuilds strength, endurance and mobility in your knees and hips together, while you sit comfortably in a chair.</p>
+      <p class="subhead">Finally fix the real problems behind your hip and/or knee pain — entirely while seated in a chair!</p>
       <div class="pill-row">
         <div class="pill">7 Days of Classes</div>
         <div class="pill">12 to 20 Min/Session</div>
@@ -829,7 +789,7 @@
 <div class="free-bonus">
   <div class="inner">
     <h2>You Also Get <em>Back Pain Relief with Seated Chair Exercises</em> Completely Free</h2>
-    <p class="deck">Order today and we'll add a second full program to your order at no extra charge. That's 5 more days of guided classes for your back, yours to keep forever.</p>
+    <p class="deck">A second full program added to your order at no extra charge. That's 5 more days of guided classes for your back, yours to keep forever.</p>
 
     <div class="bonus-card">
       <div class="bonus-card-img">
@@ -884,7 +844,7 @@
 
     <div class="faq-item">
       <div class="faq-q">How do I access the classes?</div>
-      <div class="faq-a">After purchase you'll get instant access via login to our website. You can stream on any device — phone, tablet, computer, or smart TV — or download for offline viewing.</div>
+      <div class="faq-a">After purchase you'll get instant access via login to the Better5 website. Stream on any device — phone, tablet, computer, or smart TV — or download for offline viewing.</div>
     </div>
   </div>
 </div>
@@ -894,23 +854,20 @@
   <div class="inner">
     <span class="shield">🛡️</span>
     <h2>90-Day Money-Back Guarantee</h2>
-    <p>We're so confident in what these classes will do for you that we back every purchase with a 90-day, 100% money-back guarantee. Try the full program. If you're not satisfied for any reason, just email us and we'll refund everything. No questions asked, no forms to fill out, no hassle.</p>
+    <p>Every purchase is backed by a 90-day, 100% money-back guarantee. Try the full program. If you're not satisfied for any reason, just email and get a full refund. No questions asked, no forms to fill out, no hassle.</p>
   </div>
 </div>
 
-<!-- VALUE STACK + FINAL CTA (original v1 product card style) -->
+<!-- VALUE STACK + FINAL CTA -->
 <div class="product-block">
   <div class="product-inner">
     <div class="product-details">
       <h2>Everything You Get With This Bundle</h2>
-      <p>When you order today, you get the full Seated Knee &amp; Hip program plus the Back Pain Relief bonus class — 12 days of guided classes in total.</p>
       <ul class="what-list">
         <li>7 days of Seated Knee &amp; Hip classes</li>
         <li>5 bonus days of Back Pain Relief with Seated Chair Exercises</li>
-        <li>12 to 20 minutes per session (Knee &amp; Hip) / 10 minutes (Back)</li>
+        <li>10 to 20 minutes per session</li>
         <li>100% seated, ZERO floorwork, ever</li>
-        <li>Progressive structure: strength, endurance, then mobility</li>
-        <li>Instructor: Aldo Rapini (Knee &amp; Hip) + Dr. Ben Stevens (Back)</li>
         <li>Works on TV, tablet, phone, or computer</li>
         <li>Closed captioning included</li>
         <li>Stream online or download for offline viewing</li>
@@ -920,30 +877,36 @@
       </ul>
     </div>
     <div class="product-card">
-      <span class="badge">Bundle — 2 Programs</span>
-      <div class="stars">★★★★★</div>
-      <p class="review-ct">Hundreds of verified reviews</p>
+      <!-- Big red banner at top -->
+      <div class="card-discount-banner">80% OFF TODAY</div>
+      <div class="card-inner">
+        <span class="badge">LIMITED TIME OFFER</span>
+        <div class="stars">★★★★★</div>
+        <p class="review-ct">Hundreds of verified reviews</p>
 
-      <div class="value-stack">
-        <div class="value-item">
-          <span class="prog-name">Seated Knee &amp; Hip Exercises (7 days)</span>
-          <span class="prog-price">$47</span>
+        <div class="value-stack">
+          <div class="value-item">
+            <span class="prog-name">Seated Knee &amp; Hip Exercises</span>
+            <span class="prog-price">$47</span>
+          </div>
+          <div class="value-item free-item">
+            <span class="prog-name">Back Pain Relief with Seated Exercises</span>
+            <div class="value-item-right">
+              <span class="free-label">FREE</span>
+              <span class="free-was">$47</span>
+            </div>
+          </div>
+          <div class="value-total">
+            <span>Total Value</span>
+            <span>$94</span>
+          </div>
         </div>
-        <div class="value-item free-item">
-          <span class="prog-name">Back Pain Relief with Seated Exercises (5 days)</span>
-          <span class="prog-price">FREE</span>
-        </div>
-        <div class="value-total">
-          <span>Total Value</span>
-          <span>$94</span>
-        </div>
+
+        <div class="price">$17</div>
+        <p class="price-note">One time payment · Yours forever · No subscription</p>
+        <a href="https://www.shop.better5.com/products/seated-knee-hip-exercises-digital-class" class="card-btn">Fix Your Knees &amp; Hips For 80% Off Today!</a>
+        <p class="card-sub">90-day money-back guarantee · Offer ends soon</p>
       </div>
-
-      <div class="savings-badge">80% OFF TODAY</div>
-      <div class="price">$17</div>
-      <p class="price-note">One-time · Yours forever · No subscription</p>
-      <a href="https://www.shop.better5.com/products/seated-knee-hip-exercises-digital-class" class="card-btn">Get Instant Access →</a>
-      <p class="card-sub">90-day money-back guarantee · Offer ends soon</p>
     </div>
   </div>
 </div>
