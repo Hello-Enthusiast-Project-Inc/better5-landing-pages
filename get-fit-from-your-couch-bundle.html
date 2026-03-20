@@ -165,7 +165,7 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
   margin: 0 auto 20px;
   text-align: center;
 }
-.introducing h2 span { color: #3ab5e5; }
+.introducing h2 span { color: #fff; }
 .introducing .sub {
   font-size: clamp(18px, 2.5vw, 22px);
   color: #fff;
@@ -376,13 +376,13 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
   display: inline-block;
   background: #f5a623;
   color: #1a1a1a;
-  font-size: 26px;
+  font-size: 34px;
   font-weight: bold;
   line-height: 1.2;
   text-align: center;
-  margin-bottom: 20px;
+  margin-bottom: 24px;
   box-shadow: 0 6px 28px rgba(0,0,0,0.25);
-  padding: 18px 40px;
+  padding: 22px 56px;
   border-radius: 8px;
 }
 .bonus-label .regularly {
@@ -652,6 +652,23 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
 }
 .cta-btn:hover { background: #e09510; }
 .below-btn { font-size: 13px; color: #93d9f5; margin-top: 12px; }
+
+/* ---- MOBILE ONLY ---- */
+@media (max-width: 640px) {
+  /* Tighter hero padding so headline sits higher */
+  .hero {
+    min-height: 0;
+    padding: 90px 20px 60px;
+  }
+  /* Bigger bundle name on mobile */
+  .introducing h2 {
+    font-size: clamp(28px, 7vw, 40px);
+  }
+  /* Bigger bonus crosshead on mobile */
+  .bonus-label h2 {
+    font-size: clamp(26px, 7vw, 36px);
+  }
+}
 
 /* ---- FOOTER ---- */
 .footer {
