@@ -6,7 +6,7 @@
 <title>Get Fit From Your Couch Bundle – Better5</title>
 <link rel="icon" type="image/png" href="https://www.shop.better5.com/cdn/shop/files/logo.png?crop=center&height=32&v=1729267847&width=32" />
 <script>
-  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys getNextSurveyStep onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnphereFeatures getActiveMatchingSurveys getSurveys getNextSurveyStep onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
   posthog.init("phc_r8bVwtZS1lUFtYXhSOTX2TatFn1SxrLr3DLdNJvC5c1", {api_host: "https://us.i.posthog.com"});
   posthog.register({page: "get-fit-from-your-couch-bundle", brand: "better5"});
   document.addEventListener("DOMContentLoaded", function() {
@@ -46,7 +46,7 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
     url('/senior-photos/couch-boxing.png') center center / cover no-repeat;
   color: white;
 }
-.hero-content { position: relative; z-index: 2; max-width: 840px; margin: 0 auto; text-align: center; }
+.hero-content { position: relative; z-index: 2; max-width: 840px; margin: 0 auto; }
 .hero h1 {
   font-size: clamp(28px, 4.5vw, 58px);
   line-height: 1.15;
@@ -70,13 +70,13 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
 .section.alt { background: #f5f9fc; }
 .container { max-width: 760px; margin: 0 auto; }
 
-/* All headings and subheads centered */
-.section h2, .section h3 { text-align: center; }
+/* Headlines/crossheads centered; body copy left-aligned */
 .section h2 {
   font-size: clamp(24px, 4vw, 40px);
   line-height: 1.25;
   margin-bottom: 24px;
   font-weight: bold;
+  text-align: center;
 }
 .section h3 {
   font-size: clamp(20px, 3vw, 28px);
@@ -84,18 +84,16 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
   margin-bottom: 20px;
   font-weight: bold;
   color: #1a2e4a;
+  text-align: center;
 }
 .section p {
   font-size: 17px;
   line-height: 1.8;
   color: #333;
   margin-bottom: 20px;
-  text-align: center;
+  text-align: left;
 }
 .section p:last-child { margin-bottom: 0; }
-/* Left-align pain/benefit list text */
-.section .pain-list p,
-.section .benefit-list p { text-align: left; }
 
 /* ---- PAIN LIST ---- */
 .pain-list { list-style: none; margin: 28px 0; }
@@ -125,8 +123,7 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
 .benefit-list li:last-child { border-bottom: none; }
 .benefit-list li::before { content: "✓"; position: absolute; left: 0; color: #2a8a4a; font-size: 18px; font-weight: bold; }
 
-/* ---- CLASS IMAGE CARD (shared: name banner TOP, light blue) ---- */
-/* Used in: introducing grid, program cards, CTA grid, bonus card */
+/* ---- CLASS IMAGE CARD (name banner TOP, light blue) ---- */
 .class-img-wrap {
   position: relative;
   overflow: hidden;
@@ -176,6 +173,7 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
   margin: 0 auto 12px;
   line-height: 1.5;
   font-weight: bold;
+  text-align: center;
 }
 .social-proof {
   margin: 20px auto 44px;
@@ -242,11 +240,7 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
   gap: 8px;
   min-width: 90px;
 }
-.icon-banner .stat svg {
-  width: 34px;
-  height: 34px;
-  color: #1a2e4a;
-}
+.icon-banner .stat svg { width: 34px; height: 34px; color: #1a2e4a; }
 .icon-banner .stat span {
   font-size: 13px;
   font-weight: bold;
@@ -256,18 +250,19 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
 }
 
 /* ---- PROGRAM CARDS ---- */
-.programs { padding: 72px 20px; background: #f5f9fc; }
+.programs { padding: 72px 20px; background: #1C98EA; }
 .programs .container { max-width: 880px; }
 .programs h2 {
   font-size: clamp(24px, 4vw, 38px);
   text-align: center;
   margin-bottom: 12px;
   font-weight: bold;
+  color: #fff;
 }
 .programs .intro {
   font-size: 17px;
   text-align: center;
-  color: #555;
+  color: rgba(255,255,255,0.85);
   max-width: 620px;
   margin: 0 auto 52px;
   line-height: 1.6;
@@ -278,7 +273,7 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
   border-radius: 10px;
   overflow: hidden;
   margin-bottom: 30px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.10);
   display: grid;
   grid-template-columns: 300px 1fr;
 }
@@ -302,6 +297,7 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
   color: #3ab5e5;
   font-weight: bold;
   margin-bottom: 10px;
+  text-align: left;
 }
 .program-card h3 {
   font-size: clamp(19px, 2.5vw, 25px);
@@ -370,25 +366,46 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
   display: block;
 }
 .bio-card h4 { font-size: 18px; font-weight: bold; margin-bottom: 6px; }
-.bio-card p { font-size: 14px; color: #555; line-height: 1.65; }
+.bio-card p { font-size: 14px; color: #555; line-height: 1.65; text-align: left; }
 
 /* ---- BONUS CLASS ---- */
 .bonus-section { padding: 68px 20px; background: #1a2e4a; }
 .bonus-section .container { max-width: 880px; }
 .bonus-label { text-align: center; margin-bottom: 32px; }
 .bonus-label .flag {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
   background: #f5a623;
   color: #1a1a1a;
-  font-size: 13px;
+  font-size: 26px;
   font-weight: bold;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  padding: 6px 22px;
-  border-radius: 30px;
-  margin-bottom: 14px;
+  line-height: 1.2;
+  text-align: center;
+  margin-bottom: 28px;
+  box-shadow: 0 6px 28px rgba(0,0,0,0.35);
+  padding: 24px;
 }
-.bonus-label h2 { font-size: clamp(22px, 3.5vw, 34px); color: #fff; font-weight: bold; margin-bottom: 8px; text-align: center; }
+.bonus-label .regularly {
+  font-size: 20px;
+  color: #f5a623;
+  text-decoration: line-through;
+  margin-bottom: 16px;
+  display: block;
+  text-align: center;
+}
+.bonus-label h2 {
+  font-size: clamp(22px, 3.5vw, 36px);
+  color: #fff;
+  font-weight: bold;
+  margin-bottom: 8px;
+  text-align: center;
+  line-height: 1.25;
+}
+.bonus-label h2 .orange { color: #f5a623; }
 .bonus-label p { font-size: 16px; color: #c8dff0; text-align: center; }
 .bonus-card {
   background: rgba(255,255,255,0.06);
@@ -418,6 +435,7 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
   color: #f5a623;
   font-weight: bold;
   margin-bottom: 10px;
+  text-align: left;
 }
 .bonus-card h3 {
   font-size: clamp(19px, 2.5vw, 25px);
@@ -507,23 +525,32 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
 }
 .offer-bubble {
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 180px;
-  height: 180px;
+  width: 200px;
+  height: 200px;
   border-radius: 50%;
   background: #f5a623;
   color: #1a1a1a;
-  font-size: 22px;
   font-weight: bold;
   line-height: 1.2;
   text-align: center;
   margin-bottom: 36px;
   box-shadow: 0 6px 28px rgba(0,0,0,0.35);
-  padding: 20px;
+  padding: 24px;
+}
+.offer-bubble .bubble-main { font-size: 24px; }
+.offer-bubble .bubble-sub {
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 6px;
+  opacity: 0.8;
 }
 .final-offer h2 {
-  font-size: clamp(26px, 4vw, 46px);
+  font-size: clamp(24px, 3.8vw, 44px);
   line-height: 1.2;
   max-width: 760px;
   margin: 0 auto 40px;
@@ -551,6 +578,18 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
   object-fit: cover;
   object-position: center 25%;
   display: block;
+}
+.cta-class-grid .cg-item .cg-banner {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  background: rgba(58, 181, 229, 0.92);
+  color: #fff;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 7px 10px;
+  text-align: center;
+  z-index: 2;
+  line-height: 1.3;
 }
 @media (max-width: 640px) {
   .cta-class-grid { grid-template-columns: repeat(2, 1fr); }
@@ -604,15 +643,15 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
   display: inline-block;
   background: #f5a623;
   color: #1a1a1a;
-  font-size: 20px;
+  font-size: 19px;
   font-weight: bold;
-  padding: 20px 56px;
+  padding: 20px 48px;
   border-radius: 5px;
   text-decoration: none;
   margin: 32px 0 16px;
   transition: background 0.2s;
   box-shadow: 0 4px 20px rgba(0,0,0,0.3);
-  letter-spacing: 0.5px;
+  letter-spacing: 0.3px;
 }
 .cta-btn:hover { background: #e09510; }
 .below-btn { font-size: 13px; color: #93d9f5; margin-top: 12px; }
@@ -765,8 +804,8 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
      ============================================================ -->
 <section class="programs">
   <div class="container">
-    <h2>Your Three Classes, In Detail</h2>
-    <p class="intro">Every class is gentle, fully seated, and led by certified instructors who specialize in senior fitness. Here's exactly what you're getting:</p>
+    <h2>Here's What Your Classes Are All About</h2>
+    <p class="intro">Every class is gentle, fully seated, and led by certified instructors who specialize in senior fitness.</p>
 
     <!-- Card 1: Pilates -->
     <div class="program-card">
@@ -777,12 +816,12 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
       <div class="card-body">
         <p class="card-label">Class 1 &mdash; Strength</p>
         <h3>Gentle Couch Pilates</h3>
-        <p>Get all the benefits of traditional floor pilates. A stronger core, better posture, improved balance. All without ever getting down on the ground. Your couch becomes your mat.</p>
+        <p>Get all the benefits of traditional floor pilates. A stronger core, better posture, improved balance. All without ever getting down on the ground.</p>
         <div class="card-meta">
           <span class="pill">7 Days</span>
           <span class="pill">20 Min / Session</span>
           <span class="pill">Zero Floorwork</span>
-          <span class="pill">Gentle / Moderate</span>
+          <span class="pill">Gentle</span>
         </div>
         <p style="margin-top:16px; font-size:14px; color:#777; text-align:left;">Instructor: <strong>Maria Raitt</strong>, BHK, Certified Pilates &amp; CFES Personal Trainer</p>
       </div>
@@ -817,7 +856,7 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
       <div class="card-body">
         <p class="card-label">Class 3 &mdash; Flexibility</p>
         <h3>15-Minute Couch Yoga</h3>
-        <p>A gentle, accessible yoga class done entirely from your couch. You'll improve flexibility, open tight hips, back, and shoulders, and unwind at the end of the day. All without leaving your seat.</p>
+        <p>A gentle, accessible yoga class done entirely from your couch. You'll improve flexibility, open tight hips, back, and shoulders, and get your range of motion back. All without leaving your seat.</p>
         <div class="card-meta">
           <span class="pill">7 Days</span>
           <span class="pill">15-25 Min / Session</span>
@@ -868,19 +907,19 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
 <section class="bonus-section">
   <div class="container">
     <div class="bonus-label">
-      <div class="flag">Free Bonus &mdash; Included!</div>
-      <h2>Plus You Get a 4th Class Absolutely Free</h2>
+      <div class="flag">FREE BONUS</div>
+      <span class="regularly">Regularly $47</span>
+      <h2>Get Stronger Legs From a Chair&#8212;<span class="orange">For Free!</span></h2>
       <p>Order today and this bonus class is added to your bundle at no extra charge.</p>
     </div>
     <div class="bonus-card">
-      <div class="card-photo-wrap class-img-wrap">
-        <div class="class-name-banner">Seated Pilates for Lower Body Strength</div>
+      <div class="card-photo-wrap">
         <img src="/senior-photos/card4a.png" alt="Seated Pilates for Lower Body Strength" />
       </div>
       <div class="card-body">
         <p class="card-label">Free Bonus Class &mdash; Lower Body Strength</p>
         <h3>Seated Pilates for Lower Body Strength</h3>
-        <p>Strengthen your quads, glutes, hamstrings, hips, and calves all from a chair. This bonus class is where gentle chair pilates meets targeted lower body strengthening. No standing. No impact. Just results.</p>
+        <p>Strong legs change everything. They make it easier to get up from a chair, climb stairs, walk longer distances, and move through your day with confidence. This bonus class targets every major muscle group in your lower body, including your quads, glutes, hamstrings, hips, calves, and ankles, so you can rebuild the strength that makes daily life easier and safer. Best of all, you'll do it entirely from a seated position. No standing, no impact, no getting down on the floor. Just steady, progressive work that delivers real results.</p>
         <div class="card-meta">
           <span class="pill">5 Days</span>
           <span class="pill">15 Min / Session</span>
@@ -990,26 +1029,29 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
      FINAL OFFER
      ============================================================ -->
 <section class="final-offer">
-  <div class="offer-bubble">Get 85% Off Today!</div>
+  <div class="offer-bubble">
+    <span class="bubble-main">Get 85% Off Today!</span>
+    <span class="bubble-sub">Limited Time Offer</span>
+  </div>
 
-  <h2>Get the Complete <span>"Get Fit From Your Couch" Bundle</span> for Just $27</h2>
+  <h2>Get Stronger, More Flexible &amp; Fitter Today&#8212;<span>For 85% Off!</span></h2>
 
   <div class="cta-class-grid">
     <div class="cg-item class-img-wrap">
-      <div class="class-name-banner">Gentle Couch Pilates</div>
+      <div class="cg-banner">Gentle Couch Pilates</div>
       <img src="/senior-photos/couch-pilates.png" alt="Gentle Couch Pilates" />
     </div>
     <div class="cg-item class-img-wrap">
-      <div class="class-name-banner">Couch Boxing Cardio</div>
+      <div class="cg-banner">Couch Boxing Cardio</div>
       <img src="/senior-photos/couch-boxing.png" alt="Couch Boxing Cardio" />
     </div>
     <div class="cg-item class-img-wrap">
-      <div class="class-name-banner">15-Minute Couch Yoga</div>
+      <div class="cg-banner">15-Minute Couch Yoga</div>
       <img src="/senior-photos/couch-yoga.png" alt="15-Minute Couch Yoga" />
     </div>
     <div class="cg-item class-img-wrap">
-      <div class="class-name-banner">FREE BONUS: Seated Pilates Lower Body</div>
-      <img src="/senior-photos/card4a.png" alt="Free Bonus: Seated Pilates Lower Body" />
+      <div class="cg-banner">Seated Pilates Lower Body</div>
+      <img src="/senior-photos/card4a.png" alt="Seated Pilates Lower Body Strength" />
     </div>
   </div>
 
@@ -1030,7 +1072,7 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
   </div>
 
   <br>
-  <a class="cta-btn" href="https://www.shop.better5.com/cart" data-cta>Yes, I Want the Bundle for $27 &rarr;</a>
+  <a class="cta-btn" href="https://www.shop.better5.com/cart" data-cta>Yes, I want to be fit &amp; strong&#8212;without floorwork!</a>
   <p class="below-btn">Instant access &middot; One-time payment &middot; No subscription &middot; 100% money-back guarantee</p>
 </section>
 
