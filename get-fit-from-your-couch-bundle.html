@@ -46,13 +46,14 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
     url('/senior-photos/couch-boxing.png') center center / cover no-repeat;
   color: white;
 }
-.hero-content { position: relative; z-index: 2; max-width: 840px; margin: 0 auto; }
+.hero-content { position: relative; z-index: 2; max-width: 840px; margin: 0 auto; text-align: center; }
 .hero h1 {
   font-size: clamp(28px, 4.5vw, 58px);
   line-height: 1.15;
   font-weight: bold;
   color: #fff;
   margin-bottom: 24px;
+  text-align: center;
 }
 .hero h1 span { color: #3ab5e5; }
 .hero .subhead {
@@ -61,12 +62,16 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
   max-width: 680px;
   margin: 0 auto;
   line-height: 1.65;
+  text-align: center;
 }
 
 /* ---- SHARED SECTION ---- */
 .section { padding: 68px 20px; }
 .section.alt { background: #f5f9fc; }
 .container { max-width: 760px; margin: 0 auto; }
+
+/* All headings and subheads centered */
+.section h2, .section h3 { text-align: center; }
 .section h2 {
   font-size: clamp(24px, 4vw, 40px);
   line-height: 1.25;
@@ -85,8 +90,12 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
   line-height: 1.8;
   color: #333;
   margin-bottom: 20px;
+  text-align: center;
 }
 .section p:last-child { margin-bottom: 0; }
+/* Left-align pain/benefit list text */
+.section .pain-list p,
+.section .benefit-list p { text-align: left; }
 
 /* ---- PAIN LIST ---- */
 .pain-list { list-style: none; margin: 28px 0; }
@@ -97,6 +106,7 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
   position: relative;
   color: #333;
   line-height: 1.5;
+  text-align: left;
 }
 .pain-list li:last-child { border-bottom: none; }
 .pain-list li::before { content: "✗"; position: absolute; left: 0; color: #c0392b; font-size: 18px; font-weight: bold; }
@@ -110,9 +120,29 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
   position: relative;
   color: #333;
   line-height: 1.5;
+  text-align: left;
 }
 .benefit-list li:last-child { border-bottom: none; }
 .benefit-list li::before { content: "✓"; position: absolute; left: 0; color: #2a8a4a; font-size: 18px; font-weight: bold; }
+
+/* ---- CLASS IMAGE CARD (shared: name banner TOP, light blue) ---- */
+/* Used in: introducing grid, program cards, CTA grid, bonus card */
+.class-img-wrap {
+  position: relative;
+  overflow: hidden;
+}
+.class-img-wrap .class-name-banner {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  background: rgba(58, 181, 229, 0.92);
+  color: #fff;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 9px 14px;
+  text-align: center;
+  z-index: 2;
+  letter-spacing: 0.3px;
+}
 
 /* ---- INTRODUCING BUNDLE ---- */
 .introducing {
@@ -136,14 +166,35 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
   color: #fff;
   max-width: 760px;
   margin: 0 auto 20px;
+  text-align: center;
 }
 .introducing h2 span { color: #3ab5e5; }
 .introducing .sub {
-  font-size: 18px;
-  color: #c8dff0;
-  max-width: 640px;
-  margin: 0 auto 48px;
-  line-height: 1.7;
+  font-size: clamp(18px, 2.5vw, 22px);
+  color: #fff;
+  max-width: 680px;
+  margin: 0 auto 12px;
+  line-height: 1.5;
+  font-weight: bold;
+}
+.social-proof {
+  margin: 20px auto 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.social-proof .stars-row {
+  display: flex;
+  gap: 4px;
+  font-size: 26px;
+  color: #f5a623;
+  line-height: 1;
+}
+.social-proof .trusted-text {
+  font-size: 15px;
+  color: #93d9f5;
+  font-weight: 600;
 }
 .intro-class-grid {
   display: grid;
@@ -163,16 +214,6 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
   object-fit: cover;
   object-position: center 25%;
   display: block;
-}
-.intro-class-grid .intro-card .cap {
-  position: absolute;
-  bottom: 0; left: 0; right: 0;
-  background: linear-gradient(transparent, rgba(0,0,0,0.72));
-  color: white;
-  font-size: 14px;
-  font-weight: bold;
-  padding: 24px 14px 14px;
-  text-align: left;
 }
 @media (max-width: 640px) {
   .intro-class-grid { grid-template-columns: 1fr; }
@@ -241,7 +282,11 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
   display: grid;
   grid-template-columns: 300px 1fr;
 }
-.program-card .card-photo {
+.program-card .card-photo-wrap {
+  position: relative;
+  min-height: 240px;
+}
+.program-card .card-photo-wrap img {
   width: 100%;
   height: 100%;
   min-height: 240px;
@@ -264,12 +309,14 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
   font-weight: bold;
   line-height: 1.3;
   color: #1a1a1a;
+  text-align: left;
 }
 .program-card p {
   font-size: 15px;
   color: #555;
   line-height: 1.7;
   margin-bottom: 18px;
+  text-align: left;
 }
 .card-meta {
   display: flex;
@@ -288,7 +335,8 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
 }
 @media (max-width: 720px) {
   .program-card { grid-template-columns: 1fr; }
-  .program-card .card-photo { height: 210px; min-height: 0; }
+  .program-card .card-photo-wrap { min-height: 0; }
+  .program-card .card-photo-wrap img { height: 210px; min-height: 0; }
 }
 
 /* ---- INSTRUCTOR BIOS ---- */
@@ -303,20 +351,23 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
 .bio-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 32px;
+  gap: 40px;
 }
 .bio-card { text-align: center; }
 .bio-card .avatar {
-  width: 96px; height: 96px;
+  width: 130px; height: 130px;
   border-radius: 50%;
-  background: #1a2e4a;
+  border: 4px solid #3ab5e5;
   margin: 0 auto 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 32px;
-  color: #3ab5e5;
-  font-weight: bold;
+  overflow: hidden;
+  display: block;
+}
+.bio-card .avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
 }
 .bio-card h4 { font-size: 18px; font-weight: bold; margin-bottom: 6px; }
 .bio-card p { font-size: 14px; color: #555; line-height: 1.65; }
@@ -337,8 +388,8 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
   border-radius: 30px;
   margin-bottom: 14px;
 }
-.bonus-label h2 { font-size: clamp(22px, 3.5vw, 34px); color: #fff; font-weight: bold; margin-bottom: 8px; }
-.bonus-label p { font-size: 16px; color: #c8dff0; }
+.bonus-label h2 { font-size: clamp(22px, 3.5vw, 34px); color: #fff; font-weight: bold; margin-bottom: 8px; text-align: center; }
+.bonus-label p { font-size: 16px; color: #c8dff0; text-align: center; }
 .bonus-card {
   background: rgba(255,255,255,0.06);
   border: 2px solid #f5a623;
@@ -347,7 +398,11 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
   display: grid;
   grid-template-columns: 300px 1fr;
 }
-.bonus-card .card-photo {
+.bonus-card .card-photo-wrap {
+  position: relative;
+  min-height: 240px;
+}
+.bonus-card .card-photo-wrap img {
   width: 100%;
   height: 100%;
   min-height: 240px;
@@ -370,17 +425,19 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
   color: #fff;
   margin-bottom: 14px;
   line-height: 1.3;
+  text-align: left;
 }
-.bonus-card p { font-size: 15px; color: #c8dff0; line-height: 1.7; margin-bottom: 18px; }
+.bonus-card p { font-size: 15px; color: #c8dff0; line-height: 1.7; margin-bottom: 18px; text-align: left; }
 .bonus-card .card-meta .pill {
   background: rgba(255,255,255,0.1);
   border: 1px solid rgba(255,255,255,0.2);
   color: #93d9f5;
 }
-.bonus-card .instructor-note { font-size: 14px; color: #93d9f5; margin-top: 14px; }
+.bonus-card .instructor-note { font-size: 14px; color: #93d9f5; margin-top: 14px; text-align: left; }
 @media (max-width: 720px) {
   .bonus-card { grid-template-columns: 1fr; }
-  .bonus-card .card-photo { height: 210px; min-height: 0; }
+  .bonus-card .card-photo-wrap { min-height: 0; }
+  .bonus-card .card-photo-wrap img { height: 210px; min-height: 0; }
 }
 
 /* ---- TESTIMONIALS ---- */
@@ -436,7 +493,7 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
   justify-content: center;
   font-size: 36px;
 }
-.guarantee h2 { font-size: clamp(22px, 3.5vw, 34px); margin-bottom: 20px; font-weight: bold; }
+.guarantee h2 { font-size: clamp(22px, 3.5vw, 34px); margin-bottom: 20px; font-weight: bold; text-align: center; }
 .guarantee p { font-size: 17px; line-height: 1.8; color: #444; }
 .bbb-block { padding: 32px 20px 0; text-align: center; }
 .bbb-block p { font-size: 14px; color: #777; margin-top: 10px; }
@@ -448,7 +505,6 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
   padding: 80px 20px;
   text-align: center;
 }
-/* Big bubble badge */
 .offer-bubble {
   display: inline-flex;
   align-items: center;
@@ -472,6 +528,7 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
   max-width: 760px;
   margin: 0 auto 40px;
   font-weight: bold;
+  text-align: center;
 }
 .final-offer h2 span { color: #3ab5e5; }
 
@@ -495,17 +552,6 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
   object-position: center 25%;
   display: block;
 }
-.cta-class-grid .cg-item .cg-cap {
-  position: absolute;
-  bottom: 0; left: 0; right: 0;
-  background: linear-gradient(transparent, rgba(0,0,0,0.75));
-  color: white;
-  font-size: 12px;
-  font-weight: bold;
-  padding: 20px 10px 10px;
-  text-align: center;
-  line-height: 1.3;
-}
 @media (max-width: 640px) {
   .cta-class-grid { grid-template-columns: repeat(2, 1fr); }
   .cta-class-grid .cg-item img { height: 140px; }
@@ -527,6 +573,7 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
   display: flex;
   align-items: baseline;
   gap: 10px;
+  flex-wrap: wrap;
 }
 .what-included li:last-child { border-bottom: none; }
 .what-included li::before { content: "✓"; position: absolute; left: 0; color: #3ab5e5; font-weight: bold; }
@@ -586,7 +633,7 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
 <body>
 
 <!-- ============================================================
-     HERO — couch boxing image background
+     HERO
      ============================================================ -->
 <header class="hero">
   <nav class="nav">
@@ -608,9 +655,9 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
 
     <h3>So what if instead of fighting the couch, you used it?</h3>
 
-    <p>What if the solution to getting fit wasn't forcing yourself off the sofa but sitting right down on it and pressing play? You don't have to resist the call of the couch anymore. Simply hit play on your daily video from the couch! It's the easiest way to go from wanting to work out to actually working out. It's the perfect way to take advantage of the one place you already love to be.</p>
+    <p>What if the solution to getting fit wasn't forcing yourself off the sofa but sitting right down on it and pressing play? You don't have to resist the call of the couch anymore. Simply hit play on your daily video from the couch! It's the easiest way to go from <strong><em>wanting</em></strong> to work out to <strong><em>actually</em></strong> working out. It's the perfect way to take advantage of the one place you already love to be.</p>
 
-    <p>If this sounds like you...</p>
+    <h3>If this sounds like you...</h3>
 
     <ul class="pain-list">
       <li>Getting down on the floor and back up is a real struggle</li>
@@ -618,6 +665,9 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
       <li>Exercise programs feel complicated, confusing, or just too exhausting</li>
       <li>You keep meaning to start but nothing feels easy enough to actually begin</li>
       <li>Another day goes by without any movement and the guilt adds up</li>
+      <li>Your muscles feel weaker than they used to and everyday tasks take more effort</li>
+      <li>You've lost flexibility and simple things like bending down or reaching up have become a challenge</li>
+      <li>Your stamina and endurance aren't what they used to be and you get tired more easily</li>
     </ul>
 
     <h3>Here's how you can make your couch the most powerful tool in getting your strength, flexibility &amp; endurance back!</h3>
@@ -630,19 +680,23 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
 <section class="introducing">
   <p class="pre-label">Introducing</p>
   <h2>The <span>"Get Fit From Your Couch" Bundle</span></h2>
-  <p class="sub">3 expertly designed classes that cover everything your body needs. Strength, flexibility, and cardio. All done from the comfort of your couch. No floor. No gym. No excuses.</p>
+  <p class="sub">Get your strength, flexibility &amp; endurance back&#8212;without any floorwork or hard exercises!</p>
+  <div class="social-proof">
+    <div class="stars-row">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+    <p class="trusted-text">Trusted by over 35,000 aging adults</p>
+  </div>
   <div class="intro-class-grid">
-    <div class="intro-card">
+    <div class="intro-card class-img-wrap">
+      <div class="class-name-banner">Gentle Couch Pilates</div>
       <img src="/senior-photos/couch-pilates.png" alt="Gentle Couch Pilates" />
-      <div class="cap">Gentle Couch Pilates</div>
     </div>
-    <div class="intro-card">
+    <div class="intro-card class-img-wrap">
+      <div class="class-name-banner">Couch Boxing Cardio</div>
       <img src="/senior-photos/couch-boxing.png" alt="Couch Boxing Cardio" />
-      <div class="cap">Couch Boxing Cardio</div>
     </div>
-    <div class="intro-card">
+    <div class="intro-card class-img-wrap">
+      <div class="class-name-banner">15-Minute Couch Yoga</div>
       <img src="/senior-photos/couch-yoga.png" alt="15-Minute Couch Yoga" />
-      <div class="cap">15-Minute Couch Yoga</div>
     </div>
   </div>
 </section>
@@ -653,9 +707,7 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
 <div class="icon-banner">
   <div class="inner">
 
-    <!-- 100% Seated / Zero Floorwork -->
     <div class="stat">
-      <!-- Couch icon (custom SVG) -->
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
         <path d="M3 11V8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3"/>
         <path d="M2 11h2a2 2 0 0 1 2 2v1h12v-1a2 2 0 0 1 2-2h2"/>
@@ -666,7 +718,6 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
       <span>100% Seated<br>Zero Floorwork</span>
     </div>
 
-    <!-- 15-20 min -->
     <div class="stat">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="9"/>
@@ -675,7 +726,6 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
       <span>15-20 Min<br>Per Session</span>
     </div>
 
-    <!-- No equipment -->
     <div class="stat">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
         <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
@@ -683,7 +733,6 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
       <span>No Equipment<br>Just Your Couch</span>
     </div>
 
-    <!-- Own for life -->
     <div class="stat">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
         <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
@@ -712,7 +761,7 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
 </section>
 
 <!-- ============================================================
-     PROGRAM CARDS (3 classes only)
+     PROGRAM CARDS (3 classes)
      ============================================================ -->
 <section class="programs">
   <div class="container">
@@ -721,7 +770,10 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
 
     <!-- Card 1: Pilates -->
     <div class="program-card">
-      <img class="card-photo" src="/senior-photos/couch-pilates.png" alt="Gentle Couch Pilates" />
+      <div class="card-photo-wrap class-img-wrap">
+        <div class="class-name-banner">Gentle Couch Pilates</div>
+        <img src="/senior-photos/couch-pilates.png" alt="Gentle Couch Pilates" />
+      </div>
       <div class="card-body">
         <p class="card-label">Class 1 &mdash; Strength</p>
         <h3>Gentle Couch Pilates</h3>
@@ -732,13 +784,16 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
           <span class="pill">Zero Floorwork</span>
           <span class="pill">Gentle / Moderate</span>
         </div>
-        <p style="margin-top:16px; font-size:14px; color:#777;">Instructor: <strong>Maria Raitt</strong>, BHK, Certified Pilates &amp; CFES Personal Trainer</p>
+        <p style="margin-top:16px; font-size:14px; color:#777; text-align:left;">Instructor: <strong>Maria Raitt</strong>, BHK, Certified Pilates &amp; CFES Personal Trainer</p>
       </div>
     </div>
 
     <!-- Card 2: Boxing Cardio -->
     <div class="program-card">
-      <img class="card-photo" src="/senior-photos/couch-boxing.png" alt="Couch Boxing Cardio" />
+      <div class="card-photo-wrap class-img-wrap">
+        <div class="class-name-banner">Couch Boxing Cardio</div>
+        <img src="/senior-photos/couch-boxing.png" alt="Couch Boxing Cardio" />
+      </div>
       <div class="card-body">
         <p class="card-label">Class 2 &mdash; Cardio</p>
         <h3>Couch Boxing Cardio</h3>
@@ -749,13 +804,16 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
           <span class="pill">Seated &mdash; No Impact</span>
           <span class="pill">Gentle / Moderate</span>
         </div>
-        <p style="margin-top:16px; font-size:14px; color:#777;">Instructor: <strong>Tavia Pol</strong>, BHK, Certified CrossFit &amp; Group Fitness Instructor</p>
+        <p style="margin-top:16px; font-size:14px; color:#777; text-align:left;">Instructor: <strong>Tavia Pol</strong>, BHK, Certified CrossFit &amp; Group Fitness Instructor</p>
       </div>
     </div>
 
     <!-- Card 3: Yoga -->
     <div class="program-card">
-      <img class="card-photo" src="/senior-photos/couch-yoga.png" alt="15-Minute Couch Yoga" />
+      <div class="card-photo-wrap class-img-wrap">
+        <div class="class-name-banner">15-Minute Couch Yoga</div>
+        <img src="/senior-photos/couch-yoga.png" alt="15-Minute Couch Yoga" />
+      </div>
       <div class="card-body">
         <p class="card-label">Class 3 &mdash; Flexibility</p>
         <h3>15-Minute Couch Yoga</h3>
@@ -766,7 +824,7 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
           <span class="pill">100% Seated</span>
           <span class="pill">Very Easy / Gentle</span>
         </div>
-        <p style="margin-top:16px; font-size:14px; color:#777;">Instructor: <strong>Shalanne Wilkison</strong>, BA, Certified Kripalu Yoga &amp; Holistic Health Counselor</p>
+        <p style="margin-top:16px; font-size:14px; color:#777; text-align:left;">Instructor: <strong>Shalanne Wilkison</strong>, BA, Certified Kripalu Yoga &amp; Holistic Health Counselor</p>
       </div>
     </div>
   </div>
@@ -780,17 +838,23 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
     <h2>Your Instructors</h2>
     <div class="bio-grid">
       <div class="bio-card">
-        <div class="avatar">M</div>
+        <div class="avatar">
+          <img src="/senior-photos/instructor-maria.jpg" alt="Maria Raitt" />
+        </div>
         <h4>Maria Raitt</h4>
         <p>Bachelor of Human Kinetics (BHK) with a Clinical Exercise Physiology Specialization. Certified Pilates Instructor. Certified CFES Group Fitness Instructor &amp; Personal Trainer.</p>
       </div>
       <div class="bio-card">
-        <div class="avatar">T</div>
+        <div class="avatar">
+          <img src="/senior-photos/instructor-tavia.jpg" alt="Tavia Pol" />
+        </div>
         <h4>Tavia Pol</h4>
         <p>Bachelor of Human Kinetics. Certified Group Fitness Instructor. Personal Trainer. Certified CrossFit Instructor.</p>
       </div>
       <div class="bio-card">
-        <div class="avatar">S</div>
+        <div class="avatar">
+          <img src="/senior-photos/instructor-shalanne.jpg" alt="Shalanne Wilkison" />
+        </div>
         <h4>Shalanne Wilkison</h4>
         <p>Bachelor of Arts. Certified Kripalu Yoga Instructor. Certified Holistic Health Counselor.</p>
       </div>
@@ -809,7 +873,10 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
       <p>Order today and this bonus class is added to your bundle at no extra charge.</p>
     </div>
     <div class="bonus-card">
-      <img class="card-photo" src="/senior-photos/card4a.png" alt="Seated Pilates for Lower Body Strength" />
+      <div class="card-photo-wrap class-img-wrap">
+        <div class="class-name-banner">Seated Pilates for Lower Body Strength</div>
+        <img src="/senior-photos/card4a.png" alt="Seated Pilates for Lower Body Strength" />
+      </div>
       <div class="card-body">
         <p class="card-label">Free Bonus Class &mdash; Lower Body Strength</p>
         <h3>Seated Pilates for Lower Body Strength</h3>
@@ -921,34 +988,31 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
 
 <!-- ============================================================
      FINAL OFFER
-     Order: bubble badge -> headline -> 4-image grid -> checklist -> price -> button
      ============================================================ -->
 <section class="final-offer">
   <div class="offer-bubble">Get 85% Off Today!</div>
 
   <h2>Get the Complete <span>"Get Fit From Your Couch" Bundle</span> for Just $27</h2>
 
-  <!-- 4-image class grid -->
   <div class="cta-class-grid">
-    <div class="cg-item">
+    <div class="cg-item class-img-wrap">
+      <div class="class-name-banner">Gentle Couch Pilates</div>
       <img src="/senior-photos/couch-pilates.png" alt="Gentle Couch Pilates" />
-      <div class="cg-cap">Gentle Couch Pilates</div>
     </div>
-    <div class="cg-item">
+    <div class="cg-item class-img-wrap">
+      <div class="class-name-banner">Couch Boxing Cardio</div>
       <img src="/senior-photos/couch-boxing.png" alt="Couch Boxing Cardio" />
-      <div class="cg-cap">Couch Boxing Cardio</div>
     </div>
-    <div class="cg-item">
+    <div class="cg-item class-img-wrap">
+      <div class="class-name-banner">15-Minute Couch Yoga</div>
       <img src="/senior-photos/couch-yoga.png" alt="15-Minute Couch Yoga" />
-      <div class="cg-cap">15-Minute Couch Yoga</div>
     </div>
-    <div class="cg-item">
+    <div class="cg-item class-img-wrap">
+      <div class="class-name-banner">FREE BONUS: Seated Pilates Lower Body</div>
       <img src="/senior-photos/card4a.png" alt="Free Bonus: Seated Pilates Lower Body" />
-      <div class="cg-cap">FREE BONUS: Seated Pilates Lower Body</div>
     </div>
   </div>
 
-  <!-- Checklist -->
   <ul class="what-included">
     <li><strong>Gentle Couch Pilates</strong> <span class="val">(value $47)</span></li>
     <li><strong>Couch Boxing Cardio</strong> <span class="val">(value $47)</span></li>
@@ -959,7 +1023,6 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
     <li>Own all classes for life &mdash; <strong>no subscription required</strong></li>
   </ul>
 
-  <!-- Price -->
   <div class="price-stack">
     <p class="was-price">Total Value: $188</p>
     <p class="now-price">$27</p>
