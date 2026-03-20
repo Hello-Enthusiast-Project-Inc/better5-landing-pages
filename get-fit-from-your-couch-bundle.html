@@ -32,7 +32,7 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
 }
 .nav img { height: 22px; display: block; }
 
-/* ---- HERO (image bg, no price/CTA) ---- */
+/* ---- HERO ---- */
 .hero {
   position: relative;
   min-height: 620px;
@@ -43,7 +43,7 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
   padding: 120px 20px 90px;
   background:
     linear-gradient(rgba(0,0,0,0.58), rgba(0,0,0,0.58)),
-    url('/senior-photos/hero2.png') center center / cover no-repeat;
+    url('/senior-photos/couch-boxing.png') center center / cover no-repeat;
   color: white;
 }
 .hero-content { position: relative; z-index: 2; max-width: 840px; margin: 0 auto; }
@@ -73,6 +73,13 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
   margin-bottom: 24px;
   font-weight: bold;
 }
+.section h3 {
+  font-size: clamp(20px, 3vw, 28px);
+  line-height: 1.3;
+  margin-bottom: 20px;
+  font-weight: bold;
+  color: #1a2e4a;
+}
 .section p {
   font-size: 17px;
   line-height: 1.8;
@@ -92,7 +99,7 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
   line-height: 1.5;
 }
 .pain-list li:last-child { border-bottom: none; }
-.pain-list li::before { content: "x"; position: absolute; left: 0; color: #c0392b; font-size: 18px; font-weight: bold; }
+.pain-list li::before { content: "✗"; position: absolute; left: 0; color: #c0392b; font-size: 18px; font-weight: bold; }
 
 /* ---- BENEFIT LIST ---- */
 .benefit-list { list-style: none; margin: 28px 0; }
@@ -107,7 +114,7 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
 .benefit-list li:last-child { border-bottom: none; }
 .benefit-list li::before { content: "✓"; position: absolute; left: 0; color: #2a8a4a; font-size: 18px; font-weight: bold; }
 
-/* ---- INTRODUCING BUNDLE SECTION ---- */
+/* ---- INTRODUCING BUNDLE ---- */
 .introducing {
   background: #1a2e4a;
   padding: 72px 20px;
@@ -183,7 +190,7 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 12px 48px;
+  gap: 12px 56px;
   max-width: 900px;
   margin: 0 auto;
 }
@@ -195,8 +202,8 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
   min-width: 90px;
 }
 .icon-banner .stat svg {
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   color: #1a2e4a;
 }
 .icon-banner .stat span {
@@ -256,6 +263,7 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
   margin-bottom: 14px;
   font-weight: bold;
   line-height: 1.3;
+  color: #1a1a1a;
 }
 .program-card p {
   font-size: 15px;
@@ -313,16 +321,10 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
 .bio-card h4 { font-size: 18px; font-weight: bold; margin-bottom: 6px; }
 .bio-card p { font-size: 14px; color: #555; line-height: 1.65; }
 
-/* ---- BONUS CARD ---- */
-.bonus-section {
-  padding: 68px 20px;
-  background: #1a2e4a;
-}
+/* ---- BONUS CLASS ---- */
+.bonus-section { padding: 68px 20px; background: #1a2e4a; }
 .bonus-section .container { max-width: 880px; }
-.bonus-label {
-  text-align: center;
-  margin-bottom: 32px;
-}
+.bonus-label { text-align: center; margin-bottom: 32px; }
 .bonus-label .flag {
   display: inline-block;
   background: #f5a623;
@@ -335,12 +337,7 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
   border-radius: 30px;
   margin-bottom: 14px;
 }
-.bonus-label h2 {
-  font-size: clamp(22px, 3.5vw, 34px);
-  color: #fff;
-  font-weight: bold;
-  margin-bottom: 8px;
-}
+.bonus-label h2 { font-size: clamp(22px, 3.5vw, 34px); color: #fff; font-weight: bold; margin-bottom: 8px; }
 .bonus-label p { font-size: 16px; color: #c8dff0; }
 .bonus-card {
   background: rgba(255,255,255,0.06);
@@ -451,12 +448,23 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
   padding: 80px 20px;
   text-align: center;
 }
-.final-offer .eyebrow {
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  color: #93d9f5;
-  margin-bottom: 18px;
+/* Big bubble badge */
+.offer-bubble {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: #f5a623;
+  color: #1a1a1a;
+  font-size: 22px;
+  font-weight: bold;
+  line-height: 1.2;
+  text-align: center;
+  margin-bottom: 36px;
+  box-shadow: 0 6px 28px rgba(0,0,0,0.35);
+  padding: 20px;
 }
 .final-offer h2 {
   font-size: clamp(26px, 4vw, 46px);
@@ -467,7 +475,7 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
 }
 .final-offer h2 span { color: #3ab5e5; }
 
-/* 4-image grid inside final offer */
+/* 4-image grid */
 .cta-class-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -503,7 +511,7 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
   .cta-class-grid .cg-item img { height: 140px; }
 }
 
-/* includes list inside final offer */
+/* Checklist */
 .what-included {
   margin: 0 auto 40px;
   max-width: 540px;
@@ -516,12 +524,21 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
   padding: 9px 0 9px 32px;
   border-bottom: 1px solid rgba(255,255,255,0.08);
   position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
 }
 .what-included li:last-child { border-bottom: none; }
 .what-included li::before { content: "✓"; position: absolute; left: 0; color: #3ab5e5; font-weight: bold; }
 .what-included li strong { color: #fff; }
+.what-included li .val {
+  color: #f5a623;
+  text-decoration: line-through;
+  font-size: 14px;
+  white-space: nowrap;
+}
 
-/* price block */
+/* Price block */
 .price-stack { display: inline-block; text-align: center; margin-bottom: 8px; }
 .price-stack .was-price { font-size: 20px; color: #93d9f5; text-decoration: line-through; margin-bottom: 4px; }
 .price-stack .now-price { font-size: 80px; font-weight: bold; color: #f5a623; line-height: 1; margin-bottom: 8px; }
@@ -569,15 +586,15 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
 <body>
 
 <!-- ============================================================
-     HERO — image background, headline + subhead only, no CTA
+     HERO — couch boxing image background
      ============================================================ -->
 <header class="hero">
   <nav class="nav">
     <img src="https://better5.com/wp-content/uploads/2022/10/better5-main.png" alt="Better5" />
   </nav>
   <div class="hero-content">
-    <h1>How To Get Strong, Flexible &amp; Fit<span>--From Your Couch!</span></h1>
-    <p class="subhead">Here's the most gentle &amp; convenient way to exercise every day--so you have more strength &amp; freedom of movement for everyday life!</p>
+    <h1>How To Get Strong, Flexible &amp; Fit<span>&#8212;From Your Couch!</span></h1>
+    <p class="subhead">Here's the most gentle &amp; convenient way to exercise every day&#8212;so you have more strength &amp; freedom of movement for everyday life!</p>
   </div>
 </header>
 
@@ -587,18 +604,23 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
 <section class="section">
   <div class="container">
     <h2>Finally! Being A Couch Potato Could Be The Secret To Getting Your Life Back!</h2>
-    <p>You know how it goes. You have every intention of exercising. But then the couch calls. You sit down "just for a minute" to flip on the TV, and before you know it an hour has passed--and with it, any chance of getting in your daily movement. It happens to everyone, and no amount of willpower seems to change it.</p>
-    <p>The truth is, you're not fighting laziness. You're fighting gravity and habit. The couch is comfortable, familiar, and it's right there. That's not a character flaw--it's just human nature.</p>
-    <p>So what if instead of fighting the couch, you used it? What if the solution to getting fit wasn't forcing yourself off the sofa--but sitting right down on it and pressing play?</p>
-    <p>That's exactly what these classes make possible. You don't have to resist the call of the couch anymore. Simply hit play on your daily video from the couch! It's the easiest way to go from wanting to work out to actually working out--and it's the perfect way to take advantage of the one place you already love to be.</p>
-    <p>Because here's the thing: most seniors <em>do</em> want to get fitter. They just don't want to drive to a gym, get down on a hard floor, or push through something that leaves them sore for days. That's not laziness. That's wisdom.</p>
+    <p>You know how it goes. You have every intention of exercising. But then the couch calls. You sit down "just for a minute" to flip on the TV, and before you know it an hour has passed. With it goes any chance of getting in your daily movement. It happens to everyone, and no amount of willpower seems to change it.</p>
+
+    <h3>So what if instead of fighting the couch, you used it?</h3>
+
+    <p>What if the solution to getting fit wasn't forcing yourself off the sofa but sitting right down on it and pressing play? You don't have to resist the call of the couch anymore. Simply hit play on your daily video from the couch! It's the easiest way to go from wanting to work out to actually working out. It's the perfect way to take advantage of the one place you already love to be.</p>
+
+    <p>If this sounds like you...</p>
+
     <ul class="pain-list">
       <li>Getting down on the floor and back up is a real struggle</li>
       <li>High-impact workouts leave your joints aching for days</li>
       <li>Exercise programs feel complicated, confusing, or just too exhausting</li>
       <li>You keep meaning to start but nothing feels easy enough to actually begin</li>
-      <li>Another day goes by without any movement--and the guilt adds up</li>
+      <li>Another day goes by without any movement and the guilt adds up</li>
     </ul>
+
+    <h3>Here's how you can make your couch the most powerful tool in getting your strength, flexibility &amp; endurance back!</h3>
   </div>
 </section>
 
@@ -608,7 +630,7 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
 <section class="introducing">
   <p class="pre-label">Introducing</p>
   <h2>The <span>"Get Fit From Your Couch" Bundle</span></h2>
-  <p class="sub">3 expertly designed classes that cover everything your body needs--strength, flexibility, and cardio--all done from the comfort of your couch. No floor. No gym. No excuses.</p>
+  <p class="sub">3 expertly designed classes that cover everything your body needs. Strength, flexibility, and cardio. All done from the comfort of your couch. No floor. No gym. No excuses.</p>
   <div class="intro-class-grid">
     <div class="intro-card">
       <img src="/senior-photos/couch-pilates.png" alt="Gentle Couch Pilates" />
@@ -626,51 +648,46 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
 </section>
 
 <!-- ============================================================
-     ICON BANNER (moved here, after introducing section)
+     ICON BANNER
      ============================================================ -->
 <div class="icon-banner">
   <div class="inner">
 
-    <!-- 100% Seated -->
+    <!-- 100% Seated / Zero Floorwork -->
     <div class="stat">
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 9.75h16.5M3.75 14.25h16.5M9 3.75v16.5M15 3.75v16.5" />
-        <rect x="3" y="14" width="11" height="5" rx="1" stroke-width="1.5" fill="none"/>
-        <path stroke-linecap="round" stroke-linejoin="round" d="M14 17h4.5" />
-        <path stroke-linecap="round" stroke-linejoin="round" d="M17 14v3" />
+      <!-- Couch icon (custom SVG) -->
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 11V8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3"/>
+        <path d="M2 11h2a2 2 0 0 1 2 2v1h12v-1a2 2 0 0 1 2-2h2"/>
+        <rect x="4" y="14" width="16" height="4" rx="1"/>
+        <line x1="6" y1="18" x2="6" y2="20"/>
+        <line x1="18" y1="18" x2="18" y2="20"/>
       </svg>
       <span>100% Seated<br>Zero Floorwork</span>
     </div>
 
     <!-- 15-20 min -->
     <div class="stat">
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor">
-        <circle cx="12" cy="12" r="9" />
-        <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 3" />
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"/>
+        <polyline points="12 7 12 12 15 15"/>
       </svg>
       <span>15-20 Min<br>Per Session</span>
     </div>
 
-    <!-- 4 classes -->
-    <div class="stat">
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5" />
-      </svg>
-      <span>4 Classes<br>One Low Price</span>
-    </div>
-
     <!-- No equipment -->
     <div class="stat">
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
       </svg>
       <span>No Equipment<br>Just Your Couch</span>
     </div>
 
     <!-- Own for life -->
     <div class="stat">
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
       </svg>
       <span>Own For Life<br>No Subscription</span>
     </div>
@@ -686,16 +703,16 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
     <h2>Everything You Need to Get Fitter Without Getting Up</h2>
     <p>The "Get Fit From Your Couch" Bundle gives you a complete fitness system built around one simple idea: the couch is your gym. No floor. No standing. No equipment. Just gentle, expertly guided movement that covers the three pillars of a healthy body:</p>
     <ul class="benefit-list">
-      <li><strong>Strength</strong> -- build real muscle tone and stability from a seated position</li>
-      <li><strong>Flexibility</strong> -- open up stiff joints and restore range of motion with seated yoga</li>
-      <li><strong>Cardio</strong> -- get your heart pumping with fun, low-impact couch boxing</li>
+      <li><strong>Strength</strong> builds real muscle tone and stability from a seated position</li>
+      <li><strong>Flexibility</strong> opens up stiff joints and restores range of motion with seated yoga</li>
+      <li><strong>Cardio</strong> gets your heart pumping with fun, low-impact couch boxing</li>
     </ul>
     <p>Each class is short (15 to 20 minutes), designed specifically for seniors, and can be done right where you're sitting now. The hardest part is just pressing play.</p>
   </div>
 </section>
 
 <!-- ============================================================
-     PROGRAM CARDS (3 classes only -- no bonus here)
+     PROGRAM CARDS (3 classes only)
      ============================================================ -->
 <section class="programs">
   <div class="container">
@@ -706,9 +723,9 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
     <div class="program-card">
       <img class="card-photo" src="/senior-photos/couch-pilates.png" alt="Gentle Couch Pilates" />
       <div class="card-body">
-        <p class="card-label">Class 1 -- Strength</p>
+        <p class="card-label">Class 1 &mdash; Strength</p>
         <h3>Gentle Couch Pilates</h3>
-        <p>Get all the benefits of traditional floor pilates -- stronger core, better posture, improved balance -- without ever getting down on the ground. Your couch becomes your mat.</p>
+        <p>Get all the benefits of traditional floor pilates. A stronger core, better posture, improved balance. All without ever getting down on the ground. Your couch becomes your mat.</p>
         <div class="card-meta">
           <span class="pill">7 Days</span>
           <span class="pill">20 Min / Session</span>
@@ -723,13 +740,13 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
     <div class="program-card">
       <img class="card-photo" src="/senior-photos/couch-boxing.png" alt="Couch Boxing Cardio" />
       <div class="card-body">
-        <p class="card-label">Class 2 -- Cardio</p>
+        <p class="card-label">Class 2 &mdash; Cardio</p>
         <h3>Couch Boxing Cardio</h3>
-        <p>Finally, cardio that doesn't feel like cardio! This fun, seated boxing class gets your heart pumping and improves stamina, without any impact on your joints. Just 15 minutes a day.</p>
+        <p>Finally, cardio that doesn't feel like cardio! This fun, seated boxing class gets your heart pumping and improves stamina without any impact on your joints. Just 15 minutes a day.</p>
         <div class="card-meta">
           <span class="pill">7 Days</span>
           <span class="pill">15 Min / Session</span>
-          <span class="pill">Seated -- No Impact</span>
+          <span class="pill">Seated &mdash; No Impact</span>
           <span class="pill">Gentle / Moderate</span>
         </div>
         <p style="margin-top:16px; font-size:14px; color:#777;">Instructor: <strong>Tavia Pol</strong>, BHK, Certified CrossFit &amp; Group Fitness Instructor</p>
@@ -740,9 +757,9 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
     <div class="program-card">
       <img class="card-photo" src="/senior-photos/couch-yoga.png" alt="15-Minute Couch Yoga" />
       <div class="card-body">
-        <p class="card-label">Class 3 -- Flexibility</p>
+        <p class="card-label">Class 3 &mdash; Flexibility</p>
         <h3>15-Minute Couch Yoga</h3>
-        <p>A gentle, accessible yoga class done entirely from your couch. You'll improve flexibility, open tight hips, back, and shoulders, and unwind at the end of the day -- all without leaving your seat.</p>
+        <p>A gentle, accessible yoga class done entirely from your couch. You'll improve flexibility, open tight hips, back, and shoulders, and unwind at the end of the day. All without leaving your seat.</p>
         <div class="card-meta">
           <span class="pill">7 Days</span>
           <span class="pill">15-25 Min / Session</span>
@@ -782,21 +799,21 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
 </section>
 
 <!-- ============================================================
-     BONUS CLASS (after bios, distinct dark section)
+     BONUS CLASS
      ============================================================ -->
 <section class="bonus-section">
   <div class="container">
     <div class="bonus-label">
-      <div class="flag">Bonus -- Included Free!</div>
+      <div class="flag">Free Bonus &mdash; Included!</div>
       <h2>Plus You Get a 4th Class Absolutely Free</h2>
       <p>Order today and this bonus class is added to your bundle at no extra charge.</p>
     </div>
     <div class="bonus-card">
       <img class="card-photo" src="/senior-photos/card4a.png" alt="Seated Pilates for Lower Body Strength" />
       <div class="card-body">
-        <p class="card-label">Free Bonus Class -- Lower Body Strength</p>
+        <p class="card-label">Free Bonus Class &mdash; Lower Body Strength</p>
         <h3>Seated Pilates for Lower Body Strength</h3>
-        <p>Strengthen your quads, glutes, hamstrings, hips, and calves -- all from a chair. This bonus class is where gentle chair pilates meets targeted lower body strengthening. No standing. No impact. Just results.</p>
+        <p>Strengthen your quads, glutes, hamstrings, hips, and calves all from a chair. This bonus class is where gentle chair pilates meets targeted lower body strengthening. No standing. No impact. Just results.</p>
         <div class="card-meta">
           <span class="pill">5 Days</span>
           <span class="pill">15 Min / Session</span>
@@ -819,24 +836,39 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
       <div class="testi-card">
         <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
         <p class="quote">"I can't believe I'm saying this, but I actually look forward to my morning exercise now. The couch pilates is perfect. No struggling to get on the floor, just gentle movement that leaves me feeling wonderful."</p>
-        <p class="reviewer">Sandra M. <span>-- age 68</span></p>
+        <p class="reviewer">Sandra M. <span>&mdash; age 68</span></p>
       </div>
       <div class="testi-card">
         <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
         <p class="quote">"The boxing cardio class is so much fun! I had no idea I could get a real workout sitting on my sofa. My energy levels have improved dramatically in just a few weeks."</p>
-        <p class="reviewer">Robert T. <span>-- age 72</span></p>
+        <p class="reviewer">Robert T. <span>&mdash; age 72</span></p>
       </div>
       <div class="testi-card">
         <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
         <p class="quote">"I have bad knees and was scared to try anything new. The couch yoga is gentle, calming, and my flexibility has noticeably improved. The instructors make everything feel safe and doable."</p>
-        <p class="reviewer">Dorothy K. <span>-- age 74</span></p>
+        <p class="reviewer">Dorothy K. <span>&mdash; age 74</span></p>
+      </div>
+      <div class="testi-card">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="quote">"I've tried so many exercise programs and always quit within a week. This one I've kept up for over two months. The fact that I'm already on the couch makes it so easy to just press play and go."</p>
+        <p class="reviewer">Margaret L. <span>&mdash; age 70</span></p>
+      </div>
+      <div class="testi-card">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="quote">"My doctor told me I needed to do more cardio but I was worried about the impact on my hips. The boxing class is the perfect solution. Fun, seated, and I can actually feel the difference in my stamina."</p>
+        <p class="reviewer">Carol W. <span>&mdash; age 66</span></p>
+      </div>
+      <div class="testi-card">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="quote">"Getting the whole bundle was a no-brainer at that price. I rotate through the classes each week and my body feels more mobile than it has in years. I wish I had found this sooner!"</p>
+        <p class="reviewer">Jim R. <span>&mdash; age 75</span></p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ============================================================
-     FAQ (moved above guarantee)
+     FAQ
      ============================================================ -->
 <section class="faq">
   <div class="container">
@@ -888,11 +920,12 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
 </section>
 
 <!-- ============================================================
-     FINAL OFFER / CTA
-     Order: headline -> 4-image grid -> checklist -> price -> button
+     FINAL OFFER
+     Order: bubble badge -> headline -> 4-image grid -> checklist -> price -> button
      ============================================================ -->
 <section class="final-offer">
-  <p class="eyebrow">Get Instant Access Today</p>
+  <div class="offer-bubble">Get 85% Off Today!</div>
+
   <h2>Get the Complete <span>"Get Fit From Your Couch" Bundle</span> for Just $27</h2>
 
   <!-- 4-image class grid -->
@@ -910,32 +943,31 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1a1a
       <div class="cg-cap">15-Minute Couch Yoga</div>
     </div>
     <div class="cg-item">
-      <img src="/senior-photos/card4a.png" alt="Bonus: Seated Pilates Lower Body" />
-      <div class="cg-cap">Bonus: Seated Pilates Lower Body</div>
+      <img src="/senior-photos/card4a.png" alt="Free Bonus: Seated Pilates Lower Body" />
+      <div class="cg-cap">FREE BONUS: Seated Pilates Lower Body</div>
     </div>
   </div>
 
   <!-- Checklist -->
   <ul class="what-included">
-    <li><strong>Gentle Couch Pilates</strong> -- 7 days of strength training (value $47)</li>
-    <li><strong>Couch Boxing Cardio</strong> -- 7 days of fun cardio (value $47)</li>
-    <li><strong>15-Minute Couch Yoga</strong> -- 7 days of flexibility (value $47)</li>
-    <li><strong>BONUS: Seated Pilates Lower Body</strong> -- 5 days, yours free (value $47)</li>
+    <li><strong>Gentle Couch Pilates</strong> <span class="val">(value $47)</span></li>
+    <li><strong>Couch Boxing Cardio</strong> <span class="val">(value $47)</span></li>
+    <li><strong>15-Minute Couch Yoga</strong> <span class="val">(value $47)</span></li>
+    <li><strong>FREE BONUS: Seated Pilates Lower Body</strong> <span class="val">(value $47)</span></li>
     <li>Closed captions on every class</li>
-    <li>Instant access -- start today</li>
-    <li>Own all classes for life -- <strong>no subscription required</strong></li>
+    <li>Instant access &mdash; start today</li>
+    <li>Own all classes for life &mdash; <strong>no subscription required</strong></li>
   </ul>
 
   <!-- Price -->
   <div class="price-stack">
     <p class="was-price">Total Value: $188</p>
     <p class="now-price">$27</p>
-    <p class="save-badge">Save 85% -- Limited Time</p>
+    <p class="save-badge">Save 85% &mdash; Limited Time</p>
   </div>
 
-  <!-- CTA button -->
   <br>
-  <a class="cta-btn" href="https://www.shop.better5.com/cart" data-cta>Yes -- I Want the Bundle for $27 &rarr;</a>
+  <a class="cta-btn" href="https://www.shop.better5.com/cart" data-cta>Yes, I Want the Bundle for $27 &rarr;</a>
   <p class="below-btn">Instant access &middot; One-time payment &middot; No subscription &middot; 100% money-back guarantee</p>
 </section>
 
