@@ -55,6 +55,10 @@
     {
       "source": "/seated-knee-hip-bundle",
       "destination": "/seated-knee-hip-bundle.html"
+    },
+    {
+      "source": "/get-fit-from-your-couch-bundle",
+      "destination": "/get-fit-from-your-couch-bundle.html"
     }
   ],
   "headers": [
