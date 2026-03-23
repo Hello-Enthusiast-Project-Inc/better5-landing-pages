@@ -15,18 +15,6 @@
       line-height: 1.75;
     }
 
-    /* TOP NAV */
-    .top-nav {
-      background: #1a2e4a;
-      color: #fff;
-      text-align: center;
-      padding: 10px 16px;
-      font-family: Arial, sans-serif;
-      font-size: 13px;
-      letter-spacing: 0.5px;
-    }
-    .top-nav a { color: #3ab5e5; text-decoration: none; }
-
     /* PAGE WRAPPER */
     .page-wrap {
       max-width: 1100px;
@@ -67,10 +55,15 @@
       letter-spacing: 1px;
       margin-bottom: 10px;
     }
-    .sidebar-ad img {
+    .sidebar-ad .ad-img-wrap {
+      position: relative;
+      display: block;
+      margin-bottom: 12px;
+    }
+    .sidebar-ad .ad-img-wrap img {
       width: 100%;
       border-radius: 4px;
-      margin-bottom: 12px;
+      display: block;
     }
     .sidebar-ad .ad-headline {
       font-family: Arial, sans-serif;
@@ -210,6 +203,27 @@
       margin-bottom: 18px;
     }
 
+    /* INLINE KNEE PHOTOS — half width, floated */
+    .knee-photo-wrap {
+      display: flex;
+      gap: 16px;
+      margin: 20px 0;
+    }
+    .knee-photo-wrap img {
+      width: 50%;
+      border-radius: 4px;
+      object-fit: cover;
+      max-height: 240px;
+    }
+    .knee-photo-single {
+      width: 100%;
+      border-radius: 4px;
+      margin: 18px 0;
+      display: block;
+      max-height: 320px;
+      object-fit: cover;
+    }
+
     h2 {
       font-size: 21px;
       font-weight: bold;
@@ -308,6 +322,80 @@
       line-height: 1;
     }
     .day-entry p { margin-bottom: 0; font-size: 16px; }
+
+    /* CLASS CARD WITH BADGE */
+    .class-card-wrap {
+      position: relative;
+      display: inline-block;
+      width: 100%;
+    }
+    .class-card-wrap img {
+      width: 100%;
+      border-radius: 6px;
+      display: block;
+    }
+    .off-badge {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      width: 72px;
+      height: 72px;
+      background: #e63232;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+      border: 3px solid #fff;
+    }
+    .off-badge .pct {
+      font-family: Arial, sans-serif;
+      font-size: 20px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1;
+    }
+    .off-badge .off {
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      font-weight: bold;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* TWO CLASS CARDS SIDE BY SIDE */
+    .class-cards-row {
+      display: flex;
+      gap: 16px;
+      margin: 20px 0 28px;
+    }
+    .class-cards-row .card-col {
+      flex: 1;
+      text-align: center;
+    }
+    .class-cards-row .card-label {
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      font-weight: bold;
+      color: #1a2e4a;
+      margin-top: 10px;
+      line-height: 1.35;
+    }
+    .class-cards-row .card-tag {
+      display: inline-block;
+      background: #f5a623;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 3px 9px;
+      border-radius: 3px;
+      margin-bottom: 8px;
+    }
 
     /* FREE BONUS */
     .bonus-box {
@@ -408,20 +496,17 @@
       .main-col { padding: 22px 18px; }
       .article-title { font-size: 22px; }
       h2 { font-size: 18px; }
+      .knee-photo-wrap { flex-direction: column; }
+      .knee-photo-wrap img { width: 100%; }
+      .class-cards-row { flex-direction: column; }
     }
   </style>
 </head>
 <body>
 
-  <div class="top-nav">
-    Better5 — Gentle Exercise Classes for Active Adults 60+ &nbsp;|&nbsp; <a href="https://better5.com">better5.com</a>
-  </div>
-
   <div class="page-wrap">
 
-    <!-- ══════════════════════════════════
-         MAIN ARTICLE COLUMN
-    ══════════════════════════════════ -->
+    <!-- MAIN ARTICLE COLUMN -->
     <div class="main-col">
 
       <div class="adv-label">Advertorial</div>
@@ -436,25 +521,33 @@
         </div>
       </div>
 
-      <!-- BEFORE/AFTER COMPARISON IMAGE (replaces first CTA button) -->
-      <img src="images/knee-advertorial/before-after-knee.png" alt="Before and after: from knee pain to pain-free movement with Better5 Daily Knee Restoration" class="article-img" />
+      <!-- BEFORE/AFTER COMPARISON -->
+      <img src="images/knee-advertorial/before-after-knee-v2.png" alt="Before and after: from knee pain to pain-free movement with Better5 Daily Knee Restoration" class="article-img" />
       <div class="article-img-caption">Left: chronic knee pain and inflammation. Right: pain-free movement after the <strong>Daily Knee Restoration</strong> class.</div>
 
       <div class="pull-quote">"I still remember the day my doctor told me my knee pain wasn't going to get better on its own."</div>
 
-      <p>It's one of those moments you don't see coming until it's already happening. I'd always been active — long walks, weekend gardening, keeping up with my grandkids. So when my knees started aching, I figured I just needed to rest for a few days.</p>
+      <p>It's one of those moments you don't see coming until it's already happening. I'd always been active. Long walks, weekend gardening, keeping up with my grandkids. So when my knees started aching, I figured I just needed to rest for a few days.</p>
 
       <p>But it didn't get better. It got worse.</p>
 
-      <p>Standing up from the couch became a whole production. Climbing the stairs in my own home had me gripping the railing and holding my breath. <strong>My morning walk — something I'd done every single day for twenty years — felt like too much.</strong></p>
+      <!-- INLINE KNEE PHOTO: everyday rubbing -->
+      <img src="images/knee-advertorial/knee-everyday-rubbing.png" class="knee-photo-single" alt="Woman rubbing sore knee at home" />
+      <div class="article-img-caption">That familiar ache. If you know, you know.</div>
+
+      <p>Standing up from the couch became a whole production. Climbing the stairs in my own home had me gripping the railing and holding my breath. <strong>My morning walk, something I'd done every single day for twenty years, felt like too much.</strong></p>
 
       <p>I started asking myself the questions that keep you up at night:</p>
 
-      <p>Would I have to stop walking? Would my grandkids stop asking me to play outside? Was this just… my life now?</p>
+      <p>Would I have to stop walking? Would my grandkids stop asking me to play outside? Was this just my life now?</p>
 
       <p>When the pain wasn't keeping me awake, those thoughts definitely were.</p>
 
       <p>But I wasn't going to take it lying down. So I started trying everything I could find.</p>
+
+      <!-- INLINE KNEE PHOTO: stairs -->
+      <img src="images/knee-advertorial/knee-everyday-stairs.png" class="knee-photo-single" alt="Struggling on stairs with knee pain" />
+      <div class="article-img-caption">Stairs became the thing I dreaded most every single day.</div>
 
       <p>First, physical therapy. The nearest clinic was 40 minutes away and three sessions a week wasn't realistic on my schedule or my budget.</p>
 
@@ -468,26 +561,24 @@
 
       <p>I'd joined a Facebook group for active seniors in my area. Mostly recipes and local events. But one afternoon I noticed a post from a woman named Carol who lived just two towns over.</p>
 
-      <p>She described everything I was going through — the morning stiffness, the pain on stairs, the fear that her independence was slipping away. I almost scrolled past it.</p>
+      <p>She described everything I was going through. The morning stiffness, the pain on stairs, the fear that her independence was slipping away. I almost scrolled past it.</p>
 
-      <p>Then I read what happened next. <strong>She'd found a program called <em>Daily Knee Restoration</em> from Better5</strong> — a 7-day gentle exercise class led by a real doctor, done entirely from a chair. No floor work. No gym. Just 15-20 minutes a day at home.</p>
+      <p>Then I read what happened next. <strong>She'd found a program called <em>Daily Knee Restoration</em> from Better5</strong>, a 7-day gentle exercise class led by a real doctor, done entirely from a chair. No floor work. No gym. Just 15-20 minutes a day at home.</p>
 
-      <p>She shared a little video of herself walking her dog — something she hadn't done in months. She looked incredible.</p>
+      <p>She shared a little video of herself walking her dog, something she hadn't done in months. She looked incredible.</p>
 
       <img src="images/knee-advertorial/hero-chair-exercise-v2.png" alt="Senior woman doing gentle seated knee exercises at home" class="article-img" />
       <div class="article-img-caption">I now do 15 minutes every morning from my living room chair. No floor, no gym, no equipment.</div>
 
       <div class="cta-wrap">
-        <a href="https://www.shop.better5.com/products/daily-knee-restoration-digital-class" class="cta-btn">I Want To Walk Without Pain Again → Start Today</a>
+        <a href="https://www.shop.better5.com/products/daily-knee-restoration-digital-class" class="cta-btn">I Want To Walk Without Pain Again — Start Today</a>
       </div>
 
       <h2>What Makes Daily Knee Restoration Different From Everything Else I Tried?</h2>
 
-      <img src="images/knee-advertorial/product-class.png" alt="Daily Knee Restoration digital class by Better5" class="article-img" />
+      <p>Going to the Better5 website, the first thing that stood out was the instructor: <strong>Dr. Ben Stevens</strong>, a real doctor who designed these classes specifically for people dealing with knee pain, stiffness, and arthritis.</p>
 
-      <p>Going to the Better5 website, the first thing that stood out was the instructor: <strong>Dr. Ben Stevens</strong> — a real doctor who designed these classes specifically for people dealing with knee pain, stiffness, and arthritis.</p>
-
-      <p>But this isn't just exercises. <strong>The program starts with an educational introduction where Dr. Ben explains <em>why</em> your knees hurt</strong> — the actual mechanics. Once you understand the "why," the movements make complete sense. You're not guessing. You're doing something that works on the root cause.</p>
+      <p>But this isn't just exercises. <strong>The program starts with an educational introduction where Dr. Ben explains <em>why</em> your knees hurt</strong>, the actual mechanics. Once you understand the why, the movements make complete sense. You're not guessing. You're doing something that works on the root cause.</p>
 
       <p>Here's what the 7-day class covers:</p>
 
@@ -508,39 +599,62 @@
 
       <div class="day-entry">
         <div class="day-badge"><div class="label">Day</div><div class="num">01</div></div>
-        <p>About 18 minutes in my living room after breakfast. Dr. Ben walks you through everything slowly — no rushing, no "push through the pain." <strong>That night I noticed I wasn't as stiff getting up to get a glass of water.</strong> Small thing, but I noticed it.</p>
+        <p>About 18 minutes in my living room after breakfast. Dr. Ben walks you through everything slowly. No rushing, no "push through the pain." <strong>That night I noticed I wasn't as stiff getting up to get a glass of water.</strong> Small thing, but I noticed it.</p>
       </div>
 
       <div class="day-entry">
         <div class="day-badge"><div class="label">Day</div><div class="num">03</div></div>
-        <p>My husband noticed before I said a word. He asked if something was different. I told him about the program. He watched me go down the stairs without holding the railing — and <strong>that said more than anything I could explain.</strong></p>
+        <p>My husband noticed before I said a word. He asked if something was different. I told him about the program. He watched me go down the stairs without holding the railing, <strong>and that said more than anything I could explain.</strong></p>
       </div>
 
       <div class="day-entry">
         <div class="day-badge"><div class="label">Day</div><div class="num">07</div></div>
-        <p><strong>I went on my morning walk. The whole loop — something I hadn't done in nearly four months.</strong> Slowly, but I did it. No stopping, no wincing. I called my daughter when I got home and cried. Happy tears.</p>
+        <p><strong>I went on my morning walk. The whole loop, something I hadn't done in nearly four months.</strong> Slowly, but I did it. No stopping, no wincing. I called my daughter when I got home and cried. Happy tears.</p>
       </div>
 
       <div class="day-entry">
         <div class="day-badge"><div class="label">Day</div><div class="num">15</div></div>
-        <p>Back to gardening. Crouching down to pull weeds — carefully, but doing it. <strong>The morning stiffness that used to keep me in bed for 20 minutes is almost completely gone.</strong> I run through certain sessions some days just to keep everything moving well.</p>
+        <p>Back to gardening. Crouching down to pull weeds, carefully, but doing it. <strong>The morning stiffness that used to keep me in bed for 20 minutes is almost completely gone.</strong> I run through certain sessions some days just to keep everything moving well.</p>
       </div>
 
       <div class="day-entry">
         <div class="day-badge"><div class="label">Day</div><div class="num">30</div></div>
-        <p>I played at the park with my grandkids last weekend. Not just watching from the bench — actually playing. That's when it hit me. <strong>I feel like myself again.</strong> I can't put into words what that means after months of feeling like my body was working against me.</p>
+        <p>I played at the park with my grandkids last weekend. Not just watching from the bench, actually playing. That's when it hit me. <strong>I feel like myself again.</strong> I can't put into words what that means after months of feeling like my body was working against me.</p>
       </div>
 
-      <img src="images/knee-advertorial/walking-outdoors.png" alt="Woman walking confidently outdoors after Better5 knee class" class="article-img" />
-      <div class="article-img-caption">By Day 7, I was back on my morning walk — the full loop, for the first time in four months.</div>
+      <!-- INLINE KNEE PHOTO: garden (positive outcome) -->
+      <img src="images/knee-advertorial/knee-everyday-garden.png" class="knee-photo-single" alt="Woman gardening freely with healthy knees" />
+      <div class="article-img-caption">By Day 15, I was back in my garden. Something I thought I'd lost for good.</div>
 
       <hr class="divider" />
 
-      <!-- FREE BONUS -->
+      <!-- FREE BONUS SECTION WITH CLASS CARDS -->
       <div class="bonus-box">
         <span class="bonus-tag">🎁 Free Bonus — Buy Today</span>
         <h3>Get a Second Knee Class FREE When You Order Today</h3>
-        <p>When you purchase <strong>Daily Knee Restoration</strong>, you'll also receive <strong>"Improved Knee Strength &amp; Mobility With Seated Chair Exercises"</strong> — a full 10-day follow-up class by Dr. Ben — at no extra charge.</p>
+
+        <div class="class-cards-row">
+          <div class="card-col">
+            <div class="class-card-wrap">
+              <img src="images/knee-advertorial/product-class.png" alt="Daily Knee Restoration" />
+              <div class="off-badge"><span class="pct">80%</span><span class="off">OFF</span></div>
+            </div>
+            <div class="card-label">Daily Knee Restoration<br /><small style="font-weight:normal;color:#555;">7-Day Class</small></div>
+          </div>
+          <div class="card-col" style="display:flex;flex-direction:column;align-items:center;justify-content:center;">
+            <div style="font-size:40px;color:#3ab5e5;font-weight:900;">+</div>
+          </div>
+          <div class="card-col">
+            <div class="class-card-wrap">
+              <img src="images/knee-advertorial/hero-chair-exercise-v2.png" alt="Improved Knee Strength and Mobility" />
+              <div class="off-badge" style="background:#f5a623;"><span class="pct">FREE</span></div>
+            </div>
+            <span class="card-tag">Free Bonus</span>
+            <div class="card-label">Improved Knee Strength &amp; Mobility<br /><small style="font-weight:normal;color:#555;">10-Day Class</small></div>
+          </div>
+        </div>
+
+        <p>When you purchase <strong>Daily Knee Restoration</strong>, you'll also receive <strong>"Improved Knee Strength &amp; Mobility With Seated Chair Exercises"</strong>, a full 10-day follow-up class by Dr. Ben, at no extra charge.</p>
         <p style="margin-top:12px;">This bonus class picks up where the first one leaves off, building lasting strength and mobility so your results don't fade. Together, <strong>you get a complete 17-day knee recovery program for the price of one class.</strong></p>
         <ul class="check-list" style="margin-top:14px;">
           <li><strong>Daily Knee Restoration</strong> — 7 days, 15-20 min/session</li>
@@ -552,7 +666,7 @@
       </div>
 
       <div class="cta-wrap">
-        <a href="https://www.shop.better5.com/products/daily-knee-restoration-digital-class" class="cta-btn">Get Daily Knee Restoration + FREE Bonus Class →</a><br/>
+        <a href="https://www.shop.better5.com/products/daily-knee-restoration-digital-class" class="cta-btn">Get Daily Knee Restoration + FREE Bonus Class</a><br/>
         <a href="https://www.shop.better5.com/products/daily-knee-restoration-digital-class" class="cta-btn-navy">Yes — Add Both Classes To My Order</a>
       </div>
 
@@ -564,16 +678,16 @@
 
       <p>Her response has stayed with me:</p>
 
-      <div class="pull-quote">"If you'd started addressing it earlier — even with gentle movement — it likely wouldn't have gotten this bad."</div>
+      <div class="pull-quote">"If you'd started addressing it earlier, even with gentle movement, it likely wouldn't have gotten this bad."</div>
 
       <p><strong>Knee problems don't fix themselves.</strong> The longer you wait, the harder they are to turn around. Stiffness leads to weakness. Weakness leads to instability. Before long, you've lost the ability to do the things you love most.</p>
 
-      <p>If you're experiencing pain — even mild aches — <strong>now is the time.</strong> Not tomorrow. Not next month. <em>Now.</em></p>
+      <p>If you're experiencing pain, even mild aches, <strong>now is the time.</strong> Not tomorrow. Not next month. Now.</p>
 
-      <p>Better5 has helped <strong>thousands of people over 60</strong> get their knees working properly again — without floor work, without equipment, without leaving home. This program was made for exactly where you are.</p>
+      <p>Better5 has helped <strong>thousands of people over 60</strong> get their knees working properly again, without floor work, without equipment, without leaving home. This program was made for exactly where you are.</p>
 
       <div class="cta-wrap">
-        <a href="https://www.shop.better5.com/products/daily-knee-restoration-digital-class" class="cta-btn">Start Daily Knee Restoration Today →</a><br/>
+        <a href="https://www.shop.better5.com/products/daily-knee-restoration-digital-class" class="cta-btn">Start Daily Knee Restoration Today</a><br/>
         <a href="https://www.shop.better5.com/products/daily-knee-restoration-digital-class" class="cta-btn-navy">I Want The FREE Bonus Class Too</a>
       </div>
 
@@ -581,7 +695,7 @@
 
       <h2>Will It Really Work For You?</h2>
 
-      <p>It's normal to be skeptical — especially if you've tried things before and been let down. I felt exactly the same way.</p>
+      <p>It's normal to be skeptical, especially if you've tried things before and been let down. I felt exactly the same way.</p>
 
       <p>Here's what's different: <strong>Better5 was built specifically for people over 60.</strong> Dr. Ben isn't asking you to do jumping jacks or get on a mat. Every movement is designed to be safe, effective, and completely doable at any fitness level.</p>
 
@@ -589,7 +703,7 @@
 
       <div class="guarantee">
         <h3>✅ 100% Money-Back Guarantee</h3>
-        <p>Try both classes completely risk-free. If you're not satisfied, contact Better5 for a full refund — no questions asked. You have nothing to lose except the knee pain.</p>
+        <p>Try both classes completely risk-free. If you're not satisfied, contact Better5 for a full refund. No questions asked. You have nothing to lose except the knee pain.</p>
       </div>
 
       <hr class="divider" />
@@ -609,14 +723,14 @@
           <div class="stars">★★★★★</div>
           <div class="rev-meta">Gerald F. — Scottsdale, AZ</div>
           <div class="rev-verified">✔ Verified Buyer</div>
-          <p>"I was skeptical at 71 years old — figured these kinds of classes weren't for me. My wife talked me into it. Dr. Ben explains everything so clearly. I finally understand WHY my knees have been hurting. <strong>I'm on Day 9 and I went golfing for the first time this season.</strong> That's all I needed to know."</p>
+          <p>"I was skeptical at 71 years old. Figured these kinds of classes weren't for me. My wife talked me into it. Dr. Ben explains everything so clearly. I finally understand WHY my knees have been hurting. <strong>I'm on Day 9 and I went golfing for the first time this season.</strong> That's all I needed to know."</p>
         </div>
 
         <div class="review-card">
           <div class="stars">★★★★★</div>
           <div class="rev-meta">Marilyn C. — Denver, CO</div>
           <div class="rev-verified">✔ Verified Buyer</div>
-          <p>"The no-floor-work was what sold me. I cannot get up and down from the ground easily anymore. Everything here is done sitting in a chair and it's still incredibly effective. <strong>The bonus second class is a gift — I went right into it. My knees feel 10 years younger.</strong>"</p>
+          <p>"The no-floor-work was what sold me. I cannot get up and down from the ground easily anymore. Everything here is done sitting in a chair and it's still incredibly effective. <strong>The bonus second class is a gift. I went right into it. My knees feel 10 years younger.</strong>"</p>
         </div>
 
         <div class="review-card">
@@ -628,7 +742,7 @@
       </div>
 
       <div class="cta-wrap">
-        <a href="https://www.shop.better5.com/products/daily-knee-restoration-digital-class" class="cta-btn">Get Instant Access — Daily Knee Restoration + FREE Bonus Class →</a>
+        <a href="https://www.shop.better5.com/products/daily-knee-restoration-digital-class" class="cta-btn">Get Instant Access — Daily Knee Restoration + FREE Bonus Class</a>
       </div>
 
       <div class="disclaimer">
@@ -638,9 +752,7 @@
     </div><!-- /main-col -->
 
 
-    <!-- ══════════════════════════════════
-         SIDEBAR — reviews first, then ads
-    ══════════════════════════════════ -->
+    <!-- SIDEBAR — reviews first, then ads -->
     <div class="sidebar">
 
       <!-- Sidebar Reviews FIRST -->
@@ -651,55 +763,61 @@
           <div class="stars">★★★★★</div>
           <div class="rev-name">Jessie P.</div>
           <div class="rev-location">Reno, NV — Verified Buyer</div>
-          <p>"I wear a knee brace every day, or I did. Since starting this class I barely reach for it. Absolutely remarkable. Dr. Ben explains everything so well."</p>
+          <p>"I wear a knee brace every day, or I did. Since starting this class I barely reach for it. Absolutely remarkable."</p>
         </div>
 
         <div class="sidebar-review">
           <div class="stars">★★★★★</div>
           <div class="rev-name">Marion W.</div>
           <div class="rev-location">Houston, TX — Verified Buyer</div>
-          <p>"I've tried every knee product out there. Nothing comes close to this. 15 minutes and my knees feel like a million dollars. Best product I've ever used for pain."</p>
+          <p>"Nothing comes close to this. 15 minutes and my knees feel like a million dollars. Best product I've ever used for pain."</p>
         </div>
 
         <div class="sidebar-review">
           <div class="stars">★★★★★</div>
           <div class="rev-name">Robert K.</div>
           <div class="rev-location">Phoenix, AZ — Verified Buyer</div>
-          <p>"I was extremely skeptical but my wife convinced me to try it. I'm on Day 6 and I just walked 18 holes of golf. I'll be recommending this to every senior I know."</p>
+          <p>"I'm on Day 6 and I just walked 18 holes of golf. I'll be recommending this to every senior I know."</p>
         </div>
 
         <div class="sidebar-review">
           <div class="stars">★★★★★</div>
           <div class="rev-name">Linda S.</div>
           <div class="rev-location">Tampa, FL — Verified Buyer</div>
-          <p>"My doctor is amazed at how much my mobility has improved. I've been doing both classes back to back. The free bonus class is just as good as the main one."</p>
+          <p>"My doctor is amazed at how much my mobility has improved. The free bonus class is just as good as the main one."</p>
         </div>
 
         <div class="sidebar-review">
           <div class="stars">★★★★★</div>
           <div class="rev-name">Patricia M.</div>
           <div class="rev-location">Portland, OR — Verified Buyer</div>
-          <p>"I had both knees done and was afraid nothing would help the residual pain. This class has been a game changer. Chair only, no stress on the joints, and it works."</p>
+          <p>"I had both knees done and was afraid nothing would help the residual pain. This class has been a game changer."</p>
         </div>
 
-      </div><!-- /sidebar-reviews -->
+      </div>
 
-      <!-- Sidebar Ad 1 — Main product -->
+      <!-- Sidebar Ad 1 — Main product with 80% badge -->
       <div class="sidebar-ad">
         <div class="ad-tag">Sponsored</div>
-        <img src="images/knee-advertorial/product-class.png" alt="Daily Knee Restoration — Better5" />
+        <div class="ad-img-wrap">
+          <img src="images/knee-advertorial/product-class.png" alt="Daily Knee Restoration — Better5" />
+          <div class="off-badge"><span class="pct">80%</span><span class="off">OFF</span></div>
+        </div>
         <div class="ad-headline">Daily Knee Restoration — 7-Day Class</div>
         <div class="ad-body">Gentle chair exercises led by Dr. Ben Stevens. No floorwork. 15 minutes a day. For anyone with knee pain, stiffness, or arthritis.</div>
-        <a href="https://www.shop.better5.com/products/daily-knee-restoration-digital-class" class="ad-btn">Get Instant Access →</a>
+        <a href="https://www.shop.better5.com/products/daily-knee-restoration-digital-class" class="ad-btn">Get Instant Access</a>
       </div>
 
       <!-- Sidebar Ad 2 — Bonus class -->
       <div class="sidebar-ad">
         <div class="ad-tag">Free Bonus Today</div>
-        <img src="images/knee-advertorial/hero-chair-exercise-v2.png" alt="Improved Knee Strength & Mobility — Better5" />
+        <div class="ad-img-wrap">
+          <img src="images/knee-advertorial/hero-chair-exercise-v2.png" alt="Improved Knee Strength and Mobility" />
+          <div class="off-badge" style="background:#f5a623; width:64px; height:64px;"><span class="pct" style="font-size:16px;">FREE</span></div>
+        </div>
         <div class="ad-headline">🎁 FREE: Improved Knee Strength &amp; Mobility</div>
-        <div class="ad-body">Get this 10-day seated chair class FREE when you order Daily Knee Restoration today. A complete 17-day knee program for the price of one.</div>
-        <a href="https://www.shop.better5.com/products/daily-knee-restoration-digital-class" class="ad-btn">Claim Your Free Bonus →</a>
+        <div class="ad-body">Get this 10-day seated chair class FREE when you order today. A complete 17-day knee program for the price of one.</div>
+        <a href="https://www.shop.better5.com/products/daily-knee-restoration-digital-class" class="ad-btn">Claim Your Free Bonus</a>
         <a href="https://www.shop.better5.com/products/daily-knee-restoration-digital-class" class="ad-btn-secondary">Learn More</a>
       </div>
 
