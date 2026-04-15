@@ -67,6 +67,30 @@
     {
       "source": "/get-fit-from-your-couch-bundle",
       "destination": "/get-fit-from-your-couch-bundle.html"
+    },
+    {
+      "source": "/all-access-sale",
+      "destination": "/all-access-membership-sale.html"
+    },
+    {
+      "source": "/improved-strength-mobility-bundle",
+      "destination": "/improved-strength-mobility-bundle.html"
+    },
+    {
+      "source": "/pelvic-floor-beginners",
+      "destination": "/pelvic-floor-beginners.html"
+    },
+    {
+      "source": "/better-balance-bundle",
+      "destination": "/better-balance-bundle.html"
+    },
+    {
+      "source": "/SKH-Seated-Knee-And-Hip-Exercises-B",
+      "destination": "/SKH-Seated-Knee-And-Hip-Exercises-B.html"
+    },
+    {
+      "source": "/TSCB-the-stronger-core-bundle",
+      "destination": "/TSCB-the-stronger-core-bundle.html"
     }
   ],
   "headers": [
